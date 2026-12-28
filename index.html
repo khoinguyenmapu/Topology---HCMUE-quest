@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Topo Quest</title>
+<meta name="claude:search" content="Topo Quest là trò chơi ôn tập Tô pô đại cương bằng tiếng Việt. Người chơi đi theo con đường chứng minh từng định lý, chọn bước tiếp theo, tự nhớ lại trong chế độ sương mù, rồi viết lời giải ra giấy và tự chấm theo barem có đồng hồ. Có thư viện lý thuyết và bảo tàng phản ví dụ. Nhân vật đi dạo tự do trên bản đồ màu xanh rừng, trò chuyện và bước vào bốn phòng: Đường đi, Phòng viết, Thư viện, Bảo tàng.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#ban-do">Topo Quest</a>
+  <nav id="nav" aria-label="Khu vực">
+    <a href="#ban-do">Bản đồ</a><a href="#phong-duong">Đường đi</a><a href="#phong-viet">Phòng viết</a><a href="#thu-vien">Thư viện</a><a href="#bao-tang">Bảo tàng</a>
+  </nav>
+</header>
+<main id="app" tabindex="-1"><p class="wait">Đang mở bản đồ…</p></main>
+<footer class="foot">Trang ôn tập do sinh viên làm, không phải trang chính thức của khoa hay trường. Mục ghi “Bản thảo” chưa được duyệt; barem là đề xuất để tự chấm. Lí thuyết soạn theo giáo trình Tô pô đại cương của TS. Nguyễn Ngọc Trọng (ĐHSP TP.HCM, 2022), có đối chiếu với Morris và Munkres.<span id="baoloi"></span></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>window.TQ = { repo: "https://github.com/khoinguyenmapu/Topology---HCMUE-quest" };</script>
+<script src="data/duong.js"></script>
+<script src="data/viet.js"></script>
+<script src="data/baotang.js"></script>
+<script src="data/thuvien.js"></script>
+<script src="data/loinhan.js"></script>
+<script src="thegioi.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
