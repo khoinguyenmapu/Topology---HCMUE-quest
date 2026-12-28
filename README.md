@@ -5,10 +5,15 @@ Web tĩnh ôn Tô pô đại cương, dạng trò chơi. Bản thảo: nội dun
 Lí thuyết soạn theo giáo trình Tô pô đại cương, TS. Nguyễn Ngọc Trọng (ĐHSP TP.HCM, 2022), đối chiếu với Morris, *Topology Without Tears*, và Munkres, *Topology*. Repo không chứa tệp giáo trình hay đề thi gốc.
 
 ## Chạy và sửa
- Không cần cài đặt: mở `index.html` là chạy (cần mạng để tải KaTeX và phông chữ).
+Không cần cài đặt: mở `index.html` là chạy (cần mạng để tải KaTeX và phông chữ).
 
-- `data/duong.js`: đường đi chứng minh (giáo trình)
-- `data/viet.js`: câu viết tự luận, barem, lời giải, bảng thời gian
+- `data/duong.js`: thứ tự các cụm, và cụm T₂, compact (đã duyệt)
+- `data/duong-1.js`, `duong-2.js`, `duong-3.js`: các đường còn lại (bản thảo)
+- `data/viet.js`: bảng thời gian và 4 câu viết đã duyệt
+- `data/viet-1.js`, `viet-2.js`: các câu viết còn lại, có barem và lời giải (bản thảo)
+
+Duyệt xong một mục thì đổi `duyet: false` thành `duyet: true`. Trong các tệp có số, thêm `duyet: true` bằng cách sửa hàm `Dg` hoặc `Vt` ở đầu tệp khi đã duyệt cả tệp.
+
 - `data/baotang.js`: phản ví dụ
 - `data/thuvien.js`: danh sách mục giáo trình và câu đề thi liên quan
 - `data/loinhan.js`: lời của các nhân vật (hướng dẫn, phân tích, NVKN)

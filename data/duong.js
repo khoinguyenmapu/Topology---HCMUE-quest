@@ -13,11 +13,13 @@ TQ.cum = [
   { id: "compact", ten: "T₂ và compact" },
   { id: "htbc", ten: "Compact metric, hoàn toàn bị chặn, đồ thị đóng" },
   { id: "metric", ten: "Metric mới, mở, đóng, bao đóng" },
-  { id: "co", ten: "Ánh xạ co, điểm bất động" }
+  { id: "co", ten: "Ánh xạ co, Cantor, Baire" },
+  { id: "nen", ten: "Nền tảng: ảnh ngược, De Morgan, đếm được" },
+  { id: "lienthong", ten: "Liên thông (đọc thêm)" }
 ];
 TQ.duong = [
 {
-  id: "dn-t2", cum: "compact", loai: "Định nghĩa", ten: "Không gian T₂", trang: "55", duyet: false,
+  id: "dn-t2", cum: "compact", loai: "Định nghĩa", ten: "Không gian T₂", trang: "55", duyet: true,
   phat: r`Không gian topo $X$ là $T_2$ (Hausdorff) khi nào?`,
   tram: [
     { hoi: "Điều kiện áp dụng cho những cặp điểm nào?",
@@ -36,7 +38,7 @@ TQ.duong = [
   bo: [{ hoi: r`$\mathbb R$ với topo bù hữu hạn có $T_2$ không?`, dap: r`Không. Nếu $U,V$ mở khác rỗng thì $\mathbb R\setminus(U\cap V)=(\mathbb R\setminus U)\cup(\mathbb R\setminus V)$ hữu hạn, nên $U\cap V\neq\varnothing$.`, pv: "bu-huu-han" }]
 },
 {
-  id: "md-1-3", cum: "compact", loai: "Mệnh đề", ten: "Giới hạn duy nhất trong T₂", so: "MĐ 1.3", trang: "55", duyet: false,
+  id: "md-1-3", cum: "compact", loai: "Mệnh đề", ten: "Giới hạn duy nhất trong T₂", so: "MĐ 1.3", trang: "55", duyet: true,
   phat: r`Nếu $X$ là không gian $T_2$ thì giới hạn của một dãy, nếu có, là duy nhất.`,
   tram: [
     { hoi: "Bắt đầu thế nào?",
@@ -57,7 +59,7 @@ TQ.duong = [
     { hoi: r`Chiều ngược lại: mọi dãy có không quá một giới hạn thì $X$ là $T_2$?`, dap: r`Sai nói chung: $\mathbb R$ với topo bù đếm được. Đúng nếu thêm giả thiết $X$ là DD1 (Câu 80, đã ra ở đề kỳ 2 24–25).`, pv: "bu-dem-duoc" }]
 },
 {
-  id: "dn-compact", cum: "compact", loai: "Định nghĩa", ten: "Tập compact", trang: "69", duyet: false,
+  id: "dn-compact", cum: "compact", loai: "Định nghĩa", ten: "Tập compact", trang: "69", duyet: true,
   phat: r`Tập con $A$ của không gian topo $X$ là compact khi nào?`,
   tram: [
     { hoi: "Xét những phủ nào của A?",
@@ -73,7 +75,7 @@ TQ.duong = [
   bo: [{ hoi: r`Chứng minh $(0,1]$ không compact bằng định nghĩa?`, dap: r`Xét phủ mở $\{(1/n,2)\}_{n\ge1}$. Hữu hạn tập trong đó có hợp là $(1/N,2)$, bỏ sót $1/N\in(0,1]$.`, pv: "nua-khoang" }]
 },
 {
-  id: "dl-4-1-1", cum: "compact", loai: "Định lí", ten: "Đóng trong compact là compact", so: "ĐL 4.1(1)", trang: "70", duyet: false,
+  id: "dl-4-1-1", cum: "compact", loai: "Định lí", ten: "Đóng trong compact là compact", so: "ĐL 4.1(1)", trang: "70", duyet: true,
   phat: r`$X$ compact, $A$ đóng trong $X$. Khi đó $A$ compact.`,
   tram: [
     { hoi: "Lấy đối tượng nào trước?",
@@ -95,7 +97,7 @@ TQ.duong = [
     { hoi: r`Bỏ giả thiết $X$ compact?`, dap: r`Sai: $\mathbb R$ đóng trong $\mathbb R$ nhưng không compact.` }]
 },
 {
-  id: "dl-4-1-2", cum: "compact", loai: "Định lí", ten: "Compact trong T₂ thì đóng", so: "ĐL 4.1(2)", trang: "70", duyet: false,
+  id: "dl-4-1-2", cum: "compact", loai: "Định lí", ten: "Compact trong T₂ thì đóng", so: "ĐL 4.1(2)", trang: "70", duyet: true,
   phat: r`$X$ là không gian $T_2$, $A$ compact trong $X$. Khi đó $A$ đóng trong $X$.`,
   tram: [
     { hoi: "Chứng minh A đóng bằng cách nào?",
@@ -122,7 +124,7 @@ TQ.duong = [
     { hoi: r`Bỏ giả thiết $A$ compact?`, dap: r`Sai: $(0,1)$ không đóng trong $\mathbb R$.`, pv: "nua-khoang" }]
 },
 {
-  id: "dl-4-2", cum: "compact", loai: "Định lí", ten: "Ảnh liên tục của tập compact", so: "ĐL 4.2", trang: "70–71", duyet: false,
+  id: "dl-4-2", cum: "compact", loai: "Định lí", ten: "Ảnh liên tục của tập compact", so: "ĐL 4.2", trang: "70–71", duyet: true,
   phat: r`$f:X\to Y$ liên tục, $A$ compact trong $X$. Khi đó $f(A)$ compact trong $Y$.`,
   tram: [
     { hoi: "Bắt đầu với phủ của tập nào?",
@@ -143,7 +145,7 @@ TQ.duong = [
     { hoi: r`Ảnh ngược của tập compact có compact không?`, dap: r`Không: $f:\mathbb R\to\mathbb R$ hằng bằng 0 có $f^{-1}(\{0\})=\mathbb R$.` }]
 },
 {
-  id: "cau-113", cum: "compact", loai: "Bài tập", ten: "Song ánh liên tục từ compact vào T₂", so: "Câu 113", trang: "71", duyet: false,
+  id: "cau-113", cum: "compact", loai: "Bài tập", ten: "Song ánh liên tục từ compact vào T₂", so: "Câu 113", trang: "71", duyet: true,
   phat: r`$f:X\to Y$ là song ánh liên tục, $X$ compact, $Y$ là $T_2$. Khi đó $f$ là phép đồng phôi.`,
   tram: [
     { hoi: "Cần chứng minh thêm điều gì?",
@@ -164,7 +166,7 @@ TQ.duong = [
     { hoi: r`Bỏ giả thiết $Y$ là $T_2$?`, dap: r`Sai: ánh xạ đồng nhất từ $[0,1]$ thông thường vào $[0,1]$ topo thô.` }]
 },
 {
-  id: "vd-bu-huu-han", cum: "compact", loai: "Ví dụ", ten: "ℝ với topo bù hữu hạn", so: "Câu 68, 111", trang: "59, 71", duyet: false,
+  id: "vd-bu-huu-han", cum: "compact", loai: "Ví dụ", ten: "ℝ với topo bù hữu hạn", so: "Câu 68, 111", trang: "59, 71", duyet: true,
   phat: r`Trên $\mathbb R$ xét $\tau=\{\varnothing\}\cup\{U:\mathbb R\setminus U\text{ hữu hạn}\}$. Không gian này có những tính chất gì?`,
   tram: [
     { hoi: "Có T₂ không?",

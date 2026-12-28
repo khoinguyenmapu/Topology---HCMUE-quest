@@ -5,6 +5,9 @@ const NGAY = 864e5, KEY = "topo-quest.v1";
 const store = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })();
 store.duong ||= {}; store.viet ||= {};
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch {} };
+// Xếp đường theo thứ tự cụm trong TQ.cum, để "đường nên đi tiếp" đi hết cụm này rồi tới cụm khác
+const thuTu = id => TQ.cum.findIndex(c => c.id === id);
+TQ.duong.sort((a, b) => thuTu(a.cum) - thuTu(b.cum));
 const D = id => TQ.duong.find(x => x.id === id), V = id => TQ.viet.find(x => x.id === id);
 
 // Chữ thường + $công thức$ + **đậm** + đoạn cách nhau bằng dòng trống
@@ -98,14 +101,14 @@ function hinhDuong(ds) {
     ${ds.map((d, i) => `<a href="#duong-${d.id}" aria-label="Trạm ${i + 1}: ${d.ten}. ${nhan(d.id)}"><circle class="stop s${tt(d.id)}" cx="${P[i][0]}" cy="${P[i][1]}" r="21"/><text class="num" x="${P[i][0]}" y="${P[i][1] + 6}">${i + 1}</text></a>`).join("")}${ni >= 0 ? nguoi(P[ni][0], P[ni][1] - 24) : ""}
   </svg></div>`;
 }
-function phongDuong() {
-  const co = TQ.cum.map(c => ({ ...c, ds: TQ.duong.filter(d => d.cum === c.id) })), xong = co.filter(c => c.ds.length), cho = co.filter(c => !c.ds.length);
+function phongDuong(chon) {
+  const co = TQ.cum.map(c => ({ ...c, ds: TQ.duong.filter(d => d.cum === c.id) })).filter(c => c.ds.length), c = co.find(x => x.id === chon) || co.find(x => x.id === keTiep().cum) || co[0], nho = ds => ds.filter(d => tt(d.id) === 2).length;
   app.innerHTML = `<h1>Phòng Đường đi</h1>
-  <p class="lead">Mỗi trạm là một định nghĩa, định lí hoặc ví dụ trong giáo trình. Đi lần đầu có biển chỉ đường, lần sau tự nhớ trong sương mù.</p>
+  <p class="lead">Mỗi trạm là một định nghĩa, định lí, ví dụ hoặc bài tập trong giáo trình. Đi lần đầu có biển chỉ đường, lần sau tự nhớ trong sương mù.</p>
   <div class="row gap">${nutTiep()}</div>
-  ${xong.map(c => `<section class="cum"><h2>${c.ten}</h2><p class="tag">Đang nhớ ${c.ds.filter(d => tt(d.id) === 2).length}/${c.ds.length} đường</p>${hinhDuong(c.ds)}
-  <ul class="list">${c.ds.map((d, i) => `<li><div><h3>${i + 1}. ${d.ten}</h3><span class="tag">${d.so || d.loai}, trang ${d.trang}</span> · <span class="stat s${tt(d.id)}">${nhan(d.id)}</span></div><div class="row"><a class="btn" href="#duong-${d.id}">Có biển chỉ đường</a><a class="btn" href="#suong-${d.id}">Sương mù</a></div></li>`).join("")}</ul></section>`).join("")}
-  ${cho.length ? `<section class="cum"><h2>Đang soạn</h2><ul class="soan">${cho.map(c => `<li>${c.ten}</li>`).join("")}</ul></section>` : ""}`;
+  <nav class="loc" aria-label="Chọn cụm">${co.map(x => `<a href="#cum-${x.id}" ${x === c ? 'aria-current="true"' : ""}><b>${x.ten}</b><span>${nho(x.ds)}/${x.ds.length}</span></a>`).join("")}</nav>
+  <section class="cum"><h2>${c.ten}</h2><p class="tag">Đang nhớ ${nho(c.ds)}/${c.ds.length} đường</p>${hinhDuong(c.ds)}
+  <ul class="list">${c.ds.map((d, i) => `<li><div><h3>${i + 1}. ${d.ten}</h3><span class="tag">${d.so || d.loai}, trang ${d.trang}</span> · <span class="stat s${tt(d.id)}">${nhan(d.id)}</span></div><div class="row"><a class="btn" href="#duong-${d.id}">Có biển chỉ đường</a><a class="btn" href="#suong-${d.id}">Sương mù</a></div></li>`).join("")}</ul></section>`;
 }
 
 /* ---------- Đường đi ---------- */
@@ -113,6 +116,9 @@ const chuaDuyet = x => x.duyet ? "" : `<span class="nhap">Bản thảo, chưa du
 const dau = d => `<p class="tag">${d.so ? d.so + ", t" : "T"}rang ${d.trang} giáo trình ${chuaDuyet(d)}</p><h1>${d.ten}</h1><div class="phat">${md(d.phat)}</div>`;
 const boGiaThiet = d => `<div class="gap"><h2>Bỏ giả thiết, đổi chiều</h2>${d.bo.map(b => `<details class="bo"><summary>${md(b.hoi)}</summary><div>${md(b.dap)}${b.pv ? ` <a href="#vat-${b.pv}">Xem trong Bảo tàng</a>` : ""}</div></details>`).join("")}</div>`;
 const sangViet = id => { const v = TQ.viet.filter(v => v.barem.some(b => b.tram && b.tram.startsWith(id + "/"))); return v.length ? `<div class="gap"><h2>Câu viết dùng đường này</h2><ul class="list">${v.map(x => `<li><b>${x.nguon}</b><a class="btn" href="#viet-${x.id}">Vào viết</a></li>`).join("")}</ul></div>` : ""; };
+
+// Đường kế bên trong cùng cụm, và lối về cụm
+const tiepSau = id => { const d = D(id), ds = TQ.duong.filter(x => x.cum === d.cum), n = ds[ds.indexOf(d) + 1]; return `${n ? `<a class="btn" href="#duong-${n.id}">Đường kế tiếp: ${n.ten}</a>` : ""}<a class="btn" href="#cum-${d.cum}">Về cụm này</a>`; };
 
 function duong(id) {
   const d = D(id); let i = 0, saiLan = 0;
@@ -122,7 +128,7 @@ function duong(id) {
     app.innerHTML = dau(d) + `<ol class="road">${d.tram.map((t, k) => k < i ? `<li class="done" data-n="${k + 1}"><div class="step">${md(t.dung)}</div></li>`
       : k > i ? `<li class="fog" data-n="${k + 1}"><div class="step">Chưa tới</div></li>`
       : `<li class="now" data-n="${k + 1}"><div class="q">${md(t.hoi)}</div><div class="opts">${opts[k].map((o, j) => { const c = daChon[k].has(j), far = o.kieu === "lech"; return `<div><button class="opt ${c ? far ? "far" : "bad" : ""}" style="width:100%" data-j="${j}" ${c ? "disabled" : ""}>${md(o.t)}</button>${c ? `<div class="why ${far ? "far" : ""}"><b>${far ? "Chưa giúp ở bước này" : "Ngõ cụt"}</b>${md(o.vi)}${o.pv ? ` <a href="#vat-${o.pv}">Xem trong Bảo tàng</a>` : ""}</div>` : ""}</div>`; }).join("")}</div></li>`).join("")}</ol>`
-      + (xong ? `<h2>${saiLan ? `Tới nơi, rẽ nhầm ${saiLan} lần.` : "Tới nơi, không rẽ nhầm lần nào."}</h2>${the("nvkn", `<p>${dongVien("xongDuong", soLieu().di)}</p>`)}<div class="row gap"><a class="btn main" href="#suong-${id}">Đi lại trong sương mù</a><a class="btn" href="#phong-duong">Về phòng Đường đi</a></div>` + boGiaThiet(d) + sangViet(id) : "");
+      + (xong ? `<h2>${saiLan ? `Tới nơi, rẽ nhầm ${saiLan} lần.` : "Tới nơi, không rẽ nhầm lần nào."}</h2>${the("nvkn", `<p>${dongVien("xongDuong", soLieu().di)}</p>`)}<div class="row gap"><a class="btn main" href="#suong-${id}">Đi lại trong sương mù</a>${tiepSau(id)}</div>` + boGiaThiet(d) + sangViet(id) : "");
     app.querySelectorAll(".opt").forEach(b => b.onclick = () => {
       const o = opts[i][+b.dataset.j];
       if (o.ok) { i++; if (i >= d.tram.length) { store.duong[id] ||= { box: 0, han: 0 }; save(); } } else { daChon[i].add(+b.dataset.j); saiLan++; }
@@ -145,15 +151,25 @@ function suong(id) {
     app.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { kq.push(+b.dataset.k); mo = false; i++; if (i >= d.tram.length) luu(); ve(); $("#lat")?.focus({ preventScroll: true }); });
   };
   const luu = () => { const s = store.duong[id] ||= { box: 0, han: 0 }; if (kq.every(Boolean)) { s.box = Math.min(s.box + 1, 4); s.han = Date.now() + [0, 1, 2, 4, 7][s.box] * NGAY; } else { s.box = 0; s.han = 0; } save(); };
-  const ketThuc = () => { const q = kq.filter(x => !x).length, s = store.duong[id], n = [0, 1, 2, 4, 7][s.box]; return `<h2>${q ? `Quên ${q} trạm. Đường này được đưa lên đầu lượt ôn sau.` : `Nhớ đủ. Hẹn ôn lại sau ${n} ngày.`}</h2>${the("nvkn", `<p>${dongVien(q ? "quen" : "nho", soLieu().nho)}</p>`)}<div class="row gap">${q ? `<a class="btn main" href="#duong-${id}">Đi lại có biển chỉ đường</a>` : ""}<a class="btn" href="#phong-duong">Về phòng Đường đi</a></div>` + boGiaThiet(d) + sangViet(id); };
+  const ketThuc = () => { const q = kq.filter(x => !x).length, s = store.duong[id], n = [0, 1, 2, 4, 7][s.box]; return `<h2>${q ? `Quên ${q} trạm. Đường này được đưa lên đầu lượt ôn sau.` : `Nhớ đủ. Hẹn ôn lại sau ${n} ngày.`}</h2>${the("nvkn", `<p>${dongVien(q ? "quen" : "nho", soLieu().nho)}</p>`)}<div class="row gap">${q ? `<a class="btn main" href="#duong-${id}">Đi lại có biển chỉ đường</a>` : ""}${tiepSau(id)}</div>` + boGiaThiet(d) + sangViet(id); };
   ve();
 }
 
 /* ---------- Phòng viết ---------- */
 const tong = v => v.barem.reduce((a, b) => a + b.diem, 0), phut = v => Math.round(tong(v) * TQ.phutMoiDiem[v.muc]);
+// Các đề có dùng câu này, đọc từ nguon và ghichu, ví dụ "Kỳ 1 19–20"
+const deCua = v => [...new Set([...`${v.kho === "de" ? v.nguon : ""} ${v.ghichu || ""}`.matchAll(/kỳ (\d) (\d\d–\d\d)/gi)].map(m => `Kỳ ${m[1]} ${m[2]}`))];
+const locViet = { theo: "" };
 function phongViet() {
-  const nhom = (k, t) => `<h2 class="gap">${t}</h2><ul class="list">${TQ.viet.filter(v => v.kho === k).map(v => { const s = store.viet[v.id]?.at(-1); return `<li><div><h3>${v.nguon}</h3><span class="tag">${v.loai}, ${v.muc.toLowerCase()}, ${vn(tong(v))} điểm, ${phut(v)} phút</span>${s ? ` · <span class="stat ${s.diem >= tong(v) ? "s2" : "s1"}">Lần gần nhất ${vn(s.diem)}/${vn(tong(v))}</span>` : ""}</div><a class="btn" href="#viet-${v.id}">Mở đề</a></li>`; }).join("")}</ul>`;
-  app.innerHTML = `<h1>Phòng viết</h1><p class="lead">Viết lời giải ra giấy như đi thi, rồi làm giám khảo của chính mình. Hết giờ không thua: gạch một vạch ngang rồi viết tiếp.</p>${nhom("de", "Đề thi thật")}${nhom("bienthe", "Biến thể")}`;
+  const de = [...new Set(TQ.viet.flatMap(deCua))].sort((a, b) => a.slice(5) < b.slice(5) ? 1 : a.slice(5) > b.slice(5) ? -1 : b[3] - a[3]), lan = v => store.viet[v.id]?.at(-1);
+  app.innerHTML = `<h1>Phòng viết</h1><p class="lead">Viết lời giải ra giấy như đi thi, rồi làm giám khảo của chính mình. Hết giờ không thua: gạch một vạch ngang rồi viết tiếp.</p>
+  <div class="find mot"><select id="lv" aria-label="Lọc câu viết"><option value="">Tất cả ${TQ.viet.length} câu</option><option value="chua">Chưa viết</option><option value="sua">Đã viết, chưa đủ điểm</option><optgroup label="Theo cụm">${TQ.cum.map(c => [c, TQ.viet.filter(v => v.cum === c.id).length]).filter(x => x[1]).map(([c, n]) => `<option value="c:${c.id}">${c.ten} (${n})</option>`).join("")}</optgroup><optgroup label="Theo đề">${de.map(d => `<option value="d:${d}">Đề ${d.toLowerCase()} (${TQ.viet.filter(v => deCua(v).includes(d)).length})</option>`).join("")}</optgroup><optgroup label="Theo độ khó">${Object.keys(TQ.phutMoiDiem).map(m => `<option value="m:${m}">${m} (${TQ.viet.filter(v => v.muc === m).length})</option>`).join("")}</optgroup></select></div><div id="dsv"></div>`;
+  const ve = () => {
+    const [k, g] = locViet.theo.split(":"), a = TQ.viet.filter(v => !k || (k === "chua" ? !lan(v) : k === "sua" ? lan(v) && lan(v).diem < tong(v) : k === "c" ? v.cum === g : k === "d" ? deCua(v).includes(g) : v.muc === g));
+    const nhom = (kho, t) => { const ds = a.filter(v => v.kho === kho); return ds.length ? `<h2 class="gap">${t}</h2><ul class="list">${ds.map(v => { const s = lan(v); return `<li><div><h3>${v.nguon}</h3><span class="tag">${v.loai}, ${v.muc.toLowerCase()}, ${vn(tong(v))} điểm, ${phut(v)} phút</span>${s ? ` · <span class="stat ${s.diem >= tong(v) ? "s2" : "s1"}">Lần gần nhất ${vn(s.diem)}/${vn(tong(v))}</span>` : ""}${v.ghichu && k === "d" ? `<br><span class="tag">${v.ghichu}</span>` : ""}</div><a class="btn" href="#viet-${v.id}">Mở đề</a></li>`; }).join("")}</ul>` : ""; };
+    $("#dsv").innerHTML = (k === "d" && TQ.ngoaiGiaoTrinh[g] ? `<p class="lead gap">Đề gốc còn ${TQ.ngoaiGiaoTrinh[g]}, nằm ngoài giáo trình nên không có ở đây.</p>` : "") + nhom("de", "Đề thi thật") + nhom("bienthe", "Biến thể") || `<p class="lead gap">${k === "chua" ? "Bạn đã viết hết các câu." : "Chưa có câu nào ở mục này."}</p>`;
+  };
+  $("#lv").value = locViet.theo; $("#lv").onchange = e => { locViet.theo = e.target.value; ve(); }; ve();
 }
 let nhip;
 function viet(id) {
@@ -209,17 +225,19 @@ function thuVien() {
   $("#tim").oninput = loc; $("#bai").onchange = () => { $("#tim").value = ""; loc(); }; loc();
 }
 function baoTang(id) {
-  app.innerHTML = `<h1>Bảo tàng phản ví dụ</h1><p class="lead">Mỗi hiện vật cho biết không gian có gì, thiếu gì và bác bỏ mệnh đề nào.</p><div class="hall">${TQ.baotang.map(b => `<article id="hv-${b.id}" class="${b.id === id ? "hit" : ""}"><h2>${b.ten}</h2><p>${md(b.topo)}</p><p><span class="co">Có:</span> ${b.co.join(", ")}</p><p><span class="ko">Không:</span> ${b.khong.join(", ")}</p><p>${md(b.vi)}</p><h3>Bác bỏ</h3><ul>${b.bac.map(x => `<li>${md(x)}</li>`).join("")}</ul><div class="row">${b.duong.map(d => `<a class="tag" href="#duong-${d}">${D(d).ten}</a>`).join("")}</div></article>`).join("")}</div>`;
+  app.innerHTML = `<h1>Bảo tàng phản ví dụ</h1><p class="lead">Mỗi hiện vật cho biết không gian có gì, thiếu gì và bác bỏ mệnh đề nào.</p><div class="find mot"><input id="tim" type="search" placeholder="Tìm: compact, đầy đủ, trù mật…" aria-label="Tìm trong bảo tàng"></div><div class="hall">${TQ.baotang.map(b => `<article id="hv-${b.id}" class="${b.id === id ? "hit" : ""}"><h2>${b.ten}</h2><p>${md(b.topo)}</p><p><span class="co">Có:</span> ${b.co.join(", ")}</p><p><span class="ko">Không:</span> ${b.khong.join(", ")}</p><p>${md(b.vi)}</p><h3>Bác bỏ</h3><ul>${b.bac.map(x => `<li>${md(x)}</li>`).join("")}</ul><div class="row">${b.duong.map(d => `<a class="tag" href="#duong-${d}">${D(d).ten}</a>`).join("")}</div></article>`).join("")}</div><p class="lead gap" id="khong" hidden>Không có hiện vật nào khớp. Thử từ khóa ngắn hơn.</p>`;
+  $("#tim").oninput = e => { const q = khongDau(e.target.value.trim()); let n = 0; TQ.baotang.forEach(b => { const ok = khongDau([b.ten, ...b.co, ...b.khong, ...b.bac, b.vi].join(" ")).includes(q); document.getElementById("hv-" + b.id).hidden = !ok; n += ok; }); $("#khong").hidden = n > 0; };
   if (id) document.getElementById("hv-" + id)?.scrollIntoView({ block: "start" });
 }
 
 /* ---------- Điều hướng ---------- */
 function route() {
-  clearInterval(nhip); TQ.theGioi.dung(); const h = location.hash.slice(1) || "ban-do", m = h.match(/^(duong|suong|viet|vat)-(.+)$/); scrollTo(0, 0);
+  clearInterval(nhip); TQ.theGioi.dung(); const h = location.hash.slice(1) || "ban-do", m = h.match(/^(duong|suong|viet|vat|cum)-(.+)$/); scrollTo(0, 0);
   if (m && (m[1] === "duong" || m[1] === "suong") && D(m[2])) (m[1] === "duong" ? duong : suong)(m[2]);
   else if (m && m[1] === "viet" && V(m[2])) viet(m[2]);
   else if (m && m[1] === "vat") baoTang(m[2]);
-  else ({ "phong-duong": phongDuong, "phong-viet": phongViet, "thu-vien": thuVien, "bao-tang": () => baoTang() }[h] || banDo)();
+  else if (m && m[1] === "cum") phongDuong(m[2]);
+  else ({ "phong-duong": () => phongDuong(), "phong-viet": phongViet, "thu-vien": thuVien, "bao-tang": () => baoTang() }[h] || banDo)();
   const cur = m ? { viet: "phong-viet", vat: "bao-tang" }[m[1]] || "phong-duong" : h;
   document.querySelectorAll("#nav a").forEach(a => a.getAttribute("href") === "#" + cur ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
 }

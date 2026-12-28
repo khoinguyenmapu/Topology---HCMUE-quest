@@ -2,9 +2,11 @@
 // barem[i] = { hoi, diem, tram: "id-duong/số trạm" (mất ý thì quay lại đây), loai: "y" (quên ý) | "tb" (lỗi trình bày), nhom: loại lỗi trong loinhan.js }
 // Barem là đề xuất để tự chấm, không phải đáp án chính thức của trường.
 TQ.phutMoiDiem = { "Dễ": 6, "Trung bình": 8, "Khó": 10 };
+// Câu trong đề gốc nằm ngoài giáo trình (topo tích, topo yếu nhất, topo thương…), không soạn ở đây
+TQ.ngoaiGiaoTrinh = { "Kỳ 3 18–19": "câu 1", "Kỳ 1 19–20": "bài 4", "Kỳ 1 20–21": "bài 2", "Kỳ 2 20–21": "câu 1 và câu 2", "Kỳ 1 21–22": "câu 5" };
 TQ.viet = [
 {
-  id: "de-k1-1920-b3", nguon: "Đề kỳ 1 19–20, bài 3", kho: "de", loai: "Mệnh đề", muc: "Trung bình", duyet: false,
+  cum: "compact", id: "de-k1-1920-b3", nguon: "Đề kỳ 1 19–20, bài 3", kho: "de", loai: "Mệnh đề", muc: "Trung bình", duyet: true,
   de: r`Cho $X$ là không gian topo $T_2$. Giả sử $A$ compact trong $X$ và $x_0\in X\setminus A$. Chứng minh tồn tại hai tập mở $U,V$ sao cho $x_0\in U$, $A\subset V$ và $U\cap V=\varnothing$.`,
   goiy: [r`Đây chính là hai trạm giữa của đường "Compact trong $T_2$ thì đóng".`, r`Tách $x_0$ với từng $a\in A$ trước, rồi mới nghĩ tới phủ.`],
   barem: [
@@ -23,7 +25,7 @@ Họ $(V_a)_{a\in A}$ là một phủ mở của $A$. Vì $A$ compact nên có $
 Giả sử có $z\in U\cap V$. Vì $z\in V$ nên $z\in V_{a_i}$ với một $i$ nào đó. Mặt khác $z\in U\subset U_{a_i}$. Suy ra $z\in U_{a_i}\cap V_{a_i}=\varnothing$, vô lí. Vậy $U\cap V=\varnothing$.`
 },
 {
-  id: "de-k1-1819-b2", nguon: "Đề kỳ 1 18–19, bài 2", kho: "de", loai: "Mệnh đề", muc: "Dễ", duyet: false,
+  cum: "compact", id: "de-k1-1819-b2", nguon: "Đề kỳ 1 18–19, bài 2", ghichu: "Ý a cũng ra ở đề kỳ 1 25–26, câu 2c", kho: "de", loai: "Mệnh đề", muc: "Dễ", duyet: true,
   de: r`Cho $A_1,A_2,\dots,A_n$ là $n$ tập compact trong không gian topo $X$ với $n\in\mathbb N^*$.
 
 a) Chứng minh $A=\bigcup_{k=1}^nA_k$ compact trong $X$.
@@ -46,7 +48,7 @@ b) Chứng minh nếu $X$ là không gian $T_2$ thì $B=\bigcap_{k=1}^nA_k$ comp
 Vì $B\subset A_1$ và $B$ đóng trong $X$ nên $B=B\cap A_1$ đóng trong không gian con $A_1$. Mà $A_1$ compact nên $B$ compact (ĐL 4.1(1)).`
 },
 {
-  id: "de-k3-1819-c22", nguon: "Đề kỳ 3 18–19, câu 2.2", ghichu: "Đề gốc không ghi điểm, ở đây tạm tính 1 điểm.", kho: "de", loai: "Định lí", muc: "Trung bình", duyet: false,
+  cum: "compact", id: "de-k3-1819-c22", nguon: "Đề kỳ 3 18–19, câu 2.2", ghichu: "Đề gốc không ghi điểm, ở đây tạm tính 1 điểm.", kho: "de", loai: "Định lí", muc: "Trung bình", duyet: true,
   de: r`Cho các không gian topo $X,Y$ và $f:X\to Y$. Cho $X$ là không gian compact, $Y$ là $T_2$-không gian, $f$ là song ánh liên tục. Chứng minh $f$ là ánh xạ đồng phôi.`,
   goiy: [r`Đưa về chứng minh $f$ là ánh xạ đóng.`, r`Đi vòng: đóng → compact → ảnh compact → đóng.`],
   barem: [
@@ -61,7 +63,7 @@ Cho $F$ là tập đóng bất kỳ trong $X$. Vì $X$ compact nên $F$ compact 
 Vậy $f$ biến mọi tập đóng thành tập đóng, tức $f$ là ánh xạ đóng. Do đó $f$ là phép đồng phôi.`
 },
 {
-  id: "bt-loai-tru-0", nguon: "Biến thể: họ tập lạ", kho: "bienthe", loai: "Có phải… không?", muc: "Trung bình", duyet: false,
+  cum: "tapla", id: "bt-loai-tru-0", nguon: "Biến thể: họ tập lạ", kho: "bienthe", loai: "Có phải… không?", muc: "Trung bình", duyet: true,
   de: r`Trên $\mathbb R$ xét họ $\tau=\{\mathbb R\}\cup\{U\subset\mathbb R:0\notin U\}$.
 
 a) Chứng minh $\tau$ là một topo trên $\mathbb R$.
