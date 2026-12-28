@@ -12,7 +12,7 @@ b) Cho $f\in X$ và dãy $(f_n)\subset X$. Chứng minh nếu $f_n\to f$ theo $d
 
 c) Cho ví dụ chứng tỏ chiều ngược lại của câu b) có thể không đúng.
 
-d) Chứng minh $A=\{f\in X:\int_0^1f(x)dx>1\}$ là một tập mở trong $(X,d)$.`,
+d) Chứng minh $A=\{f\in X\mid \int_0^1f(x)dx>1\}$ là một tập mở trong $(X,d)$.`,
 [r`a) Trên $[0,1]$ thì $e^{-x^2}$ nhỏ nhất bằng bao nhiêu?`, r`d) Viết $A$ thành ảnh ngược của $(1,\infty)$, hoặc tìm bán kính quả cầu từ câu a).`],
 [b(r`a) Bạn có chặn dưới trọng số ($e^{-x^2}\ge e^{-1}$ trên $[0,1]$) rồi mới lấy tích phân không?`, .5, "cau-8/1", "y", "danhgia"),
  b(r`b) Bạn có viết $0\le p(f_n,f)\le\alpha d(f_n,f)\to0$ không?`, .5, "cau-8/2", "y", "khung"),
@@ -32,7 +32,7 @@ Vt("ham", "de-k1-2021-b5", "Đề kỳ 1 20–21, bài 5", "de", "Dãy hàm", "T
 
 a) Chứng minh nếu $x_n\to x$ theo $d$ thì $x_n\to x$ theo $p$.
 
-b) Với $n\in\mathbb N^*$, cho $x_n(t)=n|t|$ nếu $|t|<\frac1n$ và $x_n(t)=1$ nếu $\frac1n\le|t|\le1$. Khảo sát sự hội tụ của dãy $(x_n)$ theo hai metric $p$ và $d$.`,
+b) Với $n\in\mathbb Z_+$, cho $x_n(t)=n|t|$ nếu $|t|<\frac1n$ và $x_n(t)=1$ nếu $\frac1n\le|t|\le1$. Khảo sát sự hội tụ của dãy $(x_n)$ theo hai metric $p$ và $d$.`,
 [r`a) Chặn cả hai trọng số trên $[-1,1]$.`, r`b) Đoán giới hạn theo $p$ trước. Đừng mặc định là 0.`],
 [b(r`a) Bạn có chặn trên $1+t^2e^{-t}\le1+e$ và chặn dưới $e^{-t^2}\ge e^{-1}$ trên $[-1,1]$ không?`, .75, "cau-8/1", "y", "danhgia"),
  b(r`a) Bạn có suy ra $p\le Cd$ rồi kết luận không?`, .5, "cau-8/2", "y", "khung"),
@@ -57,7 +57,7 @@ Vt("ham", "de-k2-2021-c3", "Đề kỳ 2 20–21, câu 3", "de", "Dãy hàm", "K
 
 (3) Cho $A$ là tập compact trong $(X,d)$. Chứng minh $A$ là tập compact trong $(X,d_1)$.
 
-(4) Xét tính đóng trong $(X,d)$ của tập $M=\{x\in X:0\le x(t)\le1\ \forall t\in[0,1]\text{ và }x\text{ là toàn ánh lên }[0,1]\}$.`,
+(4) Xét tính đóng trong $(X,d)$ của tập $M=\{x\in X\mid 0\le x(t)\le1\ \forall t\in[0,1]\text{ và }x\text{ là toàn ánh lên }[0,1]\}$.`,
 [r`(3) $A$ là ảnh của chính nó qua ánh xạ nào?`, r`(4) Cho $s\in[0,1]$. Mỗi $x_n$ có $t_n$ với $x_n(t_n)=s$. $[0,1]$ compact.`],
 [b(r`(1) Bạn có tính $d_1(x_n,0)=\frac1{2n}$ không?`, .75, "cau-9-10/0", "y", "danhgia"),
  b(r`(2) Bạn có giải thích vì sao giới hạn theo $d$ (nếu có) **phải** là 0 không?`, .5, "cau-9-10/1", "y", "gioihan"),
@@ -77,7 +77,7 @@ Cho $s\in[0,1]$. Vì $x_n$ toàn ánh nên có $t_n$ với $x_n(t_n)=s$. Do $[0,
 
 $|x(t)-s|\le|x(t)-x(t_{n_k})|+|x(t_{n_k})-x_{n_k}(t_{n_k})|\le|x(t)-x(t_{n_k})|+d(x,x_{n_k})\to0$,
 
-vì $x$ liên tục và $x_{n_k}\to x$ theo $d$. Vậy $x(t)=s$, tức $x$ toàn ánh lên $[0,1]$ và $x\in M$. Do đó $M$ đóng.`);
+vì $x$ liên tục và $x_{n_k}\to x$ theo $d$. Vậy $x(t)=s$, tức $x$ toàn ánh lên $[0,1]$ và $x\in M$. Do đó $M$ đóng.`, "Đề gốc ghi “x là toàn ánh”; ở đây hiểu là toàn ánh lên đoạn [0,1]");
 
 Vt("ham", "de-k1-2122-c2", "Đề kỳ 1 21–22, câu 2", "de", "Dãy hàm", "Trung bình", r`Trên $X=C[0,1]$ xét $d(x,y)=\max_{t\in[0,1]}|x(t)-y(t)|$ và $p(x,y)=\int_0^1|x(t)-y(t)|dt$. Cho $x_n(t)=n(t^n-t^{n+1})$.
 
@@ -131,7 +131,7 @@ r`**a)** Cho $m\ge n$. Hai hàm bằng nhau khi $|t|\ge\frac1n$. Khi $0\le t<\fr
 
 Cho $c\in(0,1)$. Với $n>\frac1c$ thì $x_n=1$ trên $[c,1]$ nên $\int_c^1|1-x(t)|dt\le\rho(x_n,x)\to0$, suy ra tích phân bằng 0. Vì $|1-x|$ liên tục, không âm nên $x=1$ trên $[c,1]$. Do $c$ tùy ý, $x=1$ trên $(0,1]$. Tương tự $x=-1$ trên $[-1,0)$.
 
-Khi đó $x$ không liên tục tại 0, mâu thuẫn. Vậy $(X,\rho)$ không đầy đủ.`, "Cùng dạng: đề kỳ 2 23–24, câu 1b");
+Khi đó $x$ không liên tục tại 0, mâu thuẫn. Vậy $(X,\rho)$ không đầy đủ.`);
 
 Vt("ham", "de-k2-2425-c1b", "Đề kỳ 2 24–25, câu 1b", "de", "Dãy hàm", "Trung bình", r`Trên $X=C[0,1]$ xét $d_1(x,y)=\max_{t\in[0,1]}|x(t)-y(t)|$ và $d_2(x,y)=\int_0^1|x(t)-y(t)|dt$. Cho $x_n(t)=1-nt$ nếu $0\le t<\frac1n$ và $x_n(t)=0$ nếu $\frac1n\le t\le1$. Chứng minh $(x_n)$ hội tụ về hàm 0 trên $(X,d_2)$. Từ đó chứng minh ánh xạ đồng nhất $I:(X,d_2)\to(X,d_1)$ không liên tục.`,
 [r`Muốn chứng minh không liên tục, tìm một dãy hội tụ mà ảnh không hội tụ về đúng chỗ.`],
@@ -142,7 +142,7 @@ r`$d_2(x_n,0)=\int_0^{1/n}(1-nt)dt=\frac1{2n}\to0$ nên $x_n\to0$ trên $(X,d_2)
 
 Giả sử $I:(X,d_2)\to(X,d_1)$ liên tục. Khi đó $I$ liên tục tại $0$, nên từ $x_n\to0$ trên $(X,d_2)$ suy ra $I(x_n)=x_n\to I(0)=0$ trên $(X,d_1)$.
 
-Nhưng $d_1(x_n,0)=\max_{t}|x_n(t)|=x_n(0)=1$ với mọi $n$, không tiến về 0. Mâu thuẫn. Vậy $I$ không liên tục (tại điểm 0).`, "Cùng dạng: đề kỳ 1 25–26, câu 1c");
+Nhưng $d_1(x_n,0)=\max_{t}|x_n(t)|=x_n(0)=1$ với mọi $n$, không tiến về 0. Mâu thuẫn. Vậy $I$ không liên tục (tại điểm 0).`);
 
 Vt("ham", "de-k2-2425-c1a", "Đề kỳ 2 24–25, câu 1a", "de", "Metric mới", "Trung bình", r`Cho không gian metric đầy đủ $(Y,d)$ và $X$ là tập khác rỗng, xét song ánh $f:X\to Y$. Đặt $d_1(x,y)=d(f(x),f(y))$ với mọi $x,y\in X$. Chứng minh $(X,d_1)$ là không gian metric đầy đủ.`,
 [r`Đơn ánh dùng ở tiên đề nào? Toàn ánh dùng ở đâu?`],
@@ -167,7 +167,7 @@ Giả sử $x_n\to x$ theo $d$. Vì $\rho\le d$ nên $x_n\to x$ theo $\rho$, do 
 
 Kết luận: $(x_n)$ hội tụ về 0 theo $\rho$ và không hội tụ theo $d$.`);
 
-Vt("ham", "bt-x0-bang-0", "Biến thể: tập {x : x(0) = 0}", "bienthe", "Có phải… không?", "Trung bình", r`Trên $C[0,1]$ cho $M=\{x:x(0)=0\}$. $M$ có đóng theo metric max $d$ không? Có đóng theo metric tích phân $\rho$ không?`,
+Vt("ham", "bt-x0-bang-0", "Biến thể: tập {x : x(0) = 0}", "bienthe", "Có phải… không?", "Trung bình", r`Trên $C[0,1]$ cho $M=\{x\mid x(0)=0\}$. $M$ có đóng theo metric max $d$ không? Có đóng theo metric tích phân $\rho$ không?`,
 [r`Hội tụ theo $\rho$ có giữ giá trị tại điểm 0 không?`],
 [b(r`Theo $d$: bạn có dùng $|x_n(0)-x(0)|\le d(x_n,x)$ để suy ra $x(0)=0$ không?`, .75, "dl-6-5/0", "y", "khung"),
  b(r`Theo $\rho$: bạn có đưa ra dãy **cụ thể** trong $M$ hội tụ về một hàm ngoài $M$ không?`, .5, "dl-6-2/1", "y", "cuthe"),
@@ -177,13 +177,13 @@ r`**Theo $d$: đóng.** Cho $(x_n)\subset M$, $x_n\to x$ theo $d$. Khi đó $|x(
 **Theo $\rho$: không đóng.** Xét $x_n(t)=\min\{nt,1\}$. $x_n(0)=0$ nên $x_n\in M$. Gọi $\mathbf 1$ là hàm hằng 1: $\rho(x_n,\mathbf 1)=\int_0^{1/n}(1-nt)dt=\frac1{2n}\to0$. Vậy $x_n\to\mathbf 1$ theo $\rho$ nhưng $\mathbf 1(0)=1\ne0$ nên $\mathbf 1\notin M$. Do đó $M$ không đóng.`);
 
 /* ===== HỌ TẬP LẠ ===== */
-Vt("tapla", "de-k1-1819-b1", "Đề kỳ 1 18–19, bài 1", "de", "Họ tập lạ", "Trung bình", r`Cho $\mathcal T=\{U\subset\mathbb R:U=\varnothing\text{ hoặc }\mathbb R\setminus U\text{ hữu hạn}\}$.
+Vt("tapla", "de-k1-1819-b1", "Đề kỳ 1 18–19, bài 1", "de", "Họ tập lạ", "Trung bình", r`Cho $\mathcal T=\{U\subset\mathbb R\mid U=\varnothing\text{ hoặc }\mathbb R-U\text{ hữu hạn}\}$.
 
 a) Chứng minh $\mathcal T$ là một topo trên $\mathbb R$.
 
 b) Không gian topo $(\mathbb R,\mathcal T)$ có phải không gian $T_2$ không?
 
-c) Tập $A=\{\frac1n:n\in\mathbb N^*\}$ có phải tập trù mật trên $(\mathbb R,\mathcal T)$ không?`,
+c) Tập $A=\{\frac1n\mid n\in\mathbb Z_+\}$ có phải tập trù mật trên $(\mathbb R,\mathcal T)$ không?`,
 [r`a) Làm việc với phần bù. Nhớ tách trường hợp tập rỗng.`, r`b) Hai tập mở khác rỗng có thể rời nhau không?`],
 [b(r`a) Bạn có kiểm tra $\varnothing$ và $\mathbb R$ không?`, .25, "dn-1-1/0", "tb", "truonghop"),
  b(r`a) Với hợp tùy ý, bạn có dùng De Morgan và một tập $U_{\alpha_0}\ne\varnothing$ để chặn phần bù không?`, .5, "cau-68/0", "y", "khung"),
@@ -191,16 +191,16 @@ c) Tập $A=\{\frac1n:n\in\mathbb N^*\}$ có phải tập trù mật trên $(\ma
  b(r`b) Bạn có chứng minh hai tập mở khác rỗng bất kỳ luôn cắt nhau, dùng $\mathbb R$ **vô hạn** không?`, .75, "vd-bu-huu-han/0", "y", "khung"),
  b(r`b) Bạn có kết luận bằng hai điểm phân biệt cụ thể không?`, .25, "dn-t2/0", "tb", "cuthe"),
  b(r`c) Bạn có dùng tiêu chuẩn: mọi tập mở **khác rỗng** cắt $A$ không?`, .5, "dn-tru-mat/0", "y", "luongtu"),
- b(r`c) Bạn có nói $A$ vô hạn còn $\mathbb R\setminus U$ hữu hạn nên $A\not\subset\mathbb R\setminus U$ không?`, .5, "vd-bu-huu-han/1", "y", "khangdinh")],
-r`**a)** $\varnothing\in\mathcal T$; $\mathbb R\setminus\mathbb R=\varnothing$ hữu hạn nên $\mathbb R\in\mathcal T$.
+ b(r`c) Bạn có nói $A$ vô hạn còn $\mathbb R-U$ hữu hạn nên $A\not\subset\mathbb R-U$ không?`, .5, "vd-bu-huu-han/1", "y", "khangdinh")],
+r`**a)** $\varnothing\in\mathcal T$; $\mathbb R-\mathbb R=\varnothing$ hữu hạn nên $\mathbb R\in\mathcal T$.
 
-Hợp: cho $(U_\alpha)\subset\mathcal T$. Nếu mọi $U_\alpha=\varnothing$ thì hợp bằng $\varnothing\in\mathcal T$. Nếu có $U_{\alpha_0}\ne\varnothing$ thì $\mathbb R\setminus\bigcup U_\alpha=\bigcap(\mathbb R\setminus U_\alpha)\subset\mathbb R\setminus U_{\alpha_0}$, hữu hạn. Vậy $\bigcup U_\alpha\in\mathcal T$.
+Hợp: cho $(U_\alpha)\subset\mathcal T$. Nếu mọi $U_\alpha=\varnothing$ thì hợp bằng $\varnothing\in\mathcal T$. Nếu có $U_{\alpha_0}\ne\varnothing$ thì $\mathbb R-\bigcup U_\alpha=\bigcap(\mathbb R-U_\alpha)\subset\mathbb R-U_{\alpha_0}$, hữu hạn. Vậy $\bigcup U_\alpha\in\mathcal T$.
 
-Giao: cho $U_1,U_2\in\mathcal T$. Nếu có một tập rỗng thì $U_1\cap U_2=\varnothing\in\mathcal T$. Nếu không, $\mathbb R\setminus(U_1\cap U_2)=(\mathbb R\setminus U_1)\cup(\mathbb R\setminus U_2)$ hữu hạn nên $U_1\cap U_2\in\mathcal T$.
+Giao: cho $U_1,U_2\in\mathcal T$. Nếu có một tập rỗng thì $U_1\cap U_2=\varnothing\in\mathcal T$. Nếu không, $\mathbb R-(U_1\cap U_2)=(\mathbb R-U_1)\cup(\mathbb R-U_2)$ hữu hạn nên $U_1\cap U_2\in\mathcal T$.
 
-**b)** Không. Cho $U,V\in\mathcal T$ khác rỗng. Theo trên, $\mathbb R\setminus(U\cap V)$ hữu hạn, mà $\mathbb R$ vô hạn nên $U\cap V\neq\varnothing$. Vậy chẳng hạn hai điểm $0$ và $1$ không thể có hai tập mở rời nhau chứa chúng.
+**b)** Không. Cho $U,V\in\mathcal T$ khác rỗng. Theo trên, $\mathbb R-(U\cap V)$ hữu hạn, mà $\mathbb R$ vô hạn nên $U\cap V\neq\varnothing$. Vậy chẳng hạn hai điểm $0$ và $1$ không thể có hai tập mở rời nhau chứa chúng.
 
-**c)** Có. Cho $U\in\mathcal T$, $U\ne\varnothing$. $\mathbb R\setminus U$ hữu hạn còn $A$ vô hạn nên $A\not\subset\mathbb R\setminus U$, tức $A\cap U\neq\varnothing$. Vậy $A$ trù mật.`, "Ý a, b cũng ra ở đề kỳ 1 22–23, câu 1");
+**c)** Có. Cho $U\in\mathcal T$, $U\ne\varnothing$. $\mathbb R-U$ hữu hạn còn $A$ vô hạn nên $A\not\subset\mathbb R-U$, tức $A\cap U\neq\varnothing$. Vậy $A$ trù mật.`, "Ý a, b cũng ra ở đề kỳ 1 22–23, câu 1");
 
 Vt("tapla", "de-k1-1920-b1", "Đề kỳ 1 19–20, bài 1", "de", "Họ tập lạ", "Trung bình", r`Cho $\mathcal T$ là họ các tập con $U$ của $\mathbb R$ thỏa: $\forall x\in U,\exists r>0:(x-r,x+r)\subset U$.
 
@@ -208,13 +208,13 @@ a) Chứng minh $\mathcal T$ là một topo trên $\mathbb R$ bằng định ngh
 
 b) Chứng minh $(\mathbb R,\mathcal T)$ là không gian $T_2$, khả li và thỏa mãn tiên đề đếm được thứ nhất.
 
-c) Cho $A=\left\{\frac{2m-1}{2^n}:m,n\in\mathbb N^*\right\}$. Xác định phần trong và bao đóng của $A$ trong $\mathbb R$.`,
+c) Cho $A=\left\{\frac{2m-1}{2^n}\mid m,n\in\mathbb Z_+\right\}$. Xác định phần trong và bao đóng của $A$ trong $\mathbb R$.`,
 [r`c) $A\subset\mathbb Q$ nên phần trong là gì?`, r`c) Với $n$ cố định, các điểm $\frac{2m-1}{2^n}$ cách đều nhau bao nhiêu? Chúng đều dương.`],
 [b(r`a) Bạn có xét $\varnothing$ và $\mathbb R$ không?`, .25, "bd-1-2/0", "tb", "truonghop"),
  b(r`a) Hợp: bạn có lấy một $U_{\alpha_0}$ chứa $x$; giao: lấy $r=\min\{r_1,r_2\}$ không?`, .75, "bd-1-2/2", "y", "khung"),
  b(r`b) $T_2$: bạn có cho hai khoảng cụ thể bán kính $\frac{|x-y|}2$ và chỉ ra chúng rời nhau không?`, .5, "dn-t2/1", "y", "cuthe"),
  b(r`b) Khả li nhờ $\mathbb Q$; DD1 nhờ $(x-\frac1n,x+\frac1n)$: bạn có kiểm tra cả hai không?`, .5, "dn-dd1/2", "y", "khangdinh"),
- b(r`c) Bạn có nói mọi khoảng chứa số vô tỉ nên $A^0=\varnothing$ không?`, .25, "dl-1-4/0", "y", "khangdinh"),
+ b(r`c) Bạn có nói mọi khoảng chứa số vô tỉ nên $\operatorname{Int} A=\varnothing$ không?`, .25, "dl-1-4/0", "y", "khangdinh"),
  b(r`c) Bạn có chứng minh mọi $x\ge0$ là điểm dính, bằng cách chọn $n$ với $\frac2{2^n}<r$ không?`, .5, "dl-1-4/1", "y", "danhgia"),
  b(r`c) Bạn có loại các $x<0$ (vì $A\subset(0,\infty)$) không?`, .25, "dl-1-4/1", "y", "truonghop")],
 r`**a)** $\varnothing\in\mathcal T$ vì không có $x\in\varnothing$ nào vi phạm; $\mathbb R\in\mathcal T$ hiển nhiên. Hợp: nếu $x\in\bigcup U_\alpha$ thì $x\in U_{\alpha_0}$, có $r>0$ với $(x-r,x+r)\subset U_{\alpha_0}\subset\bigcup U_\alpha$. Giao: nếu $x\in U_1\cap U_2$, lấy $r_i$ với $(x-r_i,x+r_i)\subset U_i$, đặt $r=\min\{r_1,r_2\}>0$ thì $(x-r,x+r)\subset U_1\cap U_2$.
@@ -227,66 +227,66 @@ Khả li: $\mathbb Q$ đếm được. Tập mở khác rỗng chứa một kho�
 
 DD1: tại $x$, họ $(x-\frac1n,x+\frac1n)$, $n\ge1$, đếm được. Cho $V\ni x$ mở, có $r>0$ với $(x-r,x+r)\subset V$; chọn $\frac1n<r$ thì $(x-\frac1n,x+\frac1n)\subset V$.
 
-**c)** $A\subset\mathbb Q$, mà mọi khoảng $(x-r,x+r)$ chứa số vô tỉ, nên không khoảng nào nằm trong $A$: $A^0=\varnothing$.
+**c)** $A\subset\mathbb Q$, mà mọi khoảng $(x-r,x+r)$ chứa số vô tỉ, nên không khoảng nào nằm trong $A$: $\operatorname{Int} A=\varnothing$.
 
 Bao đóng: $A\subset(0,\infty)$ nên mọi $x<0$ có khoảng $(2x,0)$ không cắt $A$, do đó $x\notin\overline A$. Cho $x\ge0$ và $r>0$. Chọn $n$ với $\frac2{2^n}<r$. Trong nửa khoảng $[2^nx,2^nx+2)$ có đúng một số nguyên lẻ $k$; vì $k\ge2^nx\ge0$ nên $k\ge1$, viết $k=2m-1$. Khi đó $\frac{2m-1}{2^n}\in[x,x+\frac2{2^n})\subset(x-r,x+r)$. Vậy $x\in\overline A$.
 
-Kết luận: $A^0=\varnothing$, $\overline A=[0,+\infty)$.`);
+Kết luận: $\operatorname{Int} A=\varnothing$, $\overline A=[0,+\infty)$.`);
 
-Vt("tapla", "de-k3-2526-c4", "Đề kỳ 3 25–26, câu 4", "de", "Họ tập lạ", "Khó", r`Trên $\mathbb R$, xét họ $T_c=\{\varnothing\}\cup\{U\subset\mathbb R:\mathbb R\setminus U\text{ là tập compact theo topo thông thường }T_E\}$.
+Vt("tapla", "de-k3-2526-c4", "Đề kỳ 3 25–26, câu 4", "de", "Họ tập lạ", "Khó", r`Trên $\mathbb R$, xét họ $\mathcal T_c=\{\varnothing\}\cup\{U\subset\mathbb R\mid \mathbb R-U\text{ là tập compact theo topo thông thường }\mathcal T_E\}$.
 
-a) Chứng minh $(\mathbb R,T_c)$ là không gian topo.
+a) Chứng minh $(\mathbb R,\mathcal T_c)$ là không gian topo.
 
-b) $(\mathbb R,T_c)$ có phải là không gian $T_2$ không? Giải thích.
+b) $(\mathbb R,\mathcal T_c)$ có phải là không gian $T_2$ không? Giải thích.
 
-c) $(\mathbb R,T_c)$ có phải là không gian khả li không? Giải thích.
+c) $(\mathbb R,\mathcal T_c)$ có phải là không gian khả li không? Giải thích.
 
-d) Cho $(x_n)\subset\mathbb R$, thì $x_n\to x$ theo $T_c$ có tương đương với $x_n\to x$ theo $T_E$ hay không? Chiều nào có thì chứng minh, chiều nào không có thì nêu phản ví dụ.`,
-[r`a) Trong $\mathbb R$: compact là đóng và bị chặn. Giao các tập compact, hợp hai tập compact thế nào?`, r`c, d) So sánh $T_c$ với $T_E$: topo nào yếu hơn?`],
+d) Cho $(x_n)\subset\mathbb R$, thì $x_n\to x$ theo $\mathcal T_c$ có tương đương với $x_n\to x$ theo $\mathcal T_E$ hay không? Chiều nào có thì chứng minh, chiều nào không có thì nêu phản ví dụ.`,
+[r`a) Trong $\mathbb R$: compact là đóng và bị chặn. Giao các tập compact, hợp hai tập compact thế nào?`, r`c, d) So sánh $\mathcal T_c$ với $\mathcal T_E$: topo nào yếu hơn?`],
 [b(r`a) Bạn có kiểm tra $\varnothing$, $\mathbb R$ và tách trường hợp tập rỗng khi xét hợp, giao không?`, .5, "cau-68/2", "tb", "truonghop"),
  b(r`a) Hợp: bạn có nói phần bù là tập **đóng** nằm trong một tập compact nên compact không?`, .5, "cau-68/0", "y", "giathiet"),
  b(r`a) Giao: bạn có nói hợp **hai** tập compact là compact không?`, .25, "cau-68/1", "y", "huuhan"),
  b(r`b) Bạn có chỉ ra hai tập mở khác rỗng luôn cắt nhau vì $\mathbb R$ không compact không?`, .75, "dn-t2/1", "y", "khung"),
- b(r`c) Bạn có chỉ ra $T_c\subset T_E$ rồi suy ra $\mathbb Q$ trù mật không?`, .5, "dn-tru-mat/1", "y", "khung"),
- b(r`d) Chiều $T_E\Rightarrow T_c$: bạn có dùng $T_c\subset T_E$ không?`, .5, "dn-so-sanh/1", "y", "khung"),
- b(r`d) Chiều kia: bạn có cho dãy cụ thể như $x_n=n$ và **chứng minh** nó hội tụ theo $T_c$ không?`, .5, "dn-so-sanh/1", "y", "cuthe")],
-r`Nhắc lại: tập con của $\mathbb R$ compact (theo $T_E$) khi và chỉ khi đóng và bị chặn.
+ b(r`c) Bạn có chỉ ra $\mathcal T_c\subset \mathcal T_E$ rồi suy ra $\mathbb Q$ trù mật không?`, .5, "dn-tru-mat/1", "y", "khung"),
+ b(r`d) Chiều $\mathcal T_E\Rightarrow \mathcal T_c$: bạn có dùng $\mathcal T_c\subset \mathcal T_E$ không?`, .5, "dn-so-sanh/1", "y", "khung"),
+ b(r`d) Chiều kia: bạn có cho dãy cụ thể như $x_n=n$ và **chứng minh** nó hội tụ theo $\mathcal T_c$ không?`, .5, "dn-so-sanh/1", "y", "cuthe")],
+r`Nhắc lại: tập con của $\mathbb R$ compact (theo $\mathcal T_E$) khi và chỉ khi đóng và bị chặn.
 
-**a)** $\varnothing\in T_c$; $\mathbb R\setminus\mathbb R=\varnothing$ compact nên $\mathbb R\in T_c$.
+**a)** $\varnothing\in \mathcal T_c$; $\mathbb R-\mathbb R=\varnothing$ compact nên $\mathbb R\in \mathcal T_c$.
 
-Hợp: cho $(U_\alpha)\subset T_c$. Nếu mọi $U_\alpha=\varnothing$ thì hợp rỗng. Nếu có $U_{\alpha_0}\neq\varnothing$: có thể bỏ các tập rỗng, khi đó $\mathbb R\setminus\bigcup U_\alpha=\bigcap(\mathbb R\setminus U_\alpha)$ là giao các tập đóng nên đóng, và nằm trong tập compact $\mathbb R\setminus U_{\alpha_0}$, nên compact.
+Hợp: cho $(U_\alpha)\subset \mathcal T_c$. Nếu mọi $U_\alpha=\varnothing$ thì hợp rỗng. Nếu có $U_{\alpha_0}\neq\varnothing$: có thể bỏ các tập rỗng, khi đó $\mathbb R-\bigcup U_\alpha=\bigcap(\mathbb R-U_\alpha)$ là giao các tập đóng nên đóng, và nằm trong tập compact $\mathbb R-U_{\alpha_0}$, nên compact.
 
-Giao: nếu $U_1$ hoặc $U_2$ rỗng thì giao rỗng. Nếu không, $\mathbb R\setminus(U_1\cap U_2)=(\mathbb R\setminus U_1)\cup(\mathbb R\setminus U_2)$ là hợp hai tập compact nên compact.
+Giao: nếu $U_1$ hoặc $U_2$ rỗng thì giao rỗng. Nếu không, $\mathbb R-(U_1\cap U_2)=(\mathbb R-U_1)\cup(\mathbb R-U_2)$ là hợp hai tập compact nên compact.
 
-**b)** Không. Cho $U,V\in T_c$ khác rỗng. Theo trên $\mathbb R\setminus(U\cap V)$ compact, mà $\mathbb R$ không compact nên $U\cap V\ne\varnothing$. Do đó hai điểm $0$ và $1$ không tách được.
+**b)** Không. Cho $U,V\in \mathcal T_c$ khác rỗng. Theo trên $\mathbb R-(U\cap V)$ compact, mà $\mathbb R$ không compact nên $U\cap V\ne\varnothing$. Do đó hai điểm $0$ và $1$ không tách được.
 
-**c)** Có. Nếu $U\in T_c$, $U\neq\varnothing$ thì $\mathbb R\setminus U$ đóng theo $T_E$ nên $U\in T_E$; vậy $T_c\subset T_E$. Tập mở khác rỗng $U$ của $T_c$ là tập mở khác rỗng của $T_E$ nên cắt $\mathbb Q$. Vậy $\mathbb Q$ đếm được và trù mật trong $(\mathbb R,T_c)$.
+**c)** Có. Nếu $U\in \mathcal T_c$, $U\neq\varnothing$ thì $\mathbb R-U$ đóng theo $\mathcal T_E$ nên $U\in \mathcal T_E$; vậy $\mathcal T_c\subset \mathcal T_E$. Tập mở khác rỗng $U$ của $\mathcal T_c$ là tập mở khác rỗng của $\mathcal T_E$ nên cắt $\mathbb Q$. Vậy $\mathbb Q$ đếm được và trù mật trong $(\mathbb R,\mathcal T_c)$.
 
 **d)** Không tương đương.
 
-Nếu $x_n\to x$ theo $T_E$ thì theo $T_c$: cho $U\in T_c$ chứa $x$, vì $T_c\subset T_E$ nên $U\in T_E$, do đó $x_n\in U$ khi $n$ đủ lớn.
+Nếu $x_n\to x$ theo $\mathcal T_E$ thì theo $\mathcal T_c$: cho $U\in \mathcal T_c$ chứa $x$, vì $\mathcal T_c\subset \mathcal T_E$ nên $U\in \mathcal T_E$, do đó $x_n\in U$ khi $n$ đủ lớn.
 
-Chiều ngược sai: $x_n=n$ và $x=0$. Cho $U\in T_c$ chứa $0$. $\mathbb R\setminus U$ compact nên nằm trong $[-M,M]$ với $M>0$ nào đó. Với $n>M$ thì $n\notin\mathbb R\setminus U$, tức $n\in U$. Vậy $x_n\to0$ theo $T_c$, nhưng dãy $n$ không bị chặn nên không hội tụ theo $T_E$.`, "Ý a, b cũng ra ở đề kỳ 2 23–24, câu 3");
+Chiều ngược sai: $x_n=n$ và $x=0$. Cho $U\in \mathcal T_c$ chứa $0$. $\mathbb R-U$ compact nên nằm trong $[-M,M]$ với $M>0$ nào đó. Với $n>M$ thì $n\notin\mathbb R-U$, tức $n\in U$. Vậy $x_n\to0$ theo $\mathcal T_c$, nhưng dãy $n$ không bị chặn nên không hội tụ theo $\mathcal T_E$.`, "Ý a, b cũng ra ở đề kỳ 2 23–24, câu 3");
 
-Vt("tapla", "de-k2-2425-c3", "Đề kỳ 2 24–25, câu 3", "de", "Họ tập lạ", "Trung bình", r`Với mỗi $n\in\mathbb N$, đặt $A_n=\{n,n+1,n+2,\dots\}$. Xét họ $\tau=\{\varnothing\}\cup\{A_n:n\in\mathbb N\}$.
+Vt("tapla", "de-k2-2425-c3", "Đề kỳ 2 24–25, câu 3", "de", "Họ tập lạ", "Trung bình", r`Với mỗi $n\in\mathbb Z_+$, đặt $A_n=\{n,n+1,n+2,\dots\}$. Xét họ $\mathcal T=\{\varnothing\}\cup\{A_n\mid n\in\mathbb Z_+\}$.
 
-a) Chứng minh $(\mathbb N,\tau)$ là không gian topo.
+a) Chứng minh $(\mathbb Z_+,\mathcal T)$ là không gian topo.
 
-b) $(\mathbb N,\tau)$ có phải là không gian $T_2$ không? Giải thích.
+b) $(\mathbb Z_+,\mathcal T)$ có phải là không gian $T_2$ không? Giải thích.
 
-c) Nêu và chứng minh điều kiện cần và đủ để một tập hợp $A$ trù mật trong $(\mathbb N,\tau)$.`,
+c) Nêu và chứng minh điều kiện cần và đủ để một tập hợp $A$ trù mật trong $(\mathbb Z_+,\mathcal T)$.`,
 [r`Hợp của các $A_n$ là $A$ mấy? Giao của $A_n$ và $A_m$?`, r`c) $A\cap A_n\neq\varnothing$ với mọi $n$ nói gì về $A$?`],
-[b(r`a) Bạn có chỉ ra $\mathbb N$ thuộc họ (là $A_n$ với $n$ nhỏ nhất) và xét $\varnothing$ không?`, .25, "dn-1-1/0", "tb", "truonghop"),
+[b(r`a) Bạn có chỉ ra $\mathbb Z_+$ thuộc họ (là $A_n$ với $n$ nhỏ nhất) và xét $\varnothing$ không?`, .25, "dn-1-1/0", "tb", "truonghop"),
  b(r`a) Hợp: bạn có dùng số **nhỏ nhất** của tập chỉ số, và nói vì sao nó tồn tại không?`, .5, "dn-1-1/1", "y", "khung"),
  b(r`a) Giao: bạn có viết $A_n\cap A_m=A_{\max\{n,m\}}$ không?`, .25, "dn-1-1/2", "y", "khung"),
  b(r`b) Bạn có nói hai tập mở khác rỗng luôn cắt nhau và kết luận với hai điểm cụ thể không?`, 1, "dn-t2/1", "y", "cuthe"),
  b(r`c) Bạn có nêu đúng điều kiện: $A$ **vô hạn** không?`, .25, "dn-tru-mat/0", "y", "khung"),
  b(r`c) Bạn có chứng minh cả hai chiều không?`, .75, "dn-tru-mat/0", "y", "truonghop")],
-r`**a)** $\varnothing\in\tau$. Gọi $n_0$ là số tự nhiên nhỏ nhất, $\mathbb N=A_{n_0}\in\tau$.
+r`**a)** $\varnothing\in\mathcal T$. Gọi $n_0$ là số tự nhiên nhỏ nhất, $\mathbb Z_+=A_{n_0}\in\mathcal T$.
 
-Hợp: cho một họ các tập thuộc $\tau$, bỏ các tập rỗng (nếu tất cả rỗng thì hợp là $\varnothing$). Còn lại các $A_n$ với $n\in J\neq\varnothing$. Tập $J\subset\mathbb N$ khác rỗng nên có phần tử nhỏ nhất $m$. Vì $A_n\subset A_m$ khi $n\ge m$ nên hợp bằng $A_m\in\tau$.
+Hợp: cho một họ các tập thuộc $\mathcal T$, bỏ các tập rỗng (nếu tất cả rỗng thì hợp là $\varnothing$). Còn lại các $A_n$ với $n\in J\neq\varnothing$. Tập $J\subset\mathbb Z_+$ khác rỗng nên có phần tử nhỏ nhất $m$. Vì $A_n\subset A_m$ khi $n\ge m$ nên hợp bằng $A_m\in\mathcal T$.
 
-Giao: $A_n\cap A_m=A_{\max\{n,m\}}\in\tau$; nếu có tập rỗng thì giao rỗng.
+Giao: $A_n\cap A_m=A_{\max\{n,m\}}\in\mathcal T$; nếu có tập rỗng thì giao rỗng.
 
 **b)** Không. Hai tập mở khác rỗng bất kỳ $A_n,A_m$ có giao $A_{\max\{n,m\}}\neq\varnothing$. Vậy hai điểm phân biệt, chẳng hạn $1$ và $2$, không thể có hai tập mở rời nhau chứa chúng.
 
@@ -294,26 +294,26 @@ Giao: $A_n\cap A_m=A_{\max\{n,m\}}\in\tau$; nếu có tập rỗng thì giao r�
 
 (⇒) $A$ trù mật thì $A\cap A_n\ne\varnothing$ với mọi $n$, tức với mọi $n$ có $a\in A$, $a\ge n$. Vậy $A$ không bị chặn trên nên vô hạn.
 
-(⇐) $A$ vô hạn thì $A$ không bị chặn trên (tập con bị chặn của $\mathbb N$ là hữu hạn). Với mọi $n$ có $a\in A$, $a\ge n$, tức $a\in A\cap A_n$. Mọi tập mở khác rỗng có dạng $A_n$ nên $A$ trù mật.`);
+(⇐) $A$ vô hạn thì $A$ không bị chặn trên (tập con bị chặn của $\mathbb Z_+$ là hữu hạn). Với mọi $n$ có $a\in A$, $a\ge n$, tức $a\in A\cap A_n$. Mọi tập mở khác rỗng có dạng $A_n$ nên $A$ trù mật.`);
 
-Vt("tapla", "de-k1-2526-c3", "Đề kỳ 1 25–26, câu 3", "de", "Họ tập lạ", "Trung bình", r`Cho $X$ là tập vô hạn và $a,b\in X$ ($a\neq b$). Cho $\tau=\{\varnothing\}\cup\{A\subset X:a\in A\}$ và $\tau'=\{\varnothing\}\cup\{A\subset X:a\in A\text{ hoặc }b\in A\}$.
+Vt("tapla", "de-k1-2526-c3", "Đề kỳ 1 25–26, câu 3", "de", "Họ tập lạ", "Trung bình", r`Cho $X$ là tập vô hạn và $a,b\in X$ ($a\neq b$). Cho $\mathcal T=\{\varnothing\}\cup\{A\subset X\mid a\in A\}$ và $\mathcal T'=\{\varnothing\}\cup\{A\subset X\mid a\in A\text{ hoặc }b\in A\}$.
 
-a) Kiểm tra xem $\tau$ và $\tau'$ có phải là các topo hay không.
+a) Kiểm tra xem $\mathcal T$ và $\mathcal T'$ có phải là các topo hay không.
 
-b) Xác định xem không gian topo $(X,\tau)$ có khả li, $T_2$ hay không. Tìm điều kiện cần và đủ để một tập hợp là trù mật trong $(X,\tau)$.
+b) Xác định xem không gian topo $(X,\mathcal T)$ có khả li, $T_2$ hay không. Tìm điều kiện cần và đủ để một tập hợp là trù mật trong $(X,\mathcal T)$.
 
-c) Cho $B=\{a,b\}$, $C=\{b\}$. Tìm $\overline B,B^0,\partial B,\overline C,C^0,\partial C$ (trong $(X,\tau)$).`,
-[r`a) Với $\tau'$, thử giao hai tập: một tập chứa $a$, một tập chứa $b$.`, r`c) Các tập đóng của $\tau$ có dạng gì?`],
-[b(r`a) $\tau$ là topo: bạn có kiểm tra đủ ba điều kiện, có xét tập rỗng không?`, .5, "dn-1-1/0", "y", "truonghop"),
- b(r`a) $\tau'$ không là topo: bạn có đưa ra hai tập **cụ thể** có giao không thuộc $\tau'$ không?`, .5, "dn-1-1/2", "y", "cuthe"),
+c) Cho $B=\{a,b\}$, $C=\{b\}$. Tìm $\overline B,\operatorname{Int} B,\operatorname{Bd}B,\overline C,\operatorname{Int} C,\operatorname{Bd}C$ (trong $(X,\mathcal T)$).`,
+[r`a) Với $\mathcal T'$, thử giao hai tập: một tập chứa $a$, một tập chứa $b$.`, r`c) Các tập đóng của $\mathcal T$ có dạng gì?`],
+[b(r`a) $\mathcal T$ là topo: bạn có kiểm tra đủ ba điều kiện, có xét tập rỗng không?`, .5, "dn-1-1/0", "y", "truonghop"),
+ b(r`a) $\mathcal T'$ không là topo: bạn có đưa ra hai tập **cụ thể** có giao không thuộc $\mathcal T'$ không?`, .5, "dn-1-1/2", "y", "cuthe"),
  b(r`b) Khả li: bạn có chỉ ra tập đếm được trù mật cụ thể $\{a\}$ không?`, .25, "dn-tru-mat/1", "y", "cuthe"),
  b(r`b) Không $T_2$: bạn có nói hai tập mở khác rỗng luôn cùng chứa $a$ không?`, .25, "dn-t2/1", "y", "khung"),
  b(r`b) Trù mật ⇔ $a\in A$: bạn có chứng minh cả hai chiều không?`, .5, "dn-tru-mat/2", "y", "truonghop"),
  b(r`c) Bạn có xác định đúng dạng tập đóng (là $X$ hoặc không chứa $a$) rồi suy ra $\overline B=X$, $\overline C=\{b\}$ không?`, .5, "dl-1-4/1", "y", "khung"),
- b(r`c) Bạn có đúng $B^0=B$, $\partial B=X\setminus B$, $C^0=\varnothing$, $\partial C=\{b\}$ không?`, .5, "dl-1-4/2", "y", "khung")],
-r`**a)** $\tau$ là topo: $\varnothing\in\tau$, $a\in X$ nên $X\in\tau$. Hợp một họ tập thuộc $\tau$: nếu tất cả rỗng thì hợp rỗng, nếu không thì hợp chứa $a$. Giao hai tập: nếu có tập rỗng thì giao rỗng, nếu không thì giao chứa $a$.
+ b(r`c) Bạn có đúng $\operatorname{Int} B=B$, $\operatorname{Bd}B=X-B$, $\operatorname{Int} C=\varnothing$, $\operatorname{Bd}C=\{b\}$ không?`, .5, "dl-1-4/2", "y", "khung")],
+r`**a)** $\mathcal T$ là topo: $\varnothing\in\mathcal T$, $a\in X$ nên $X\in\mathcal T$. Hợp một họ tập thuộc $\mathcal T$: nếu tất cả rỗng thì hợp rỗng, nếu không thì hợp chứa $a$. Giao hai tập: nếu có tập rỗng thì giao rỗng, nếu không thì giao chứa $a$.
 
-$\tau'$ không là topo: vì $X$ vô hạn nên có $c\in X\setminus\{a,b\}$. $\{a,c\}\in\tau'$, $\{b,c\}\in\tau'$ nhưng $\{a,c\}\cap\{b,c\}=\{c\}$ khác rỗng, không chứa $a$ cũng không chứa $b$, nên không thuộc $\tau'$.
+$\mathcal T'$ không là topo: vì $X$ vô hạn nên có $c\in X-\{a,b\}$. $\{a,c\}\in\mathcal T'$, $\{b,c\}\in\mathcal T'$ nhưng $\{a,c\}\cap\{b,c\}=\{c\}$ khác rỗng, không chứa $a$ cũng không chứa $b$, nên không thuộc $\mathcal T'$.
 
 **b)** Trù mật: $A$ trù mật khi và chỉ khi $a\in A$. (⇒) $\{a\}$ mở khác rỗng nên cắt $A$, do đó $a\in A$. (⇐) Mọi tập mở khác rỗng chứa $a\in A$ nên cắt $A$.
 
@@ -323,22 +323,22 @@ $T_2$: không. Hai tập mở $U\ni a$, $V\ni b$ bất kỳ đều khác rỗng 
 
 **c)** Tập đóng là phần bù của tập mở: $X$ và mọi tập **không** chứa $a$.
 
-$B=\{a,b\}$: tập đóng chứa $B$ phải chứa $a$ nên chỉ có $X$, vậy $\overline B=X$. $B$ chứa $a$ nên mở, $B^0=B$. $\partial B=\overline B\setminus B^0=X\setminus\{a,b\}$.
+$B=\{a,b\}$: tập đóng chứa $B$ phải chứa $a$ nên chỉ có $X$, vậy $\overline B=X$. $B$ chứa $a$ nên mở, $\operatorname{Int} B=B$. $\operatorname{Bd}B=\overline B-\operatorname{Int} B=X-\{a,b\}$.
 
-$C=\{b\}$: không chứa $a$ nên đóng, $\overline C=\{b\}$. Tập mở nằm trong $C$ chỉ có $\varnothing$, nên $C^0=\varnothing$. $\partial C=\{b\}$.`);
+$C=\{b\}$: không chứa $a$ nên đóng, $\overline C=\{b\}$. Tập mở nằm trong $C$ chỉ có $\varnothing$, nên $\operatorname{Int} C=\varnothing$. $\operatorname{Bd}C=\{b\}$.`);
 
 Vt("tapla", "de-k3-2526-c3", "Đề kỳ 3 25–26, câu 3", "de", "Họ tập lạ", "Trung bình", r`Cho tập hợp $A=\{a,b,c\}$.
 
-a) Tìm một topo $\tau$ trên $A$ sao cho $\tau$ chỉ có 4 phần tử (phải chứng minh $\tau$ là topo).
+a) Tìm một topo $\mathcal T$ trên $A$ sao cho $\mathcal T$ chỉ có 4 phần tử (phải chứng minh $\mathcal T$ là topo).
 
 b) Có tất cả bao nhiêu topo có 4 phần tử trên $A$ (chỉ cần liệt kê, không cần chứng minh)?`,
-[r`b) $\tau=\{\varnothing,A,S,T\}$. Hoặc $S\subset T$, hoặc $S,T$ là phần bù của nhau. Vì sao?`],
+[r`b) $\mathcal T=\{\varnothing,A,S,T\}$. Hoặc $S\subset T$, hoặc $S,T$ là phần bù của nhau. Vì sao?`],
 [b(r`a) Bạn có cho một họ cụ thể và kiểm tra hợp, giao của **từng cặp** không?`, .5, "dn-1-1/1", "y", "truonghop"),
  b(r`b) Bạn có đủ 6 topo dạng lồng nhau không?`, .25, "dn-1-1/2", "y", "truonghop"),
  b(r`b) Bạn có đủ 3 topo dạng phần bù và ra tổng 9 không?`, .25, "dn-1-1/2", "y", "truonghop")],
-r`**a)** Lấy $\tau=\{\varnothing,A,\{a\},\{a,b\}\}$. Có $\varnothing,A\in\tau$. Bốn tập này lồng nhau $\varnothing\subset\{a\}\subset\{a,b\}\subset A$ nên hợp của một họ bất kỳ là tập lớn nhất trong họ, giao hai tập là tập nhỏ hơn, đều thuộc $\tau$. Vậy $\tau$ là topo.
+r`**a)** Lấy $\mathcal T=\{\varnothing,A,\{a\},\{a,b\}\}$. Có $\varnothing,A\in\mathcal T$. Bốn tập này lồng nhau $\varnothing\subset\{a\}\subset\{a,b\}\subset A$ nên hợp của một họ bất kỳ là tập lớn nhất trong họ, giao hai tập là tập nhỏ hơn, đều thuộc $\mathcal T$. Vậy $\mathcal T$ là topo.
 
-**b)** Viết $\tau=\{\varnothing,A,S,T\}$ với $S\ne T$ là hai tập con thực sự, khác rỗng. $S\cap T$ và $S\cup T$ phải thuộc $\tau$, nên hoặc $S\subset T$ (hay ngược lại), hoặc $S\cap T=\varnothing$ và $S\cup T=A$.
+**b)** Viết $\mathcal T=\{\varnothing,A,S,T\}$ với $S\ne T$ là hai tập con thực sự, khác rỗng. $S\cap T$ và $S\cup T$ phải thuộc $\mathcal T$, nên hoặc $S\subset T$ (hay ngược lại), hoặc $S\cap T=\varnothing$ và $S\cup T=A$.
 
 Lồng nhau, một phần tử nằm trong hai phần tử, có 6: $\{a\}\subset\{a,b\}$; $\{a\}\subset\{a,c\}$; $\{b\}\subset\{a,b\}$; $\{b\}\subset\{b,c\}$; $\{c\}\subset\{a,c\}$; $\{c\}\subset\{b,c\}$.
 
@@ -346,33 +346,33 @@ Phần bù của nhau, có 3: $\{a\},\{b,c\}$; $\{b\},\{a,c\}$; $\{c\},\{a,b\}$.
 
 Tổng cộng **9** topo.`);
 
-Vt("tapla", "bt-bu-dem-duoc", "Biến thể: cùng dãy hội tụ, khác topo", "bienthe", "Có phải… không?", "Khó", r`Trên $\mathbb R$ cho $\tau$ gồm $\varnothing$ và các tập có phần bù đếm được, và $\sigma$ là topo rời rạc.
+Vt("tapla", "bt-bu-dem-duoc", "Biến thể: cùng dãy hội tụ, khác topo", "bienthe", "Có phải… không?", "Khó", r`Trên $\mathbb R$ cho $\mathcal T$ gồm $\varnothing$ và các tập có phần bù đếm được, và $\mathcal T'$ là topo rời rạc.
 
-a) Chứng minh $x_n\to x$ theo $\tau$ khi và chỉ khi có $n_0$ để $x_n=x$ với mọi $n\ge n_0$. Suy ra $\tau$ và $\sigma$ có cùng các dãy hội tụ, cùng giới hạn.
+a) Chứng minh $x_n\to x$ theo $\mathcal T$ khi và chỉ khi có $n_0$ để $x_n=x$ với mọi $n\ge n_0$. Suy ra $\mathcal T$ và $\mathcal T'$ có cùng các dãy hội tụ, cùng giới hạn.
 
-b) Chứng minh $\tau\ne\sigma$.
+b) Chứng minh $\mathcal T\ne\mathcal T'$.
 
 c) Đề kỳ 1 20–21, bài 4 yêu cầu chứng minh hai metric có cùng dãy hội tụ thì tương đương. Vì sao điều đó không mâu thuẫn với b)?`,
-[r`a) Bỏ đi các $x_n\neq x$ thì còn lại tập gì?`, r`c) Metric cho thêm tính chất nào mà $\tau$ không có?`],
-[b(r`a) Bạn có xét $U=\mathbb R\setminus\{x_n:x_n\neq x\}$ và nói vì sao $U$ mở, chứa $x$ không?`, .75, "cau-81/2", "y", "khung"),
- b(r`a) Bạn có chứng minh chiều ngược (dãy dừng thì hội tụ) và tiêu chuẩn cho $\sigma$ không?`, .5, "cau-81/2", "y", "truonghop"),
- b(r`b) Bạn có chỉ ra một tập cụ thể thuộc $\sigma$ mà không thuộc $\tau$ không?`, .25, "dn-so-sanh/0", "y", "cuthe"),
- b(r`c) Bạn có nói metric cho DD1, nên tiêu chuẩn dãy quyết định topo, còn $\tau$ không DD1 không?`, .5, "dn-dd1/2", "y", "giathiet")],
+[r`a) Bỏ đi các $x_n\neq x$ thì còn lại tập gì?`, r`c) Metric cho thêm tính chất nào mà $\mathcal T$ không có?`],
+[b(r`a) Bạn có xét $U=\mathbb R-\{x_n\mid x_n\neq x\}$ và nói vì sao $U$ mở, chứa $x$ không?`, .75, "cau-81/2", "y", "khung"),
+ b(r`a) Bạn có chứng minh chiều ngược (dãy dừng thì hội tụ) và tiêu chuẩn cho $\mathcal T'$ không?`, .5, "cau-81/2", "y", "truonghop"),
+ b(r`b) Bạn có chỉ ra một tập cụ thể thuộc $\mathcal T'$ mà không thuộc $\mathcal T$ không?`, .25, "dn-so-sanh/0", "y", "cuthe"),
+ b(r`c) Bạn có nói metric cho DD1, nên tiêu chuẩn dãy quyết định topo, còn $\mathcal T$ không DD1 không?`, .5, "dn-dd1/2", "y", "giathiet")],
 r`**a)** (⇐) Nếu $x_n=x$ với $n\ge n_0$ thì mọi tập mở chứa $x$ chứa $x_n$ khi $n\ge n_0$; điều này đúng với mọi topo.
 
-(⇒) Cho $x_n\to x$ theo $\tau$. Tập $E=\{x_n:x_n\ne x\}$ đếm được nên $U=\mathbb R\setminus E\in\tau$, và $x\in U$. Vậy có $n_0$ để $x_n\in U$ với mọi $n\ge n_0$. Mà $x_n\in U$ nghĩa là $x_n\notin E$, tức $x_n=x$.
+(⇒) Cho $x_n\to x$ theo $\mathcal T$. Tập $E=\{x_n\mid x_n\ne x\}$ đếm được nên $U=\mathbb R-E\in\mathcal T$, và $x\in U$. Vậy có $n_0$ để $x_n\in U$ với mọi $n\ge n_0$. Mà $x_n\in U$ nghĩa là $x_n\notin E$, tức $x_n=x$.
 
-Theo $\sigma$: $x_n\to x$ thì với tập mở $\{x\}$ có $n_0$ để $x_n=x$ khi $n\ge n_0$. Vậy hai topo có cùng dãy hội tụ, cùng giới hạn.
+Theo $\mathcal T'$: $x_n\to x$ thì với tập mở $\{x\}$ có $n_0$ để $x_n=x$ khi $n\ge n_0$. Vậy hai topo có cùng dãy hội tụ, cùng giới hạn.
 
-**b)** $\{0\}\in\sigma$ nhưng $\mathbb R\setminus\{0\}$ không đếm được nên $\{0\}\notin\tau$.
+**b)** $\{0\}\in\mathcal T'$ nhưng $\mathbb R-\{0\}$ không đếm được nên $\{0\}\notin\mathcal T$.
 
-**c)** Chứng minh của bài 4 dùng: ánh xạ đồng nhất giữ giới hạn dãy thì liên tục. Điều này đúng khi không gian nguồn là DD1, và không gian metric luôn DD1. Ở đây $(\mathbb R,\tau)$ không DD1, nên $\tau$ không sinh bởi metric nào, và định lí không áp dụng được. Không có mâu thuẫn.`);
+**c)** Chứng minh của bài 4 dùng: ánh xạ đồng nhất giữ giới hạn dãy thì liên tục. Điều này đúng khi không gian nguồn là DD1, và không gian metric luôn DD1. Ở đây $(\mathbb R,\mathcal T)$ không DD1, nên $\mathcal T$ không sinh bởi metric nào, và định lí không áp dụng được. Không có mâu thuẫn.`);
 
-Vt("tapla", "bt-tia-phai", "Biến thể: topo các tia", "bienthe", "Họ tập lạ", "Trung bình", r`Trên $\mathbb R$ cho $\tau=\{\varnothing,\mathbb R\}\cup\{(a,+\infty):a\in\mathbb R\}$.
+Vt("tapla", "bt-tia-phai", "Biến thể: topo các tia", "bienthe", "Họ tập lạ", "Trung bình", r`Trên $\mathbb R$ cho $\mathcal T=\{\varnothing,\mathbb R\}\cup\{(a,+\infty)\mid a\in\mathbb R\}$.
 
-a) Chứng minh $\tau$ là topo.
+a) Chứng minh $\mathcal T$ là topo.
 
-b) $(\mathbb R,\tau)$ có $T_2$ không? Có compact không?
+b) $(\mathbb R,\mathcal T)$ có $T_2$ không? Có compact không?
 
 c) Tìm điều kiện cần và đủ để $A\subset\mathbb R$ trù mật. Tìm $\overline{\{0\}}$.`,
 [r`a) Hợp các tia: xét inf của các đầu mút, có thể là $-\infty$.`, r`c) Các tập đóng có dạng gì?`],
@@ -382,7 +382,7 @@ c) Tìm điều kiện cần và đủ để $A\subset\mathbb R$ trù mật. Tì
  b(r`b) Không compact: bạn có đưa ra phủ cụ thể không có phủ con hữu hạn không?`, .5, "dn-compact/1", "y", "cuthe"),
  b(r`c) Trù mật ⇔ $A$ không bị chặn trên: đủ hai chiều?`, .5, "dn-tru-mat/0", "y", "truonghop"),
  b(r`c) $\overline{\{0\}}=(-\infty,0]$ nhờ dạng của tập đóng?`, .25, "dl-1-4/1", "y", "khung")],
-r`**a)** $\varnothing,\mathbb R\in\tau$. Hợp: bỏ các tập rỗng; nếu có $\mathbb R$ thì hợp là $\mathbb R$. Còn lại $\bigcup_i(a_i,\infty)$: đặt $m=\inf a_i$. Nếu $m=-\infty$ thì hợp là $\mathbb R$; nếu $m\in\mathbb R$ thì hợp là $(m,\infty)$, vì $x>m$ khi và chỉ khi có $a_i<x$. Giao: $(a,\infty)\cap(b,\infty)=(\max\{a,b\},\infty)$; giao với $\varnothing$ hay $\mathbb R$ hiển nhiên.
+r`**a)** $\varnothing,\mathbb R\in\mathcal T$. Hợp: bỏ các tập rỗng; nếu có $\mathbb R$ thì hợp là $\mathbb R$. Còn lại $\bigcup_i(a_i,\infty)$: đặt $m=\inf a_i$. Nếu $m=-\infty$ thì hợp là $\mathbb R$; nếu $m\in\mathbb R$ thì hợp là $(m,\infty)$, vì $x>m$ khi và chỉ khi có $a_i<x$. Giao: $(a,\infty)\cap(b,\infty)=(\max\{a,b\},\infty)$; giao với $\varnothing$ hay $\mathbb R$ hiển nhiên.
 
 **b)** Không $T_2$: hai tập mở khác rỗng bất kỳ có giao chứa một tia nên khác rỗng.
 
@@ -397,7 +397,7 @@ Vt("metric", "de-k1-1920-b5", "Đề kỳ 1 19–20, bài 5", "de", "Khoảng c�
 
 a) Chứng minh nếu dãy $(x_n)\subset X$ hội tụ về $x_0\in X$ thì $\lim d(x_n,A)=d(x_0,A)$.
 
-b) Chứng minh $\overline A=\{x\in X:d(x,A)=0\}$.
+b) Chứng minh $\overline A=\{x\in X\mid d(x,A)=0\}$.
 
 c) Giả sử $A$ compact trong $X$ và $x\in X$. Chứng minh có $a_0\in A$ sao cho $d(x,A)=d(x,a_0)$.`,
 [r`a) Chứng minh $|d(x,A)-d(y,A)|\le d(x,y)$ trước.`, r`c) Chọn dãy $a_n\in A$ có khoảng cách tiến về inf.`],
@@ -410,7 +410,7 @@ r`**a)** Cho $x,y\in X$. Với mọi $a\in A$: $d(x,A)\le d(x,a)\le d(x,y)+d(y,a
 
 **b)** $d(x,A)=0$ khi và chỉ khi với mọi $r>0$ có $a\in A$ với $d(x,a)<r$ (định nghĩa inf, và $d\ge0$), tức $B(x,r)\cap A\neq\varnothing$ với mọi $r>0$, tức $x\in\overline A$.
 
-**c)** Theo định nghĩa inf, với mỗi $n$ có $a_n\in A$ sao cho $d(x,A)\le d(x,a_n)<d(x,A)+\frac1n$. Vậy $d(x,a_n)\to d(x,A)$. Vì $A$ compact nên có dãy con $a_{n_k}\to a_0\in A$. Khi đó $d(x,a_{n_k})\to d(x,a_0)$, vì $|d(x,a_{n_k})-d(x,a_0)|\le d(a_{n_k},a_0)$. Giới hạn duy nhất nên $d(x,a_0)=d(x,A)$.`, "Bản in ý b ghi “x ∈ A”, ở đây đã sửa thành x ∈ X");
+**c)** Theo định nghĩa inf, với mỗi $n$ có $a_n\in A$ sao cho $d(x,A)\le d(x,a_n)<d(x,A)+\frac1n$. Vậy $d(x,a_n)\to d(x,A)$. Vì $A$ compact nên có dãy con $a_{n_k}\to a_0\in A$. Khi đó $d(x,a_{n_k})\to d(x,a_0)$, vì $|d(x,a_{n_k})-d(x,a_0)|\le d(a_{n_k},a_0)$. Giới hạn duy nhất nên $d(x,a_0)=d(x,A)$.`, "Bản in ý b ghi “x ∈ A”, ở đây sửa thành x ∈ X; đề gốc không nói A khác rỗng, ở đây ghi rõ thêm");
 
 Vt("metric", "de-k1-2021-b4", "Đề kỳ 1 20–21, bài 4", "de", "Metric tương đương", "Trung bình", r`Cho $d_1$ và $d_2$ là hai metric trên $X$. Giả sử rằng mọi dãy hội tụ về $x$ trong $(X,d_1)$ cũng hội tụ về $x$ trong $(X,d_2)$ và ngược lại. Chứng minh $d_1$ và $d_2$ tương đương theo nghĩa topo.`,
 [r`Viết ra định nghĩa tương đương theo nghĩa topo: ánh xạ nào phải liên tục?`],
@@ -454,15 +454,15 @@ r`**Metric.** $d_1\ge0$; $d_1(x,y)=0\iff|x-y|=0\iff x=y$; đối xứng hiển n
 
 **Không compact.** Xét $x_n=n$. Với $n\ne m$: $|n-m|\ge1$ nên $d_1(x_n,x_m)=1$. Do đó mọi dãy con của $(x_n)$ đều không là dãy Cauchy, nên không hội tụ. Vậy $(x_n)$ không có dãy con hội tụ và $(\mathbb R,d_1)$ không compact.`);
 
-Vt("metric", "de-k1-2526-c1", "Đề kỳ 1 25–26, câu 1a, 1b", "de", "Metric mới", "Trung bình", r`a) Trên $X=\mathbb R\setminus\mathbb Q$, với metric $d(x,y)=|x-y|$. Chứng minh $(X,d)$ là không gian khả li.
+Vt("metric", "de-k1-2526-c1", "Đề kỳ 1 25–26, câu 1a, 1b", "de", "Metric mới", "Trung bình", r`a) Trên $X=\mathbb R-\mathbb Q$, với metric $d(x,y)=|x-y|$. Chứng minh $(X,d)$ là không gian khả li.
 
 b) Trên một không gian metric $(X,d)$. Chứng minh $d_1(x,y)=\min\{1,d(x,y)\}$ là một metric, và $(X,d)$ đầy đủ khi và chỉ khi $(X,d_1)$ đầy đủ.`,
 [r`a) Tập đếm được phải nằm **trong** $X$, nên không dùng $\mathbb Q$ được. Tịnh tiến $\mathbb Q$ thì sao?`, r`b) So sánh dãy Cauchy của hai metric khi $\varepsilon<1$.`],
-[b(r`a) Bạn có đưa ra tập đếm được gồm toàn số **vô tỉ**, như $\{q+\sqrt2:q\in\mathbb Q\}$ không?`, .5, "dn-tru-mat/1", "y", "cuthe"),
+[b(r`a) Bạn có đưa ra tập đếm được gồm toàn số **vô tỉ**, như $\{q+\sqrt2\mid q\in\mathbb Q\}$ không?`, .5, "dn-tru-mat/1", "y", "cuthe"),
  b(r`a) Bạn có chứng minh tập đó trù mật trong $X$ không?`, .5, "dn-tru-mat/0", "y", "khangdinh"),
  b(r`b) Bạn có chứng minh $d_1$ là metric (tam giác chia trường hợp) không?`, .75, "cau-7/0", "y", "truonghop"),
  b(r`b) Bạn có chỉ ra với $0<\varepsilon<1$ thì $d<\varepsilon\iff d_1<\varepsilon$, nên cùng dãy Cauchy **và** cùng dãy hội tụ không?`, .75, "cau-7/2", "y", "khung")],
-r`**a)** Đặt $D=\{q+\sqrt2:q\in\mathbb Q\}$. $D$ đếm được, và mỗi $q+\sqrt2$ là số vô tỉ nên $D\subset X$. Cho $x\in X$ và $r>0$. Trong khoảng $(x-\sqrt2-r,\,x-\sqrt2+r)$ có $q\in\mathbb Q$, khi đó $|q+\sqrt2-x|<r$. Vậy mọi quả cầu của $X$ đều cắt $D$, tức $D$ trù mật. Do đó $(X,d)$ khả li.
+r`**a)** Đặt $D=\{q+\sqrt2\mid q\in\mathbb Q\}$. $D$ đếm được, và mỗi $q+\sqrt2$ là số vô tỉ nên $D\subset X$. Cho $x\in X$ và $r>0$. Trong khoảng $(x-\sqrt2-r,\,x-\sqrt2+r)$ có $q\in\mathbb Q$, khi đó $|q+\sqrt2-x|<r$. Vậy mọi quả cầu của $X$ đều cắt $D$, tức $D$ trù mật. Do đó $(X,d)$ khả li.
 
 **b)** $d_1\ge0$, $d_1(x,y)=0\iff d(x,y)=0\iff x=y$, đối xứng. Tam giác: nếu $d(x,y)\ge1$ hoặc $d(y,z)\ge1$ thì $d_1(x,y)+d_1(y,z)\ge1\ge d_1(x,z)$; nếu không thì $d_1(x,y)+d_1(y,z)=d(x,y)+d(y,z)\ge d(x,z)\ge d_1(x,z)$.
 

@@ -2,12 +2,10 @@
 // barem[i] = { hoi, diem, tram: "id-duong/số trạm" (mất ý thì quay lại đây), loai: "y" (quên ý) | "tb" (lỗi trình bày), nhom: loại lỗi trong loinhan.js }
 // Barem là đề xuất để tự chấm, không phải đáp án chính thức của trường.
 TQ.phutMoiDiem = { "Dễ": 6, "Trung bình": 8, "Khó": 10 };
-// Câu trong đề gốc nằm ngoài giáo trình (topo tích, topo yếu nhất, topo thương…), không soạn ở đây
-TQ.ngoaiGiaoTrinh = { "Kỳ 3 18–19": "câu 1", "Kỳ 1 19–20": "bài 4", "Kỳ 1 20–21": "bài 2", "Kỳ 2 20–21": "câu 1 và câu 2", "Kỳ 1 21–22": "câu 5" };
 TQ.viet = [
 {
   cum: "compact", id: "de-k1-1920-b3", nguon: "Đề kỳ 1 19–20, bài 3", kho: "de", loai: "Mệnh đề", muc: "Trung bình", duyet: true,
-  de: r`Cho $X$ là không gian topo $T_2$. Giả sử $A$ compact trong $X$ và $x_0\in X\setminus A$. Chứng minh tồn tại hai tập mở $U,V$ sao cho $x_0\in U$, $A\subset V$ và $U\cap V=\varnothing$.`,
+  de: r`Cho $X$ là không gian topo $T_2$. Giả sử $A$ compact trong $X$ và $x_0\in X-A$. Chứng minh tồn tại hai tập mở $U,V$ sao cho $x_0\in U$, $A\subset V$ và $U\cap V=\varnothing$.`,
   goiy: [r`Đây chính là hai trạm giữa của đường "Compact trong $T_2$ thì đóng".`, r`Tách $x_0$ với từng $a\in A$ trước, rồi mới nghĩ tới phủ.`],
   barem: [
     { hoi: r`Bạn có tách $x_0$ với **từng** $a\in A$, và ghi các tập mở phụ thuộc $a$ (như $U_a,V_a$) không?`, diem: .25, tram: "dl-4-1-2/1", loai: "y", nhom: "luongtu" },
@@ -26,7 +24,7 @@ Giả sử có $z\in U\cap V$. Vì $z\in V$ nên $z\in V_{a_i}$ với một $i$ 
 },
 {
   cum: "compact", id: "de-k1-1819-b2", nguon: "Đề kỳ 1 18–19, bài 2", ghichu: "Ý a cũng ra ở đề kỳ 1 25–26, câu 2c", kho: "de", loai: "Mệnh đề", muc: "Dễ", duyet: true,
-  de: r`Cho $A_1,A_2,\dots,A_n$ là $n$ tập compact trong không gian topo $X$ với $n\in\mathbb N^*$.
+  de: r`Cho $A_1,A_2,\dots,A_n$ là $n$ tập compact trong không gian topo $X$ với $n\in\mathbb Z_+$.
 
 a) Chứng minh $A=\bigcup_{k=1}^nA_k$ compact trong $X$.
 
@@ -48,7 +46,7 @@ b) Chứng minh nếu $X$ là không gian $T_2$ thì $B=\bigcap_{k=1}^nA_k$ comp
 Vì $B\subset A_1$ và $B$ đóng trong $X$ nên $B=B\cap A_1$ đóng trong không gian con $A_1$. Mà $A_1$ compact nên $B$ compact (ĐL 4.1(1)).`
 },
 {
-  cum: "compact", id: "de-k3-1819-c22", nguon: "Đề kỳ 3 18–19, câu 2.2", ghichu: "Đề gốc không ghi điểm, ở đây tạm tính 1 điểm.", kho: "de", loai: "Định lí", muc: "Trung bình", duyet: true,
+  cum: "compact", id: "de-k3-1819-c22", nguon: "Đề kỳ 3 18–19, câu 2.2", ghichu: "Đề hè 18–19 không ghi điểm, tạm tính 1 điểm", kho: "de", loai: "Định lí", muc: "Trung bình", duyet: true,
   de: r`Cho các không gian topo $X,Y$ và $f:X\to Y$. Cho $X$ là không gian compact, $Y$ là $T_2$-không gian, $f$ là song ánh liên tục. Chứng minh $f$ là ánh xạ đồng phôi.`,
   goiy: [r`Đưa về chứng minh $f$ là ánh xạ đóng.`, r`Đi vòng: đóng → compact → ảnh compact → đóng.`],
   barem: [
@@ -64,27 +62,27 @@ Vậy $f$ biến mọi tập đóng thành tập đóng, tức $f$ là ánh xạ
 },
 {
   cum: "tapla", id: "bt-loai-tru-0", nguon: "Biến thể: họ tập lạ", kho: "bienthe", loai: "Có phải… không?", muc: "Trung bình", duyet: true,
-  de: r`Trên $\mathbb R$ xét họ $\tau=\{\mathbb R\}\cup\{U\subset\mathbb R:0\notin U\}$.
+  de: r`Trên $\mathbb R$ xét họ $\mathcal T=\{\mathbb R\}\cup\{U\subset\mathbb R\mid 0\notin U\}$.
 
-a) Chứng minh $\tau$ là một topo trên $\mathbb R$.
+a) Chứng minh $\mathcal T$ là một topo trên $\mathbb R$.
 
-b) $(\mathbb R,\tau)$ có là không gian $T_2$ không? Có compact không? Giải thích.
+b) $(\mathbb R,\mathcal T)$ có là không gian $T_2$ không? Có compact không? Giải thích.
 
-c) Chứng minh mọi dãy trong $(\mathbb R,\tau)$ đều hội tụ về $0$. Giới hạn của một dãy có duy nhất không?`,
+c) Chứng minh mọi dãy trong $(\mathbb R,\mathcal T)$ đều hội tụ về $0$. Giới hạn của một dãy có duy nhất không?`,
   goiy: [r`Tập mở nào chứa điểm 0?`, r`Khi xét hợp và giao, chia trường hợp có tập bằng $\mathbb R$ hay không.`],
   barem: [
-    { hoi: r`a) Bạn có kiểm tra $\varnothing\in\tau$ (vì $0\notin\varnothing$) và $\mathbb R\in\tau$ không?`, diem: .25, tram: null, loai: "tb", nhom: "truonghop" },
+    { hoi: r`a) Bạn có kiểm tra $\varnothing\in\mathcal T$ (vì $0\notin\varnothing$) và $\mathbb R\in\mathcal T$ không?`, diem: .25, tram: null, loai: "tb", nhom: "truonghop" },
     { hoi: r`a) Với hợp **tùy ý**, bạn có chia hai trường hợp: có một tập bằng $\mathbb R$, hoặc mọi tập đều không chứa 0?`, diem: .25, tram: null, loai: "y", nhom: "truonghop" },
     { hoi: r`a) Với giao hai tập, bạn có xét cả trường hợp một tập bằng $\mathbb R$ không?`, diem: .25, tram: null, loai: "y", nhom: "truonghop" },
     { hoi: r`b) Bạn có chỉ ra tập mở duy nhất chứa 0 là $\mathbb R$, rồi kết luận không $T_2$ bằng một cặp điểm cụ thể?`, diem: .25, tram: "dn-t2/0", loai: "y", nhom: "cuthe" },
     { hoi: r`b) Bạn có chứng minh compact: phủ mở nào cũng phải chứa tập $\mathbb R$, và một tập đó đã đủ?`, diem: .5, tram: "dn-compact/1", loai: "y", nhom: "khung" },
     { hoi: r`c) Bạn có dùng đúng định nghĩa: tập mở chứa 0 chỉ có $\mathbb R$, nên $n_0=1$ dùng được cho mọi dãy?`, diem: .25, tram: "md-1-3/1", loai: "y", nhom: "luongtu" },
     { hoi: r`c) Bạn có đưa ra một dãy cụ thể có hai giới hạn, ví dụ dãy hằng bằng 1?`, diem: .25, tram: "md-1-3/2", loai: "y", nhom: "cuthe" }],
-  giai: r`**a)** $0\notin\varnothing$ nên $\varnothing\in\tau$; và $\mathbb R\in\tau$.
+  giai: r`**a)** $0\notin\varnothing$ nên $\varnothing\in\mathcal T$; và $\mathbb R\in\mathcal T$.
 
-Hợp: cho $(U_i)_{i\in I}\subset\tau$. Nếu có $U_i=\mathbb R$ thì $\bigcup U_i=\mathbb R\in\tau$. Nếu không, $0\notin U_i$ với mọi $i$ nên $0\notin\bigcup U_i$, tức $\bigcup U_i\in\tau$.
+Hợp: cho $(U_i)_{i\in I}\subset\mathcal T$. Nếu có $U_i=\mathbb R$ thì $\bigcup U_i=\mathbb R\in\mathcal T$. Nếu không, $0\notin U_i$ với mọi $i$ nên $0\notin\bigcup U_i$, tức $\bigcup U_i\in\mathcal T$.
 
-Giao: cho $U_1,U_2\in\tau$. Nếu một trong hai bằng $\mathbb R$ thì giao bằng tập còn lại, thuộc $\tau$. Nếu không, $0\notin U_1\cap U_2$ nên giao thuộc $\tau$. Vậy $\tau$ là topo.
+Giao: cho $U_1,U_2\in\mathcal T$. Nếu một trong hai bằng $\mathbb R$ thì giao bằng tập còn lại, thuộc $\mathcal T$. Nếu không, $0\notin U_1\cap U_2$ nên giao thuộc $\mathcal T$. Vậy $\mathcal T$ là topo.
 
 **b)** Tập mở duy nhất chứa $0$ là $\mathbb R$. Xét $0$ và $1$: nếu $U,V$ mở, $0\in U$, $1\in V$ thì $U=\mathbb R$ nên $U\cap V=V\ne\varnothing$. Vậy không gian không $T_2$.
 

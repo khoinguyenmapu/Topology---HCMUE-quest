@@ -9,13 +9,16 @@ window.TQ = window.TQ || {};
 TQ.cum = [
   { id: "ham", ten: "Dãy hàm trên C[a,b], Cauchy, đầy đủ" },
   { id: "tapla", ten: "Họ tập lạ, trù mật, khả li" },
-  { id: "lientuc", ten: "Ánh xạ liên tục, DD1 và dãy" },
+  { id: "lientuc", ten: "Ánh xạ liên tục, không gian con" },
+  { id: "dd1", ten: "DD1 và tiêu chuẩn dãy" },
   { id: "compact", ten: "T₂ và compact" },
-  { id: "htbc", ten: "Compact metric, hoàn toàn bị chặn, đồ thị đóng" },
+  { id: "htbc", ten: "Compact metric, hoàn toàn bị chặn" },
+  { id: "tich", ten: "Không gian tích, đồ thị đóng" },
   { id: "metric", ten: "Metric mới, mở, đóng, bao đóng" },
   { id: "co", ten: "Ánh xạ co, Cantor, Baire" },
   { id: "nen", ten: "Nền tảng: ảnh ngược, De Morgan, đếm được" },
-  { id: "lienthong", ten: "Liên thông (đọc thêm)" }
+  { id: "lienthong", ten: "Liên thông (đọc thêm)" },
+  { id: "docthem", ten: "Ngoài giáo trình, đã từng ra thi: topo tích, topo yếu nhất" }
 ];
 TQ.duong = [
 {
@@ -26,16 +29,16 @@ TQ.duong = [
       dung: r`Với **mọi** $x\neq y$ trong $X$, tồn tại tập mở $U\ni x$ và $V\ni y$ sao cho…`,
       nhan: r`Với mọi cặp $x\ne y$: có $U\ni x$, $V\ni y$ mở`,
       sai: [{ t: r`**Tồn tại** $x\neq y$ và tập mở $U\ni x$, $V\ni y$ sao cho…`,
-              vi: r`Một cặp tách được là chưa đủ. Trên $\mathbb R$ với $\tau=\{\mathbb R\}\cup\{U: 0\notin U\}$, hai điểm 1 và 2 tách được bằng $\{1\},\{2\}$, nhưng tập mở duy nhất chứa 0 là $\mathbb R$, nên 0 không tách được khỏi điểm nào.` }] },
+              vi: r`Một cặp tách được là chưa đủ. Trên $\mathbb R$ với $\mathcal T=\{\mathbb R\}\cup\{U\mid 0\notin U\}$, hai điểm 1 và 2 tách được bằng $\{1\},\{2\}$, nhưng tập mở duy nhất chứa 0 là $\mathbb R$, nên 0 không tách được khỏi điểm nào.` }] },
     { hoi: "Hai tập mở đó phải thỏa điều gì?",
       dung: r`$U\cap V=\varnothing$`,
       nhan: r`$U\cap V=\varnothing$`,
       sai: [{ t: r`$y\notin U$ và $x\notin V$`,
-              vi: r`Yếu hơn $T_2$. $\mathbb R$ với topo bù hữu hạn thỏa điều này (lấy $U=\mathbb R\setminus\{y\}$, $V=\mathbb R\setminus\{x\}$), nhưng hai tập mở khác rỗng của nó luôn cắt nhau.` },
+              vi: r`Yếu hơn $T_2$. $\mathbb R$ với topo bù hữu hạn thỏa điều này (lấy $U=\mathbb R-\{y\}$, $V=\mathbb R-\{x\}$), nhưng hai tập mở khác rỗng của nó luôn cắt nhau.` },
             { t: r`$U\neq V$`,
-              vi: r`Quá yếu. Trên $\{0,1\}$ với $\tau=\{\varnothing,\{0\},\{0,1\}\}$: $U=\{0\}$ và $V=\{0,1\}$ khác nhau nhưng vẫn cắt nhau.` }] }
+              vi: r`Quá yếu. Trên $\{0,1\}$ với $\mathcal T=\{\varnothing,\{0\},\{0,1\}\}$: $U=\{0\}$ và $V=\{0,1\}$ khác nhau nhưng vẫn cắt nhau.` }] }
   ],
-  bo: [{ hoi: r`$\mathbb R$ với topo bù hữu hạn có $T_2$ không?`, dap: r`Không. Nếu $U,V$ mở khác rỗng thì $\mathbb R\setminus(U\cap V)=(\mathbb R\setminus U)\cup(\mathbb R\setminus V)$ hữu hạn, nên $U\cap V\neq\varnothing$.`, pv: "bu-huu-han" }]
+  bo: [{ hoi: r`$\mathbb R$ với topo bù hữu hạn có $T_2$ không?`, dap: r`Không. Nếu $U,V$ mở khác rỗng thì $\mathbb R-(U\cap V)=(\mathbb R-U)\cup(\mathbb R-V)$ hữu hạn, nên $U\cap V\neq\varnothing$.`, pv: "bu-huu-han" }]
 },
 {
   id: "md-1-3", cum: "compact", loai: "Mệnh đề", ten: "Giới hạn duy nhất trong T₂", so: "MĐ 1.3", trang: "55", duyet: true,
@@ -48,14 +51,14 @@ TQ.duong = [
     { hoi: "Dùng giả thiết T₂ ra sao?",
       dung: r`Lấy $U\ni x$, $V\ni y$ mở với $U\cap V=\varnothing$.`,
       nhan: r`$T_2$: tách $U\ni x$, $V\ni y$, rời nhau`,
-      sai: [{ t: r`Lấy $U$ mở chứa $x$ không chứa $y$, $V$ mở chứa $y$ không chứa $x$.`, vi: r`Chưa đủ để có mâu thuẫn. Trong $\mathbb N$ với topo bù hữu hạn luôn có $U,V$ như vậy, thế mà dãy $x_n=n$ hội tụ về mọi điểm.`, pv: "bu-huu-han" }] },
+      sai: [{ t: r`Lấy $U$ mở chứa $x$ không chứa $y$, $V$ mở chứa $y$ không chứa $x$.`, vi: r`Chưa đủ để có mâu thuẫn. Trong $\mathbb Z_+$ với topo bù hữu hạn luôn có $U,V$ như vậy, thế mà dãy $x_n=n$ hội tụ về mọi điểm.`, pv: "bu-huu-han" }] },
     { hoi: "Lấy mâu thuẫn ở đâu?",
       dung: r`$x_n\in U$ khi $n\ge n_1$, $x_n\in V$ khi $n\ge n_2$. Với $n_0=\max\{n_1,n_2\}$ thì $x_{n_0}\in U\cap V=\varnothing$, vô lí.`,
       nhan: r`$n_0=\max\{n_1,n_2\}$: $x_{n_0}\in U\cap V$, vô lí`,
       sai: [{ t: r`Chọn $n_0=\min\{n_1,n_2\}$ thì $x_{n_0}\in U\cap V$.`, vi: r`Từ $\min$ trở đi mới chỉ chắc một trong hai điều kiện đúng. Cần cả hai nên phải lấy $\max$.` }] }
   ],
   bo: [
-    { hoi: r`Bỏ giả thiết $T_2$ thì sao?`, dap: r`Sai. Trong $\mathbb N$ với topo bù hữu hạn, $x_n=n$ hội tụ về mọi điểm.`, pv: "bu-huu-han" },
+    { hoi: r`Bỏ giả thiết $T_2$ thì sao?`, dap: r`Sai. Trong $\mathbb Z_+$ với topo bù hữu hạn, $x_n=n$ hội tụ về mọi điểm.`, pv: "bu-huu-han" },
     { hoi: r`Chiều ngược lại: mọi dãy có không quá một giới hạn thì $X$ là $T_2$?`, dap: r`Sai nói chung: $\mathbb R$ với topo bù đếm được. Đúng nếu thêm giả thiết $X$ là DD1 (Câu 80, đã ra ở đề kỳ 2 24–25).`, pv: "bu-dem-duoc" }]
 },
 {
@@ -83,14 +86,14 @@ TQ.duong = [
       nhan: r`Phủ mở bất kỳ $(V_\alpha)$ của $A$`,
       sai: [{ t: r`Chọn một phủ mở hữu hạn của $A$.`, vi: r`Phải làm việc với mọi phủ mở, không được tự chọn phủ dễ.` }] },
     { hoi: "Giả thiết compact là của X, mà họ này chỉ phủ A. Làm gì?",
-      dung: r`Thêm tập $X\setminus A$ (mở vì $A$ đóng) để được một phủ mở của $X$.`,
-      nhan: r`Thêm $X\setminus A$ (mở) để phủ cả $X$`,
+      dung: r`Thêm tập $X-A$ (mở vì $A$ đóng) để được một phủ mở của $X$.`,
+      nhan: r`Thêm $X-A$ (mở) để phủ cả $X$`,
       sai: [{ t: r`$X$ compact nên $(V_\alpha)$ có ngay phủ con hữu hạn.`, vi: r`$(V_\alpha)$ chưa phủ $X$, nên chưa dùng được tính compact của $X$. Lập luận này không dùng "$A$ đóng", nên nếu đúng thì mọi tập con của tập compact đều compact, vô lí với $(0,1)\subset[0,1]$.` },
             { t: r`Thêm chính tập $A$ vào họ.`, vi: r`$A$ đóng, chưa chắc mở, nên họ mới không còn là phủ mở.` }] },
     { hoi: "Kết thúc thế nào?",
-      dung: r`Rút phủ con hữu hạn của $X$ rồi bỏ $X\setminus A$ đi. Các $V_{\alpha_i}$ còn lại vẫn phủ $A$ vì $X\setminus A$ không chứa điểm nào của $A$.`,
-      nhan: r`Rút hữu hạn, bỏ $X\setminus A$: vẫn phủ $A$`,
-      sai: [{ t: r`Rút phủ con hữu hạn của $X$ và giữ nguyên, kể cả $X\setminus A$.`, vi: r`$X\setminus A$ có thể không thuộc họ $(V_\alpha)$ ban đầu, nên đó chưa phải phủ con của phủ đã cho.` }] }
+      dung: r`Rút phủ con hữu hạn của $X$ rồi bỏ $X-A$ đi. Các $V_{\alpha_i}$ còn lại vẫn phủ $A$ vì $X-A$ không chứa điểm nào của $A$.`,
+      nhan: r`Rút hữu hạn, bỏ $X-A$: vẫn phủ $A$`,
+      sai: [{ t: r`Rút phủ con hữu hạn của $X$ và giữ nguyên, kể cả $X-A$.`, vi: r`$X-A$ có thể không thuộc họ $(V_\alpha)$ ban đầu, nên đó chưa phải phủ con của phủ đã cho.` }] }
   ],
   bo: [
     { hoi: r`Bỏ giả thiết $A$ đóng?`, dap: r`Sai: $(0,1)\subset[0,1]$.`, pv: "nua-khoang" },
@@ -101,7 +104,7 @@ TQ.duong = [
   phat: r`$X$ là không gian $T_2$, $A$ compact trong $X$. Khi đó $A$ đóng trong $X$.`,
   tram: [
     { hoi: "Chứng minh A đóng bằng cách nào?",
-      dung: r`Chứng minh $X\setminus A$ mở: lấy $x\in X\setminus A$ tùy ý, tìm tập mở chứa $x$ và không cắt $A$.`,
+      dung: r`Chứng minh $X-A$ mở: lấy $x\in X-A$ tùy ý, tìm tập mở chứa $x$ và không cắt $A$.`,
       nhan: r`Lấy $x\notin A$, tìm tập mở quanh $x$ rời $A$`,
       sai: [{ t: r`Lấy dãy $(x_n)\subset A$, $x_n\to x$ rồi chứng minh $x\in A$.`, vi: r`Tiêu chuẩn dãy chỉ tương đương với tính đóng khi $X$ là DD1 (Câu 78). Ở đây $X$ chỉ được giả thiết $T_2$.`, pv: "bu-dem-duoc" },
             { t: r`Lấy một phủ mở của $A$ rồi rút phủ con hữu hạn.`, kieu: "lech", vi: r`Sẽ cần tới, nhưng lúc này chưa có phủ nào gắn với điều phải chứng minh. Phải tạo ra phủ đó từ giả thiết $T_2$.` }] },
@@ -115,12 +118,12 @@ TQ.duong = [
       sai: [{ t: r`Đặt $U=\bigcap_{a\in A}U_a$, khỏi cần rút phủ con.`, vi: r`Giao vô hạn tập mở có thể không mở: $\bigcap_n(-1/n,1/n)=\{0\}$ trong $\mathbb R$. Tính compact có mặt chính là để đưa về giao hữu hạn.` },
             { t: r`Rút phủ con hữu hạn từ họ $(U_a)_{a\in A}$.`, vi: r`Các $U_a$ là lân cận của $x$, chưa chắc phủ được $A$. Họ phủ $A$ là $(V_a)$, vì $a\in V_a$.` }] },
     { hoi: "Tập mở quanh x là tập nào?",
-      dung: r`$U=U_{a_1}\cap\dots\cap U_{a_n}$: mở, chứa $x$ và $U\cap A=\varnothing$. Vậy $X\setminus A$ mở.`,
+      dung: r`$U=U_{a_1}\cap\dots\cap U_{a_n}$: mở, chứa $x$ và $U\cap A=\varnothing$. Vậy $X-A$ mở.`,
       nhan: r`$U=\bigcap_{i=1}^nU_{a_i}$ mở, rời $A$`,
       sai: [{ t: r`$U=U_{a_1}\cup\dots\cup U_{a_n}$`, vi: r`$U_{a_1}$ chỉ chắc chắn rời $V_{a_1}$, nó có thể cắt $V_{a_2}$ và do đó cắt $A$. Phải lấy giao để rời tất cả $V_{a_i}$.` }] }
   ],
   bo: [
-    { hoi: r`Bỏ giả thiết $T_2$?`, dap: r`Sai: trong $\mathbb R$ với topo bù hữu hạn, $\mathbb N$ compact nhưng không đóng.`, pv: "bu-huu-han" },
+    { hoi: r`Bỏ giả thiết $T_2$?`, dap: r`Sai: trong $\mathbb R$ với topo bù hữu hạn, $\mathbb Z_+$ compact nhưng không đóng.`, pv: "bu-huu-han" },
     { hoi: r`Bỏ giả thiết $A$ compact?`, dap: r`Sai: $(0,1)$ không đóng trong $\mathbb R$.`, pv: "nua-khoang" }]
 },
 {
@@ -167,21 +170,21 @@ TQ.duong = [
 },
 {
   id: "vd-bu-huu-han", cum: "compact", loai: "Ví dụ", ten: "ℝ với topo bù hữu hạn", so: "Câu 68, 111", trang: "59, 71", duyet: true,
-  phat: r`Trên $\mathbb R$ xét $\tau=\{\varnothing\}\cup\{U:\mathbb R\setminus U\text{ hữu hạn}\}$. Không gian này có những tính chất gì?`,
+  phat: r`Trên $\mathbb R$ xét $\mathcal T=\{\varnothing\}\cup\{U\mid \mathbb R-U\text{ hữu hạn}\}$. Không gian này có những tính chất gì?`,
   tram: [
     { hoi: "Có T₂ không?",
       dung: r`Không: hai tập mở khác rỗng luôn cắt nhau.`,
       nhan: r`Không $T_2$: hai tập mở khác rỗng luôn cắt nhau`,
-      sai: [{ t: r`Có: với $x\ne y$ lấy $U=\mathbb R\setminus\{y\}$, $V=\mathbb R\setminus\{x\}$.`, vi: r`$U$ và $V$ có mở, nhưng $U\cap V=\mathbb R\setminus\{x,y\}\ne\varnothing$.` }] },
+      sai: [{ t: r`Có: với $x\ne y$ lấy $U=\mathbb R-\{y\}$, $V=\mathbb R-\{x\}$.`, vi: r`$U$ và $V$ có mở, nhưng $U\cap V=\mathbb R-\{x,y\}\ne\varnothing$.` }] },
     { hoi: "Có khả li không?",
-      dung: r`Có: $\mathbb N$ đếm được và trù mật, vì tập mở khác rỗng chỉ bỏ sót hữu hạn điểm.`,
-      nhan: r`Khả li: $\mathbb N$ trù mật (mọi tập vô hạn đều trù mật)`,
+      dung: r`Có: $\mathbb Z_+$ đếm được và trù mật, vì tập mở khác rỗng chỉ bỏ sót hữu hạn điểm.`,
+      nhan: r`Khả li: $\mathbb Z_+$ trù mật (mọi tập vô hạn đều trù mật)`,
       sai: [{ t: r`Không, vì $\mathbb R$ không đếm được.`, vi: r`Khả li chỉ cần một tập con **đếm được trù mật**, không đòi cả không gian đếm được.` }] },
     { hoi: "Có compact không?",
       dung: r`Có: một tập $U_0\neq\varnothing$ của phủ đã phủ hết trừ hữu hạn điểm; thêm mỗi điểm một tập là đủ.`,
       nhan: r`Compact: một tập của phủ chỉ sót hữu hạn điểm`,
       sai: [{ t: r`Không, vì $\mathbb R$ không bị chặn.`, vi: r`"Đóng và bị chặn" chỉ dùng cho $\mathbb R^n$ với topo thông thường. Ở đây topo khác, và "bị chặn" không phải khái niệm topo.` }] }
   ],
-  bo: [{ hoi: r`Tập $A=\{1/n: n\in\mathbb N^*\}$ có trù mật không? (Đề kỳ 1 18–19, câu 1c)`, dap: r`Có. $A$ vô hạn, mà tập mở $U\neq\varnothing$ chỉ bỏ sót hữu hạn điểm, nên $U\cap A\neq\varnothing$.`, pv: "bu-huu-han" }]
+  bo: [{ hoi: r`Tập $A=\{1/n\mid n\in\mathbb Z_+\}$ có trù mật không? (Đề kỳ 1 18–19, câu 1c)`, dap: r`Có. $A$ vô hạn, mà tập mở $U\neq\varnothing$ chỉ bỏ sót hữu hạn điểm, nên $U\cap A\neq\varnothing$.`, pv: "bu-huu-han" }]
 }
 ];

@@ -103,32 +103,32 @@ Dg("ham", "cau-40", "Bài tập", "Ánh xạ đồng nhất giữa hai metric", 
 ], [B(r`Hai metric này có tương đương topo không?`, r`Không, vì ánh xạ đồng nhất chỉ liên tục một chiều.`)]);
 
 /* ===== HỌ TẬP LẠ, TRÙ MẬT, KHẢ LI ===== */
-Dg("tapla", "dn-1-1", "Định nghĩa", "Topo", "ĐN 1.1", "52", r`Họ $\tau$ các tập con của $X$ là một topo trên $X$ khi nào?`, [
-  Tr("Hai tập nào phải có?", r`$\varnothing\in\tau$ và $X\in\tau$.`, r`$\varnothing,X\in\tau$`,
-    X(r`Chỉ cần $X\in\tau$.`, r`Họ $\{X\}$ không chứa $\varnothing$ nên không là topo. Ý này hay bị quên khi làm bài.`)),
-  Tr("Về hợp?", r`Hợp của một họ **tùy ý** các tập thuộc $\tau$ thuộc $\tau$.`, r`Hợp tùy ý`,
-    X(r`Hợp của hai tập thuộc $\tau$ thuộc $\tau$ là đủ.`, r`Trên $\mathbb N$, họ gồm $\mathbb N$ và mọi tập hữu hạn kín với hợp hai tập, nhưng $\bigcup_{n\ge2}\{n\}$ không thuộc họ.`)),
-  Tr("Về giao?", r`Giao của **hai** (do đó hữu hạn) tập thuộc $\tau$ thuộc $\tau$.`, r`Giao hữu hạn`,
-    X(r`Giao của một họ tùy ý các tập thuộc $\tau$ thuộc $\tau$.`, r`Đòi quá mạnh: topo thường trên $\mathbb R$ không thỏa, vì $\bigcap_n(-\frac1n,\frac1n)=\{0\}$ không mở.`))
+Dg("tapla", "dn-1-1", "Định nghĩa", "Topo", "ĐN 1.1", "52", r`Họ $\mathcal T$ các tập con của $X$ là một topo trên $X$ khi nào?`, [
+  Tr("Hai tập nào phải có?", r`$\varnothing\in\mathcal T$ và $X\in\mathcal T$.`, r`$\varnothing,X\in\mathcal T$`,
+    X(r`Chỉ cần $X\in\mathcal T$.`, r`Họ $\{X\}$ không chứa $\varnothing$ nên không là topo. Ý này hay bị quên khi làm bài.`)),
+  Tr("Về hợp?", r`Hợp của một họ **tùy ý** các tập thuộc $\mathcal T$ thuộc $\mathcal T$.`, r`Hợp tùy ý`,
+    X(r`Hợp của hai tập thuộc $\mathcal T$ thuộc $\mathcal T$ là đủ.`, r`Trên $\mathbb Z_+$, họ gồm $\mathbb Z_+$ và mọi tập hữu hạn kín với hợp hai tập, nhưng $\bigcup_{n\ge2}\{n\}$ không thuộc họ.`)),
+  Tr("Về giao?", r`Giao của **hai** (do đó hữu hạn) tập thuộc $\mathcal T$ thuộc $\mathcal T$.`, r`Giao hữu hạn`,
+    X(r`Giao của một họ tùy ý các tập thuộc $\mathcal T$ thuộc $\mathcal T$.`, r`Đòi quá mạnh: topo thường trên $\mathbb R$ không thỏa, vì $\bigcap_n(-\frac1n,\frac1n)=\{0\}$ không mở.`))
 ], [B(r`$A$ là tập con thực sự, khác rỗng của $X$. Họ $\{\varnothing,A,X\}$ có là topo? (Câu 67)`, r`Có. Mọi hợp và giao của các tập này lại là một trong ba tập.`),
     B(r`Hợp của hai topo có là topo?`, r`Không chắc: trên $\{a,b,c\}$, $\{\varnothing,X,\{a\}\}\cup\{\varnothing,X,\{b\}\}$ thiếu $\{a,b\}$. Còn **giao** các topo thì luôn là topo (Câu 72).`)]);
 
-Dg("tapla", "bd-1-2", "Bổ đề", "Topo thông thường trên ℝ", "BĐ 1.2", "53–54", r`Họ $\tau$ các tập $U\subset\mathbb R$ sao cho $\forall x\in U,\exists r>0:(x-r,x+r)\subset U$ là một topo trên $\mathbb R$.`, [
-  Tr("Vì sao ∅ ∈ τ?", r`Điều kiện bắt đầu bằng "$\forall x\in\varnothing$" nên đúng, vì không có $x$ nào để kiểm tra.`, r`$\varnothing$: đúng một cách hiển nhiên`,
-    X(r`$\varnothing\notin\tau$ vì không có $x$ nào thỏa.`, r`Mệnh đề "với mọi $x\in\varnothing$, …" luôn đúng. Chỉ sai khi chỉ ra được một $x\in\varnothing$ vi phạm.`)),
+Dg("tapla", "bd-1-2", "Bổ đề", "Topo thông thường trên ℝ", "BĐ 1.2", "53–54", r`Họ $\mathcal T$ các tập $U\subset\mathbb R$ sao cho $\forall x\in U,\exists r>0:(x-r,x+r)\subset U$ là một topo trên $\mathbb R$.`, [
+  Tr(r`Vì sao $\varnothing\in\mathcal T$?`, r`Điều kiện bắt đầu bằng "$\forall x\in\varnothing$" nên đúng, vì không có $x$ nào để kiểm tra.`, r`$\varnothing$: đúng một cách hiển nhiên`,
+    X(r`$\varnothing\notin\mathcal T$ vì không có $x$ nào thỏa.`, r`Mệnh đề "với mọi $x\in\varnothing$, …" luôn đúng. Chỉ sai khi chỉ ra được một $x\in\varnothing$ vi phạm.`)),
   Tr("Hợp tùy ý?", r`$x\in\bigcup V_\alpha$ thì $x\in V_{\alpha_0}$ với một $\alpha_0$; lấy $r$ của $V_{\alpha_0}$.`, r`Chỉ cần một $V_{\alpha_0}$ chứa $x$`,
     X(r`Lấy $r=\min_\alpha r_\alpha$.`, r`Không cần, và có vô hạn $r_\alpha$ thì cận dưới có thể bằng 0.`)),
   Tr("Giao hai tập?", r`Lấy $r=\min\{r_1,r_2\}>0$.`, r`$r=\min\{r_1,r_2\}$`,
     X(r`Lấy $r=\max\{r_1,r_2\}$.`, r`Khoảng bán kính lớn hơn có thể tràn ra khỏi tập kia. Phải nhỏ đủ cho cả hai.`))
 ], [B(r`Vì sao không gian này khả li?`, r`$\mathbb Q$ đếm được và mọi khoảng mở đều chứa số hữu tỉ.`)]);
 
-Dg("tapla", "cau-68", "Bài tập", "Topo bù hữu hạn là topo", "Câu 68", "59", r`$X$ vô hạn, $\tau=\{\varnothing\}\cup\{G\subset X: X\setminus G\text{ hữu hạn}\}$. Chứng minh $\tau$ là topo.`, [
-  Tr("Hợp các tập G_α?", r`Nếu mọi $G_\alpha=\varnothing$ thì hợp rỗng. Nếu có $G_{\alpha_0}\ne\varnothing$: $X\setminus\bigcup G_\alpha=\bigcap(X\setminus G_\alpha)\subset X\setminus G_{\alpha_0}$, hữu hạn.`, r`Phần bù nằm trong $X\setminus G_{\alpha_0}$, hữu hạn`,
-    X(r`$X\setminus\bigcup G_\alpha=\bigcup(X\setminus G_\alpha)$, hợp các tập hữu hạn nên hữu hạn.`, r`Sai hai chỗ: De Morgan phải ra **giao**, và hợp vô hạn các tập hữu hạn có thể vô hạn.`)),
-  Tr("Giao hai tập G₁, G₂?", r`Nếu có một tập rỗng thì giao rỗng. Nếu không: $X\setminus(G_1\cap G_2)=(X\setminus G_1)\cup(X\setminus G_2)$ hữu hạn.`, r`Phần bù là hợp **hai** tập hữu hạn`,
-    X(r`Lập luận như vậy cho cả giao vô hạn.`, r`$\bigcap_{n}(\mathbb R\setminus\{n\})=\mathbb R\setminus\mathbb N$ có phần bù vô hạn.`)),
-  Tr("Vì sao phải tách riêng trường hợp ∅?", r`Vì $X\setminus\varnothing=X$ vô hạn: $\varnothing$ thuộc $\tau$ do quy ước, không do điều kiện phần bù.`, r`$\varnothing$ có phần bù vô hạn nên xét riêng`,
-    X(r`Không cần, $\varnothing$ cũng thỏa điều kiện phần bù hữu hạn.`, r`$X\setminus\varnothing=X$ vô hạn. Bỏ qua trường hợp này là mất điểm.`))
+Dg("tapla", "cau-68", "Bài tập", "Topo bù hữu hạn là topo", "Câu 68", "59", r`$X$ vô hạn, $\mathcal T=\{\varnothing\}\cup\{G\subset X\mid X-G\text{ hữu hạn}\}$. Chứng minh $\mathcal T$ là topo.`, [
+  Tr("Hợp các tập G_α?", r`Nếu mọi $G_\alpha=\varnothing$ thì hợp rỗng. Nếu có $G_{\alpha_0}\ne\varnothing$: $X-\bigcup G_\alpha=\bigcap(X-G_\alpha)\subset X-G_{\alpha_0}$, hữu hạn.`, r`Phần bù nằm trong $X-G_{\alpha_0}$, hữu hạn`,
+    X(r`$X-\bigcup G_\alpha=\bigcup(X-G_\alpha)$, hợp các tập hữu hạn nên hữu hạn.`, r`Sai hai chỗ: De Morgan phải ra **giao**, và hợp vô hạn các tập hữu hạn có thể vô hạn.`)),
+  Tr("Giao hai tập G₁, G₂?", r`Nếu có một tập rỗng thì giao rỗng. Nếu không: $X-(G_1\cap G_2)=(X-G_1)\cup(X-G_2)$ hữu hạn.`, r`Phần bù là hợp **hai** tập hữu hạn`,
+    X(r`Lập luận như vậy cho cả giao vô hạn.`, r`$\bigcap_{n}(\mathbb R-\{n\})=\mathbb R-\mathbb Z_+$ có phần bù vô hạn.`)),
+  Tr("Vì sao phải tách riêng trường hợp ∅?", r`Vì $X-\varnothing=X$ vô hạn: $\varnothing$ thuộc $\mathcal T$ do quy ước, không do điều kiện phần bù.`, r`$\varnothing$ có phần bù vô hạn nên xét riêng`,
+    X(r`Không cần, $\varnothing$ cũng thỏa điều kiện phần bù hữu hạn.`, r`$X-\varnothing=X$ vô hạn. Bỏ qua trường hợp này là mất điểm.`))
 ], [B(r`Thay "hữu hạn" bằng "compact" (trên $\mathbb R$ thông thường) thì khung này còn dùng được?`, r`Có. Hợp: phần bù là giao các tập đóng, nằm trong một tập compact nên compact. Giao: hợp hai tập compact là compact. Đề kỳ 2 23–24 và kỳ 3 25–26 hỏi đúng họ này.`, "bu-compact")]);
 
 Dg("tapla", "dn-tru-mat", "Định nghĩa", "Tập trù mật và không gian khả li", "", "57", r`$A\subset X$ trù mật khi nào? $X$ khả li khi nào? (Không gian topo)`, [
@@ -137,22 +137,22 @@ Dg("tapla", "dn-tru-mat", "Định nghĩa", "Tập trù mật và không gian kh
     X(r`Có một tập mở khác rỗng cắt $A$.`, r`Tập $A\neq\varnothing$ nào cũng thỏa, vì $X$ mở.`)),
   Tr("X khả li?", r`Có một tập con vừa **đếm được** vừa **trù mật**.`, r`Có tập đếm được trù mật`,
     X(r`$X$ đếm được.`, r`Đó là điều kiện đủ, không cần: $\mathbb R$ không đếm được nhưng khả li nhờ $\mathbb Q$.`)),
-  Tr("Ví dụ τ = {∅} ∪ {U : a ∈ U}. Khi nào A trù mật?", r`Khi và chỉ khi $a\in A$: $\{a\}$ mở nên phải cắt $A$; ngược lại mọi tập mở khác rỗng đều chứa $a$.`, r`Tìm tập mở nhỏ nhất: $\{a\}$ ⇒ $a\in A$`,
+  Tr(r`Ví dụ $\mathcal T=\{\varnothing\}\cup\{U\subset X\mid a\in U\}$. Khi nào $A$ trù mật?`, r`Khi và chỉ khi $a\in A$: $\{a\}$ mở nên phải cắt $A$; ngược lại mọi tập mở khác rỗng đều chứa $a$.`, r`Tìm tập mở nhỏ nhất: $\{a\}$ ⇒ $a\in A$`,
     X(r`Khi $A$ vô hạn.`, r`Đó là của topo bù hữu hạn. Ở đây chỉ riêng $\{a\}$ đã trù mật.`, "chua-a"))
 ], [B(r`Trong không gian rời rạc, tập nào trù mật?`, r`Chỉ có $X$, vì mỗi $\{x\}$ là tập mở. Do đó rời rạc khả li khi và chỉ khi $X$ đếm được.`, "roi-rac-r")]);
 
-Dg("tapla", "dl-1-4", "Định lí", "Phần trong, bao đóng, biên", "ĐL 1.4", "56–57", r`Trong không gian topo $X$, cho $A\subset X$. Xác định $A^0$, $\overline A$, $\partial A$ thế nào?`, [
-  Tr("x ∈ A⁰?", r`**Có** một tập mở $V$ với $x\in V\subset A$. Vậy $A^0$ là tập mở lớn nhất nằm trong $A$.`, r`$A^0$: có tập mở $V\ni x$, $V\subset A$`,
+Dg("tapla", "dl-1-4", "Định lí", "Phần trong, bao đóng, biên", "ĐL 1.4", "56–57", r`Trong không gian topo $X$, cho $A\subset X$. Xác định $\operatorname{Int} A$, $\overline A$, $\operatorname{Bd}A$ thế nào?`, [
+  Tr(r`$x\in\operatorname{Int}A$?`, r`**Có** một tập mở $V$ với $x\in V\subset A$. Vậy $\operatorname{Int} A$ là tập mở lớn nhất nằm trong $A$.`, r`$\operatorname{Int} A$: có tập mở $V\ni x$, $V\subset A$`,
     X(r`Mọi tập mở chứa $x$ đều nằm trong $A$.`, r`Sai lượng từ: $X$ cũng là tập mở chứa $x$, nên chỉ đúng khi $A=X$.`)),
-  Tr("x ∈ Ā?", r`**Mọi** tập mở chứa $x$ đều cắt $A$. Vậy $\overline A$ là tập đóng nhỏ nhất chứa $A$.`, r`$\overline A$: mọi tập mở chứa $x$ cắt $A$`,
+  Tr(r`$x\in\overline A$?`, r`**Mọi** tập mở chứa $x$ đều cắt $A$. Vậy $\overline A$ là tập đóng nhỏ nhất chứa $A$.`, r`$\overline A$: mọi tập mở chứa $x$ cắt $A$`,
     X(r`Có một tập mở chứa $x$ cắt $A$.`, r`$X$ là tập mở chứa $x$ và cắt $A\neq\varnothing$, nên điểm nào cũng thỏa.`)),
-  Tr("∂A?", r`$\partial A=\overline A\setminus A^0=\overline A\cap\overline{X\setminus A}$.`, r`$\partial A=\overline A\setminus A^0$`,
-    X(r`$\partial A=\overline A\setminus A$.`, r`Với $A=[0,1]$ trong $\mathbb R$, $\overline A\setminus A=\varnothing$ nhưng $\partial A=\{0,1\}$.`)),
-  Tr("Đẳng thức nào luôn đúng?", r`$(A\cap B)^0=A^0\cap B^0$ và $\overline{A\cup B}=\overline A\cup\overline B$.`, r`Phần trong đi với giao, bao đóng đi với hợp`,
-    X(r`$(A\cup B)^0=A^0\cup B^0$.`, r`Chỉ có $\supset$. Với $A=\mathbb Q$, $B=\mathbb R\setminus\mathbb Q$: vế trái $\mathbb R$, vế phải $\varnothing$.`),
+  Tr(r`$\operatorname{Bd}A$?`, r`$\operatorname{Bd}A=\overline A-\operatorname{Int} A=\overline A\cap\overline{X-A}$.`, r`$\operatorname{Bd}A=\overline A-\operatorname{Int} A$`,
+    X(r`$\operatorname{Bd}A=\overline A-A$.`, r`Với $A=[0,1]$ trong $\mathbb R$, $\overline A-A=\varnothing$ nhưng $\operatorname{Bd}A=\{0,1\}$.`)),
+  Tr("Đẳng thức nào luôn đúng?", r`$\operatorname{Int}(A\cap B)=\operatorname{Int} A\cap \operatorname{Int} B$ và $\overline{A\cup B}=\overline A\cup\overline B$.`, r`Phần trong đi với giao, bao đóng đi với hợp`,
+    X(r`$\operatorname{Int}(A\cup B)=\operatorname{Int} A\cup \operatorname{Int} B$.`, r`Chỉ có $\supset$. Với $A=\mathbb Q$, $B=\mathbb R-\mathbb Q$: vế trái $\mathbb R$, vế phải $\varnothing$.`),
     X(r`$\overline{A\cap B}=\overline A\cap\overline B$.`, r`Chỉ có $\subset$. Với $A=(0,1)$, $B=(1,2)$: vế trái $\varnothing$, vế phải $\{1\}$.`))
 ], [B(r`Tìm bao đóng trên họ tập lạ thì làm sao cho nhanh?`, r`Liệt kê dạng các tập **đóng** (phần bù của tập mở), rồi lấy tập đóng nhỏ nhất chứa $A$.`),
-    B(r`Công thức đối ngẫu?`, r`$\overline{X\setminus A}=X\setminus A^0$ và $(X\setminus A)^0=X\setminus\overline A$ (Câu 83).`)]);
+    B(r`Công thức đối ngẫu?`, r`$\overline{X-A}=X-\operatorname{Int} A$ và $\operatorname{Int}(X-A)=X-\overline A$ (Câu 83).`)]);
 
 Dg("tapla", "dn-dd1", "Định nghĩa", "Cơ sở địa phương và DD1", "ĐN 1.6, 1.7", "58", r`Cơ sở địa phương tại $x$ là gì? Không gian DD1 là gì?`, [
   Tr("Cơ sở địa phương tại x?", r`Họ các tập mở chứa $x$ sao cho mọi tập mở $V\ni x$ đều **chứa** một $U_\alpha$ của họ.`, r`Mọi $V\ni x$ mở chứa một $U_\alpha$`,
@@ -163,29 +163,29 @@ Dg("tapla", "dn-dd1", "Định nghĩa", "Cơ sở địa phương và DD1", "ĐN
     X(r`Chỉ khi không gian đó khả li.`, r`Không cần khả li. Khả li liên quan tới DD2.`))
 ], [B(r`Cho một không gian không DD1?`, r`$\mathbb R$ với topo bù đếm được. Nhờ vậy tiêu chuẩn dãy hỏng ở đó.`, "bu-dem-duoc")]);
 
-Dg("tapla", "md-1-8", "Mệnh đề", "DD2 kéo theo DD1 và khả li", "ĐN 1.5, MĐ 1.8", "57–58", r`Nếu topo có cơ sở đếm được $\beta$ thì không gian là DD1 và khả li.`, [
-  Tr("Cơ sở β của topo là gì?", r`Với mọi tập mở $G$ và $x\in G$, có $V\in\beta$ sao cho $x\in V\subset G$.`, r`Mọi $x\in G$ mở có $V\in\beta$: $x\in V\subset G$`,
-    X(r`Mọi tập mở đều thuộc $\beta$.`, r`Không cần. Các khoảng $(a,b)$ là cơ sở của $\mathbb R$ nhưng nhiều tập mở không phải khoảng.`)),
-  Tr("Cơ sở địa phương tại x?", r`$\beta_x=\{V\in\beta:x\in V\}$: đếm được, và mọi tập mở chứa $x$ chứa một phần tử của $\beta_x$.`, r`$\beta_x=\{V\in\beta:x\in V\}$`,
-    X(r`Lấy luôn cả họ $\beta$.`, r`Các tập của cơ sở địa phương tại $x$ phải chứa $x$. Phải lọc lại.`)),
-  Tr("Tập đếm được trù mật?", r`Từ mỗi $V\in\beta$ khác rỗng chọn một điểm. Tập mở khác rỗng nào cũng chứa một $V$ như vậy, nên chứa một điểm đã chọn.`, r`Mỗi $V\in\beta$ khác rỗng chọn một điểm`,
-    X(r`Lấy hợp các tập của $\beta$.`, r`Hợp đó bằng cả $X$, chưa chắc đếm được. Chỉ lấy mỗi tập một điểm.`))
+Dg("tapla", "md-1-8", "Mệnh đề", "DD2 kéo theo DD1 và khả li", "ĐN 1.5, MĐ 1.8", "57–58", r`Nếu topo có cơ sở đếm được $\mathcal B$ thì không gian là DD1 và khả li.`, [
+  Tr("Cơ sở β của topo là gì?", r`Với mọi tập mở $G$ và $x\in G$, có $V\in\mathcal B$ sao cho $x\in V\subset G$.`, r`Mọi $x\in G$ mở có $V\in\mathcal B$: $x\in V\subset G$`,
+    X(r`Mọi tập mở đều thuộc $\mathcal B$.`, r`Không cần. Các khoảng $(a,b)$ là cơ sở của $\mathbb R$ nhưng nhiều tập mở không phải khoảng.`)),
+  Tr("Cơ sở địa phương tại x?", r`$\mathcal B_x=\{V\in\mathcal B\mid x\in V\}$: đếm được, và mọi tập mở chứa $x$ chứa một phần tử của $\mathcal B_x$.`, r`$\mathcal B_x=\{V\in\mathcal B\mid x\in V\}$`,
+    X(r`Lấy luôn cả họ $\mathcal B$.`, r`Các tập của cơ sở địa phương tại $x$ phải chứa $x$. Phải lọc lại.`)),
+  Tr("Tập đếm được trù mật?", r`Từ mỗi $V\in\mathcal B$ khác rỗng chọn một điểm. Tập mở khác rỗng nào cũng chứa một $V$ như vậy, nên chứa một điểm đã chọn.`, r`Mỗi $V\in\mathcal B$ khác rỗng chọn một điểm`,
+    X(r`Lấy hợp các tập của $\mathcal B$.`, r`Hợp đó bằng cả $X$, chưa chắc đếm được. Chỉ lấy mỗi tập một điểm.`))
 ], [B(r`Khả li có kéo theo DD2 không?`, r`Trong không gian **metric** thì có (ĐL 6.7). Nói chung không: $\mathbb R$ với topo bù hữu hạn khả li nhưng không DD1, nên không DD2.`, "bu-huu-han")]);
 
-Dg("tapla", "dn-so-sanh", "Định nghĩa", "So sánh hai topo", "", "54", r`$\tau,\sigma$ là hai topo trên $X$ với $\tau\subset\sigma$. Khi topo mạnh lên thì điều gì thay đổi?`, [
-  Tr("τ ⊂ σ gọi là gì?", r`$\tau$ yếu hơn $\sigma$: ít tập mở hơn. Topo thô yếu nhất, topo rời rạc mạnh nhất.`, r`$\tau\subset\sigma$: $\tau$ yếu hơn`,
-    X(r`$\tau$ mạnh hơn $\sigma$.`, r`Ngược lại. Mạnh hơn nghĩa là nhiều tập mở hơn.`)),
-  Tr("Dãy hội tụ theo σ thì theo τ?", r`Cũng hội tụ, vì phải kiểm tra ít tập mở hơn. Chiều ngược nói chung sai.`, r`Hội tụ theo topo mạnh ⇒ theo topo yếu`,
-    X(r`Hội tụ theo $\tau$ thì hội tụ theo $\sigma$.`, r`Ngược chiều. Trong $\mathbb R$: $x_n=n$ hội tụ về 0 theo topo bù compact nhưng không hội tụ theo topo thường, vốn mạnh hơn.`, "bu-compact")),
-  Tr("Ánh xạ đồng nhất nào liên tục?", r`$I:(X,\sigma)\to(X,\tau)$ liên tục khi và chỉ khi $\tau\subset\sigma$, vì $I^{-1}(G)=G$.`, r`$I:(X,\sigma)\to(X,\tau)$ liên tục ⇔ $\tau\subset\sigma$`,
-    X(r`$I:(X,\tau)\to(X,\sigma)$ liên tục.`, r`Phải có $\sigma\subset\tau$ mới được: ảnh ngược của tập mở trong đích phải mở trong nguồn.`))
-], [B(r`$(X,\tau)$ là $T_2$ và $\tau\subset\sigma$. $(X,\sigma)$ có $T_2$ không?`, r`Có: hai tập mở tách điểm theo $\tau$ cũng mở theo $\sigma$.`)]);
+Dg("tapla", "dn-so-sanh", "Định nghĩa", "So sánh hai topo", "", "54", r`$\mathcal T,\mathcal T'$ là hai topo trên $X$ với $\mathcal T\subset\mathcal T'$. Khi topo mạnh lên thì điều gì thay đổi?`, [
+  Tr(r`$\mathcal T\subset\mathcal T'$ gọi là gì?`, r`$\mathcal T$ yếu hơn $\mathcal T'$: ít tập mở hơn. Topo thô yếu nhất, topo rời rạc mạnh nhất.`, r`$\mathcal T\subset\mathcal T'$: $\mathcal T$ yếu hơn`,
+    X(r`$\mathcal T$ mạnh hơn $\mathcal T'$.`, r`Ngược lại. Mạnh hơn nghĩa là nhiều tập mở hơn.`)),
+  Tr(r`Dãy hội tụ theo $\mathcal T'$ thì theo $\mathcal T$?`, r`Cũng hội tụ, vì phải kiểm tra ít tập mở hơn. Chiều ngược nói chung sai.`, r`Hội tụ theo topo mạnh ⇒ theo topo yếu`,
+    X(r`Hội tụ theo $\mathcal T$ thì hội tụ theo $\mathcal T'$.`, r`Ngược chiều. Trong $\mathbb R$: $x_n=n$ hội tụ về 0 theo topo bù compact nhưng không hội tụ theo topo thường, vốn mạnh hơn.`, "bu-compact")),
+  Tr("Ánh xạ đồng nhất nào liên tục?", r`$I:(X,\mathcal T')\to(X,\mathcal T)$ liên tục khi và chỉ khi $\mathcal T\subset\mathcal T'$, vì $I^{-1}(G)=G$.`, r`$I:(X,\mathcal T')\to(X,\mathcal T)$ liên tục ⇔ $\mathcal T\subset\mathcal T'$`,
+    X(r`$I:(X,\mathcal T)\to(X,\mathcal T')$ liên tục.`, r`Phải có $\mathcal T'\subset\mathcal T$ mới được: ảnh ngược của tập mở trong đích phải mở trong nguồn.`))
+], [B(r`$(X,\mathcal T)$ là $T_2$ và $\mathcal T\subset\mathcal T'$. $(X,\mathcal T')$ có $T_2$ không?`, r`Có: hai tập mở tách điểm theo $\mathcal T$ cũng mở theo $\mathcal T'$.`)]);
 
-Dg("tapla", "cau-81", "Bài tập", "Topo bù đếm được", "Câu 69, 81, 82", "59–60", r`$X$ không đếm được, $\tau=\{\varnothing\}\cup\{G:X\setminus G\text{ đếm được}\}$. Không gian này có tính chất gì?`, [
+Dg("tapla", "cau-81", "Bài tập", "Topo bù đếm được", "Câu 69, 81, 82", "59–60", r`$X$ không đếm được, $\mathcal T=\{\varnothing\}\cup\{G\mid X-G\text{ đếm được}\}$. Không gian này có tính chất gì?`, [
   Tr("Có T₂ không?", r`Không: hai tập mở khác rỗng có phần bù đếm được, nên phần bù của giao cũng đếm được, giao khác rỗng.`, r`Không $T_2$: phần bù của giao đếm được`,
     X(r`Có, vì giới hạn của mỗi dãy là duy nhất.`, r`Giới hạn dãy duy nhất chưa kéo theo $T_2$ khi không có DD1. Đây chính là phản ví dụ.`, "bu-dem-duoc")),
   Tr("A trù mật khi nào?", r`Khi và chỉ khi $A$ **không đếm được**: tập đóng khác $X$ là các tập đếm được.`, r`Trù mật ⇔ không đếm được`,
-    X(r`Khi và chỉ khi $A$ vô hạn.`, r`$\mathbb N\subset\mathbb R$ vô hạn nhưng đếm được nên đóng, không trù mật. "Vô hạn" là của topo bù hữu hạn.`)),
-  Tr("Dãy nào hội tụ về x?", r`Chỉ các dãy bằng $x$ từ một lúc nào đó: $X\setminus\{x_n:x_n\ne x\}$ mở và chứa $x$.`, r`$x_n\to x$ ⇔ dãy dừng tại $x$`,
+    X(r`Khi và chỉ khi $A$ vô hạn.`, r`$\mathbb Z_+\subset\mathbb R$ vô hạn nhưng đếm được nên đóng, không trù mật. "Vô hạn" là của topo bù hữu hạn.`)),
+  Tr("Dãy nào hội tụ về x?", r`Chỉ các dãy bằng $x$ từ một lúc nào đó: $X-\{x_n\mid x_n\ne x\}$ mở và chứa $x$.`, r`$x_n\to x$ ⇔ dãy dừng tại $x$`,
     X(r`Dãy các điểm đôi một khác nhau hội tụ về mọi điểm.`, r`Đó là của topo bù hữu hạn. Ở đây bỏ cả dãy đi vẫn còn tập mở.`))
-], [B(r`Vì sao đây là phản ví dụ quan trọng?`, r`Với $A=X\setminus\{x_0\}$: $x_0\in\overline A$ nhưng không dãy nào trong $A$ hội tụ về $x_0$. Tiêu chuẩn dãy hỏng vì thiếu DD1.`, "bu-dem-duoc")]);
+], [B(r`Vì sao đây là phản ví dụ quan trọng?`, r`Với $A=X-\{x_0\}$: $x_0\in\overline A$ nhưng không dãy nào trong $A$ hội tụ về $x_0$. Tiêu chuẩn dãy hỏng vì thiếu DD1.`, "bu-dem-duoc")]);

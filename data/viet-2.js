@@ -6,25 +6,25 @@ Vt("lientuc", "de-k1-1819-b3", "Đề kỳ 1 18–19, bài 3", "de", "Ghép ánh
 
 a) Chứng minh nếu $x$ không phải điểm biên của $A$ thì $\varphi$ liên tục tại $x$.
 
-b) Chứng minh nếu $Y$ là không gian $T_2$ và $\varphi$ liên tục trên $X$ thì $f(x)=g(x)$ với mọi $x\in\partial A$.`,
+b) Chứng minh nếu $Y$ là không gian $T_2$ và $\varphi$ liên tục trên $X$ thì $f(x)=g(x)$ với mọi $x\in\operatorname{Bd}A$.`,
 [r`a) Không là điểm biên thì $x$ nằm trong phần trong của tập nào?`, r`b) Phản chứng, rồi tách $f(x)$ và $g(x)$.`],
-[b(r`a) Bạn có suy ra $x\in A^0$ hoặc $x\in(X\setminus A)^0$ không?`, .25, "cau-99/0", "y", "khung"),
- b(r`a) Bạn có giao với $A^0$ để có lân cận mà trên đó $\varphi=f$ không?`, .5, "cau-99/1", "y", "khangdinh"),
+[b(r`a) Bạn có suy ra $x\in \operatorname{Int} A$ hoặc $x\in\operatorname{Int}(X-A)$ không?`, .25, "cau-99/0", "y", "khung"),
+ b(r`a) Bạn có giao với $\operatorname{Int} A$ để có lân cận mà trên đó $\varphi=f$ không?`, .5, "cau-99/1", "y", "khangdinh"),
  b(r`a) Bạn có xét cả trường hợp còn lại không?`, .25, "cau-99/0", "tb", "truonghop"),
  b(r`b) Bạn có phản chứng và tách $f(x)\neq g(x)$ bằng $U,V$ rời nhau nhờ $Y$ là $T_2$ không?`, .25, "cau-99/2", "y", "giathiet"),
  b(r`b) Bạn có chọn một lân cận $W$ phục vụ cùng lúc cho $f$, $g$ và $\varphi$ không?`, .25, "cau-99/2", "y", "huuhan"),
- b(r`b) Bạn có dùng $x\in\partial A$ để lấy điểm của $A$ và của $X\setminus A$ trong $W$, rồi ra mâu thuẫn không?`, .5, "cau-99/2", "y", "khung")],
-r`**a)** $x\notin\partial A$ nên có tập mở $G\ni x$ với $G\cap A=\varnothing$ hoặc $G\cap(X\setminus A)=\varnothing$.
+ b(r`b) Bạn có dùng $x\in\operatorname{Bd}A$ để lấy điểm của $A$ và của $X-A$ trong $W$, rồi ra mâu thuẫn không?`, .5, "cau-99/2", "y", "khung")],
+r`**a)** $x\notin\operatorname{Bd}A$ nên có tập mở $G\ni x$ với $G\cap A=\varnothing$ hoặc $G\cap(X-A)=\varnothing$.
 
 Nếu $G\subset A$: cho $V$ mở chứa $\varphi(x)=f(x)$. $f$ liên tục tại $x$ nên có $U\ni x$ mở, $f(U)\subset V$. Đặt $W=U\cap G$, mở, chứa $x$. Vì $W\subset A$ nên $\varphi(W)=f(W)\subset V$.
 
-Nếu $G\subset X\setminus A$: làm tương tự với $g$. Vậy $\varphi$ liên tục tại $x$.
+Nếu $G\subset X-A$: làm tương tự với $g$. Vậy $\varphi$ liên tục tại $x$.
 
-**b)** Cho $x\in\partial A$ và giả sử $f(x)\ne g(x)$. $Y$ là $T_2$ nên có $U\ni f(x)$, $V\ni g(x)$ mở, rời nhau.
+**b)** Cho $x\in\operatorname{Bd}A$ và giả sử $f(x)\ne g(x)$. $Y$ là $T_2$ nên có $U\ni f(x)$, $V\ni g(x)$ mở, rời nhau.
 
 $f,g$ liên tục tại $x$ nên có tập mở $W_1\ni x$ với $f(W_1)\subset U$ và $g(W_1)\subset V$ (giao hai tập mở). $\varphi(x)$ bằng $f(x)$ hoặc $g(x)$.
 
-Nếu $\varphi(x)=f(x)\in U$: $\varphi$ liên tục nên có $W_2\ni x$ mở, $\varphi(W_2)\subset U$. Đặt $W=W_1\cap W_2$. Vì $x\in\partial A$ nên có $z\in W\cap(X\setminus A)$. Khi đó $\varphi(z)=g(z)\in V$ và $\varphi(z)\in U$, vô lí vì $U\cap V=\varnothing$.
+Nếu $\varphi(x)=f(x)\in U$: $\varphi$ liên tục nên có $W_2\ni x$ mở, $\varphi(W_2)\subset U$. Đặt $W=W_1\cap W_2$. Vì $x\in\operatorname{Bd}A$ nên có $z\in W\cap(X-A)$. Khi đó $\varphi(z)=g(z)\in V$ và $\varphi(z)\in U$, vô lí vì $U\cap V=\varnothing$.
 
 Nếu $\varphi(x)=g(x)\in V$: tương tự, lấy $z\in W\cap A$ thì $\varphi(z)=f(z)\in U$ và $\varphi(z)\in V$, vô lí. Vậy $f(x)=g(x)$.`);
 
@@ -36,7 +36,7 @@ Vt("lientuc", "de-k3-1819-c21", "Đề kỳ 3 18–19, câu 2.1", "de", "Liên t
  b(r`(⇐) Bạn có kết luận $f^{-1}(F)$ đóng nên $f$ liên tục không?`, .25, "dl-2-2/2", "y", "giathiet")],
 r`(⇒) Giả sử $f$ liên tục, cho $B\subset Y$. $\overline B$ đóng trong $Y$ nên $f^{-1}(\overline B)$ đóng trong $X$. Vì $B\subset\overline B$ nên $f^{-1}(B)\subset f^{-1}(\overline B)$. Do $\overline{f^{-1}(B)}$ là tập đóng nhỏ nhất chứa $f^{-1}(B)$, ta có $\overline{f^{-1}(B)}\subset f^{-1}(\overline B)$.
 
-(⇐) Cho $F$ đóng trong $Y$. Áp dụng giả thiết với $B=F$: $\overline{f^{-1}(F)}\subset f^{-1}(\overline F)=f^{-1}(F)$. Bao hàm ngược lại luôn đúng nên $f^{-1}(F)=\overline{f^{-1}(F)}$ là tập đóng. Ảnh ngược của mọi tập đóng là đóng nên $f$ liên tục.`, "Đề gốc không ghi điểm, tạm tính 1 điểm");
+(⇐) Cho $F$ đóng trong $Y$. Áp dụng giả thiết với $B=F$: $\overline{f^{-1}(F)}\subset f^{-1}(\overline F)=f^{-1}(F)$. Bao hàm ngược lại luôn đúng nên $f^{-1}(F)=\overline{f^{-1}(F)}$ là tập đóng. Ảnh ngược của mọi tập đóng là đóng nên $f$ liên tục.`, "Đề hè 18–19 không ghi điểm, tạm tính 1 điểm");
 
 Vt("lientuc", "de-k1-2021-b1", "Đề kỳ 1 20–21, bài 1", "de", "Liên tục", "Dễ", r`Cho hai không gian topo $X,Y$ và ánh xạ $f:X\to Y$ liên tục. Chứng minh:
 
@@ -54,11 +54,11 @@ r`**a)** $X$ khả li nên có $D\subset X$ đếm được, $\overline D=X$. $f
 
 **b)** Cho $x,y\in X$, $x\neq y$. $f$ đơn ánh nên $f(x)\neq f(y)$. $Y$ là $T_2$ nên có $V_1\ni f(x)$, $V_2\ni f(y)$ mở, $V_1\cap V_2=\varnothing$. Đặt $U_i=f^{-1}(V_i)$: mở vì $f$ liên tục, $x\in U_1$, $y\in U_2$, và $U_1\cap U_2=f^{-1}(V_1\cap V_2)=\varnothing$. Vậy $X$ là $T_2$.`, "Cùng câu: đề kỳ 2 23–24 câu 2; ý a ở đề kỳ 3 25–26 câu 1a");
 
-Vt("lientuc", "de-k1-2122-c4", "Đề kỳ 1 21–22, câu 4", "de", "Liên tục", "Trung bình", r`Cho $X$ là không gian topo và $Y$ là không gian topo $T_2$. Cho hai ánh xạ $f,g:X\to Y$ liên tục. Đặt $A=\{x\in X:f(x)\ne g(x)\}$.
+Vt("lientuc", "de-k1-2122-c4", "Đề kỳ 1 21–22, câu 4", "de", "Liên tục", "Trung bình", r`Cho $X$ là không gian topo và $Y$ là không gian topo $T_2$. Cho hai ánh xạ $f,g:X\to Y$ liên tục. Đặt $A=\{x\in X\mid f(x)\ne g(x)\}$.
 
 (1) Chứng minh $A$ là tập mở trong $X$.
 
-(2) Giả sử $B$ trù mật trong $X$ và $f|_B=g|_B$. Chứng minh $f=g$.`,
+(2) Giả sử $B$ trù mật trong $X$ và $f|B=g|B$. Chứng minh $f=g$.`,
 [r`(1) Cho $x\in A$, tách $f(x)$ và $g(x)$.`, r`(2) Phản chứng: nếu $A\neq\varnothing$ thì $A$ là tập gì?`],
 [b(r`(1) Bạn có tách $f(x),g(x)$ bằng $U,V$ rời nhau nhờ $Y$ là $T_2$ không?`, .25, "cau-93/1", "y", "giathiet"),
  b(r`(1) Bạn có lấy **giao** $f^{-1}(U)\cap g^{-1}(V)$ và nói nó mở, chứa $x$ không?`, .5, "cau-93/2", "y", "khung"),
@@ -69,26 +69,26 @@ r`**(1)** Cho $x\in A$, tức $f(x)\neq g(x)$. $Y$ là $T_2$ nên có $U\ni f(x)
 
 **(2)** Giả sử $A\neq\varnothing$. Theo (1), $A$ mở khác rỗng nên có $x\in A\cap B$ do $B$ trù mật. Vì $x\in B$ nên $f(x)=g(x)$, còn $x\in A$ nên $f(x)\neq g(x)$, vô lí. Vậy $A=\varnothing$, tức $f=g$.`, "Ý (1) dạng “{f = g} đóng”: đề kỳ 1 19–20 bài 2, kỳ 1 25–26 câu 2b, kỳ 3 25–26 câu 1b");
 
-Vt("lientuc", "de-k1-2223-c4", "Đề kỳ 1 22–23, câu 4", "de", "Topo sinh bởi ánh xạ", "Trung bình", r`Cho $(X,\tau)$ là một không gian topo, $Y$ là tập hợp và ánh xạ $f:X\to Y$. Đặt $\beta=\{V\subset Y:f^{-1}(V)\in\tau\}$. Chứng minh:
+Vt("lientuc", "de-k1-2223-c4", "Đề kỳ 1 22–23, câu 4", "de", "Topo sinh bởi ánh xạ", "Trung bình", r`Cho $(X,\mathcal T)$ là một không gian topo, $Y$ là tập hợp và ánh xạ $f:X\to Y$. Đặt $\mathcal T_0=\{V\subset Y\mid f^{-1}(V)\in\mathcal T\}$. Chứng minh:
 
-a) $\beta$ là topo trên $Y$.
+a) $\mathcal T_0$ là topo trên $Y$.
 
-b) Nếu $(X,\tau)$ compact và ánh xạ $f$ là toàn ánh thì $(Y,\beta)$ compact.`,
-[r`a) Dùng: ảnh ngược giữ hợp và giao.`, r`b) $f:(X,\tau)\to(Y,\beta)$ có liên tục không?`],
+b) Nếu $(X,\mathcal T)$ compact và ánh xạ $f$ là toàn ánh thì $(Y,\mathcal T_0)$ compact.`,
+[r`a) Dùng: ảnh ngược giữ hợp và giao.`, r`b) $f:(X,\mathcal T)\to(Y,\mathcal T_0)$ có liên tục không?`],
 [b(r`a) Bạn có kiểm tra $f^{-1}(\varnothing)=\varnothing$, $f^{-1}(Y)=X$ không?`, .25, "cau-100/0", "tb", "truonghop"),
  b(r`a) Bạn có dùng $f^{-1}(\bigcup V_i)=\bigcup f^{-1}(V_i)$ với họ **tùy ý** không?`, .5, "cau-100/0", "y", "luongtu"),
  b(r`a) Bạn có dùng $f^{-1}(V_1\cap V_2)=f^{-1}(V_1)\cap f^{-1}(V_2)$ không?`, .25, "cau-100/0", "y", "khung"),
- b(r`b) Bạn có nói $f$ liên tục từ $(X,\tau)$ vào $(Y,\beta)$ theo cách đặt $\beta$ không?`, .5, "cau-100/2", "y", "giathiet"),
+ b(r`b) Bạn có nói $f$ liên tục từ $(X,\mathcal T)$ vào $(Y,\mathcal T_0)$ theo cách đặt $\mathcal T_0$ không?`, .5, "cau-100/2", "y", "giathiet"),
  b(r`b) Bạn có dùng **toàn ánh** để có $Y=f(X)$ rồi kết luận không?`, .5, "cau-100/2", "y", "giathiet")],
-r`**a)** $f^{-1}(\varnothing)=\varnothing\in\tau$ và $f^{-1}(Y)=X\in\tau$ nên $\varnothing,Y\in\beta$.
+r`**a)** $f^{-1}(\varnothing)=\varnothing\in\mathcal T$ và $f^{-1}(Y)=X\in\mathcal T$ nên $\varnothing,Y\in\mathcal T_0$.
 
-Cho $(V_i)_{i\in I}\subset\beta$: $f^{-1}(\bigcup V_i)=\bigcup f^{-1}(V_i)\in\tau$ vì $\tau$ là topo, nên $\bigcup V_i\in\beta$.
+Cho $(V_i)_{i\in I}\subset\mathcal T_0$: $f^{-1}(\bigcup V_i)=\bigcup f^{-1}(V_i)\in\mathcal T$ vì $\mathcal T$ là topo, nên $\bigcup V_i\in\mathcal T_0$.
 
-Cho $V_1,V_2\in\beta$: $f^{-1}(V_1\cap V_2)=f^{-1}(V_1)\cap f^{-1}(V_2)\in\tau$ nên $V_1\cap V_2\in\beta$.
+Cho $V_1,V_2\in\mathcal T_0$: $f^{-1}(V_1\cap V_2)=f^{-1}(V_1)\cap f^{-1}(V_2)\in\mathcal T$ nên $V_1\cap V_2\in\mathcal T_0$.
 
-**b)** Với mọi $V\in\beta$ thì $f^{-1}(V)\in\tau$, nên $f:(X,\tau)\to(Y,\beta)$ liên tục. $X$ compact nên $f(X)$ compact trong $(Y,\beta)$. Vì $f$ toàn ánh nên $Y=f(X)$, vậy $(Y,\beta)$ compact.`);
+**b)** Với mọi $V\in\mathcal T_0$ thì $f^{-1}(V)\in\mathcal T$, nên $f:(X,\mathcal T)\to(Y,\mathcal T_0)$ liên tục. $X$ compact nên $f(X)$ compact trong $(Y,\mathcal T_0)$. Vì $f$ toàn ánh nên $Y=f(X)$, vậy $(Y,\mathcal T_0)$ compact.`);
 
-Vt("lientuc", "de-k2-2425-c2", "Đề kỳ 2 24–25, câu 2", "de", "DD1 và dãy", "Trung bình", r`Giả sử $X$ là không gian DD1. Chứng minh rằng:
+Vt("dd1", "de-k2-2425-c2", "Đề kỳ 2 24–25, câu 2", "de", "DD1 và dãy", "Trung bình", r`Giả sử $X$ là không gian DD1. Chứng minh rằng:
 
 a) Nếu mọi dãy trong $X$ đều có không quá 1 điểm giới hạn thì $X$ là không gian $T_2$.
 
@@ -112,7 +112,7 @@ r`**Chuẩn bị.** Cho $x\in X$, $(W_n)$ là cơ sở địa phương đếm đ
 
 **c)** $A$ trù mật $\iff\overline A=X\iff$ mọi $x\in X$ thuộc $\overline A\iff$ (theo b) với mọi $x\in X$ có dãy $(x_n)\subset A$, $x_n\to x$.`);
 
-Vt("lientuc", "de-k1-2526-c2a", "Đề kỳ 1 25–26, câu 2a", "de", "DD1 và dãy", "Trung bình", r`Cho $X$ là một không gian topo metric và $Y$ là một không gian topo, và một ánh xạ $f:X\to Y$. Chứng minh hai mệnh đề sau tương đương:
+Vt("dd1", "de-k1-2526-c2a", "Đề kỳ 1 25–26, câu 2a", "de", "DD1 và dãy", "Trung bình", r`Cho $X$ là một không gian topo metric và $Y$ là một không gian topo, và một ánh xạ $f:X\to Y$. Chứng minh hai mệnh đề sau tương đương:
 
 (1) $f$ liên tục tại $x\in X$.
 
@@ -153,16 +153,16 @@ Vt("compact", "de-k3-1819-c4", "Đề kỳ 3 18–19, câu 4", "de", "Compact v�
  b(r`Bạn có lấy $z\in\bigcap K_n$ để được $z\in A$, $f(z)=y$ không?`, .25, "cau-115/2", "y", "khung")],
 r`**$A_n$ đóng, khác rỗng, giảm dần.** $X$ compact và $f$ liên tục nên $A_1=f(X)$ compact; quy nạp, mọi $A_n$ compact, khác rỗng. $X$ là $T_2$ nên các $A_n$ đóng. $A_1\subset X$ nên $A_2=f(A_1)\subset f(X)=A_1$; nếu $A_{n+1}\subset A_n$ thì $A_{n+2}=f(A_{n+1})\subset f(A_n)=A_{n+1}$.
 
-**$A\neq\varnothing$.** Nếu $\bigcap A_n=\varnothing$ thì $(X\setminus A_n)_n$ là phủ mở của $X$ compact, nên có hữu hạn chỉ số với $X=\bigcup_{i=1}^k(X\setminus A_{n_i})$, tức $\bigcap_{i=1}^kA_{n_i}=\varnothing$. Nhưng dãy giảm nên giao này là $A_{\max n_i}\neq\varnothing$, vô lí. (Lập luận này đúng cho mọi dãy giảm các tập đóng khác rỗng trong $X$.)
+**$A\neq\varnothing$.** Nếu $\bigcap A_n=\varnothing$ thì $(X-A_n)_n$ là phủ mở của $X$ compact, nên có hữu hạn chỉ số với $X=\bigcup_{i=1}^k(X-A_{n_i})$, tức $\bigcap_{i=1}^kA_{n_i}=\varnothing$. Nhưng dãy giảm nên giao này là $A_{\max n_i}\neq\varnothing$, vô lí. (Lập luận này đúng cho mọi dãy giảm các tập đóng khác rỗng trong $X$.)
 
 **$f(A)\subset A$.** Cho $x\in A$. $f(x)\in f(X)=A_1$, và với mọi $n\ge1$, $x\in A_n$ nên $f(x)\in f(A_n)=A_{n+1}$. Vậy $f(x)\in A$.
 
 **$A\subset f(A)$.** Cho $y\in A$. Đặt $K_n=f^{-1}(\{y\})\cap A_n$. $X$ là $T_2$ nên $\{y\}$ đóng, $f$ liên tục nên $f^{-1}(\{y\})$ đóng; do đó $K_n$ đóng, và giảm dần. $y\in A_{n+1}=f(A_n)$ nên có $z\in A_n$ với $f(z)=y$, tức $K_n\ne\varnothing$. Theo lập luận trên $\bigcap K_n\neq\varnothing$. Lấy $z\in\bigcap K_n$: $z\in A$ và $f(z)=y$. Vậy $y\in f(A)$.
 
-Do đó $A=f(A)$.`, "Đề gốc không ghi điểm, tạm tính 2 điểm");
+Do đó $A=f(A)$.`, "Đề hè 18–19 không ghi điểm, tạm tính 2 điểm. Đề gốc không nói X khác rỗng, ở đây ghi rõ thêm");
 
 /* ===== COMPACT METRIC, HTBC, ĐỒ THỊ ===== */
-Vt("htbc", "de-k3-1819-c3", "Đề kỳ 3 18–19, câu 3", "de", "Đồ thị đóng", "Trung bình", r`Cho các không gian metric $X,Y$, trên $X\times Y$ ta xét metric tương ứng. Cho ánh xạ $f:X\to Y$, đặt $G=\{(x,f(x)):x\in X\}$.
+Vt("tich", "de-k3-1819-c3", "Đề kỳ 3 18–19, câu 3", "de", "Đồ thị đóng", "Trung bình", r`Cho các không gian metric $X,Y$, trên $X\times Y$ ta xét metric tương ứng. Cho ánh xạ $f:X\to Y$, đặt $G=\{(x,f(x))\mid x\in X\}$.
 
 1. Giả sử $f$ liên tục, chứng minh $G$ là tập đóng.
 
@@ -180,7 +180,7 @@ r`**1.** Cho dãy $(x_n,f(x_n))\in G$ hội tụ về $(x,y)\in X\times Y$. Khi 
 
 **2.** Cho $x_n\to x$. Giả sử $f(x_n)\not\to f(x)$: có $\varepsilon_0>0$ và dãy con với $d(f(x_{n_k}),f(x))\ge\varepsilon_0$ với mọi $k$. $Y$ compact nên có dãy con $f(x_{n_{k_j}})\to y\in Y$. Khi đó $(x_{n_{k_j}},f(x_{n_{k_j}}))\to(x,y)$. $G$ đóng nên $(x,y)\in G$, tức $y=f(x)$. Vậy $d(f(x_{n_{k_j}}),f(x))\to0$, trái với $\ge\varepsilon_0$. Do đó $f(x_n)\to f(x)$ và $f$ liên tục.
 
-**3.** Cho $x_n\to x$, giả sử $f(x_n)\not\to f(x)$, lấy $\varepsilon_0$ và dãy con như trên. Dãy $(x_{n_k},f(x_{n_k}))$ nằm trong $G$ compact nên có dãy con $(x_{n_{k_j}},f(x_{n_{k_j}}))\to(x',y')\in G$, với $y'=f(x')$. Vì $x_{n_{k_j}}\to x$ nên $x'=x$, do đó $f(x_{n_{k_j}})\to f(x)$, trái với $\ge\varepsilon_0$. Vậy $f$ liên tục.`, "Đề gốc không ghi điểm, tạm tính 2 điểm. Hai ý đầu cũng ra ở đề kỳ 1 22–23, câu 2");
+**3.** Cho $x_n\to x$, giả sử $f(x_n)\not\to f(x)$, lấy $\varepsilon_0$ và dãy con như trên. Dãy $(x_{n_k},f(x_{n_k}))$ nằm trong $G$ compact nên có dãy con $(x_{n_{k_j}},f(x_{n_{k_j}}))\to(x',y')\in G$, với $y'=f(x')$. Vì $x_{n_{k_j}}\to x$ nên $x'=x$, do đó $f(x_{n_{k_j}})\to f(x)$, trái với $\ge\varepsilon_0$. Vậy $f$ liên tục.`, "Đề hè 18–19 không ghi điểm, tạm tính 2 điểm. Hai ý đầu cũng ra ở đề kỳ 1 22–23, câu 2");
 
 Vt("htbc", "de-k1-2122-c3", "Đề kỳ 1 21–22, câu 3", "de", "Liên tục đều, HTBC", "Trung bình", r`Cho $(X,d)$, $(Y,p)$ là hai không gian metric và $f:X\to Y$ liên tục đều.
 
@@ -196,7 +196,7 @@ r`**(1)** Cho $\varepsilon>0$. $f$ liên tục đều nên có $\delta>0$ sao ch
 
 **(2)** Cho $\varepsilon>0$, lấy $\delta$ như trên. $X$ hoàn toàn bị chặn nên có $x_1,\dots,x_k\in X$ với $X=\bigcup_{i=1}^kB(x_i,\delta)$. Cho $y\in Y$. $f$ toàn ánh nên $y=f(x)$ với $x\in X$; có $i$ để $d(x,x_i)<\delta$, suy ra $p(y,f(x_i))<\varepsilon$. Vậy $Y=\bigcup_{i=1}^kB(f(x_i),\varepsilon)$ và $Y$ hoàn toàn bị chặn.`);
 
-Vt("htbc", "bt-cau-don-vi", "Biến thể: quả cầu đơn vị của C[0,1]", "bienthe", "Compact", "Trung bình", r`Trên $C[0,1]$ với metric $d(x,y)=\max|x(t)-y(t)|$, cho $K=\{x\in C[0,1]:|x(t)|\le1\ \forall t\in[0,1]\}$. Chứng minh $K$ đóng và bị chặn nhưng không compact.`,
+Vt("htbc", "bt-cau-don-vi", "Biến thể: quả cầu đơn vị của C[0,1]", "bienthe", "Compact", "Trung bình", r`Trên $C[0,1]$ với metric $d(x,y)=\max|x(t)-y(t)|$, cho $K=\{x\in C[0,1]\mid |x(t)|\le1\ \forall t\in[0,1]\}$. Chứng minh $K$ đóng và bị chặn nhưng không compact.`,
 [r`Xét dãy $x_n(t)=t^n$. Nếu một dãy con hội tụ đều thì giới hạn là hàm nào?`],
 [b(r`Bạn có chứng minh $K$ đóng (giới hạn đều kéo theo giới hạn từng điểm) và bị chặn không?`, .5, "dl-6-5/0", "y", "khung"),
  b(r`Bạn có chọn dãy cụ thể trong $K$, như $t^n$ không?`, .25, "dl-8-8/2", "y", "cuthe"),
@@ -226,7 +226,7 @@ r`**(1)** $p\ge0$. $p(x,y)=0$ thì $d(x,y)=0$ nên $x=y$; $p(x,x)=0$. Đối x�
 
 Ta có $f^2(f(x^*))=f(f^2(x^*))=f(x^*)$, nên $f(x^*)$ cũng là điểm bất động của $f^2$. Do tính duy nhất, $f(x^*)=x^*$.
 
-Duy nhất: nếu $f(y)=y$ thì $f^2(y)=f(y)=y$, nên $y=x^*$.`, "Bản in ghi f¹(y), ở đây hiểu là f²(y). Ý (2) không cần giả thiết Lipschitz của f");
+Duy nhất: nếu $f(y)=y$ thì $f^2(y)=f(y)=y$, nên $y=x^*$.`, "Bản in ghi f¹(y), ở đây hiểu là f²(y); giả thiết X khác rỗng được ghi rõ thêm. Ý (2) không cần giả thiết Lipschitz của f");
 
 Vt("co", "de-k1-2223-c5", "Đề kỳ 1 22–23, câu 5", "de", "Điểm bất động", "Trung bình", r`Cho $(X,d)$ là không gian metric đầy đủ và $f:X\to X$ là một ánh xạ co với hằng số co $k\in[0,1)$. Giả sử tồn tại $x_0\in X$, $r>0$ sao cho $d(f(x_0),x_0)<r(1-k)$.
 
