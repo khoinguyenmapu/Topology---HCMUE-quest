@@ -21,7 +21,7 @@ main{flex:1;width:100%;max-width:1120px;margin:0 auto;padding:clamp(20px,3vw,36p
 .btn{min-height:44px;padding:9px 18px;border:1.5px solid var(--ink);background:transparent;border-radius:10px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .btn:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}.btn.main{background:var(--go);border-color:var(--go);color:var(--onbtn)}.btn.main:hover{filter:brightness(1.08)}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.gap{margin-top:20px}
-.tag{font-size:13.5px;color:var(--soft)}.katex{font-size:1.06em}.katex-display{overflow-x:auto}.m{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}
+.tag{font-size:13.5px;color:var(--soft)}.katex{font-size:1.06em}.katex-display{overflow-x:auto}.m.dai{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:3px 3px 3px 0;scrollbar-width:none}.m.dai::-webkit-scrollbar{display:none}
 /* Bản đồ */
 .map{margin-top:20px;border-radius:18px;overflow-x:auto;background:var(--hill1);border:1px solid var(--line)}
 .map svg{display:block;width:100%;min-width:700px;height:auto}.map a{cursor:pointer}.map text{font:600 15px "Be Vietnam Pro",sans-serif;fill:var(--ink)}
@@ -48,7 +48,7 @@ h1.nho{font-size:24px}
 .sach{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:14px;margin-top:10px}.sach article{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}.sach article>*+*{margin-top:8px}.cy{color:var(--soft)}.lien summary{cursor:pointer;min-height:28px;font-size:14.5px}.lien ul{margin:6px 0 0;padding-left:20px;font-size:14.5px}
 .cauhoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:8px;margin-top:12px}.cauhoi a{display:flex;gap:12px;align-items:center;min-height:46px;padding:7px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);text-decoration:none;font-size:14.5px;line-height:1.35}.cauhoi a:hover{border-color:var(--go)}.cauhoi b{flex:none;min-width:34px;font-variant-numeric:tabular-nums}.cauhoi .s1 b{color:var(--mid)}.cauhoi .s2 b{color:var(--ok)}
 .find.ba{grid-template-columns:minmax(0,1fr) auto auto}.thoi{padding-left:20px;max-width:75ch}.thoi li+li{margin-top:8px}
-.m{scrollbar-width:none}.m::-webkit-scrollbar{display:none}.nb{white-space:nowrap}.bang .m{overflow:visible}.bang .m,.bang .katex{white-space:nowrap}
+.nb{white-space:nowrap}.bang .m,.bang .katex{white-space:nowrap}
 /* Con đường */
 .phat{background:var(--deep);color:#f2f7ec;border-radius:14px;padding:18px 20px;margin-top:16px;font-size:17px}
 .road{list-style:none;margin:22px 0 0;padding:0 0 0 56px;position:relative}

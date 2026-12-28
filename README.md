@@ -25,4 +25,6 @@ Duyệt xong một mục thì đổi `duyet: false` thành `duyet: true`. Trong 
 - `app.js`: luật chơi, không chứa nội dung toán
 - `style.css`: giao diện
 
+Mỗi lần sửa tệp `.js` hoặc `.css`, tăng số `?v=` trong `index.html` để người dùng nhận bản mới ngay.
+
 GitHub Pages: Settings, Pages, Deploy from a branch, nhánh `main`, thư mục `/ (root)`.

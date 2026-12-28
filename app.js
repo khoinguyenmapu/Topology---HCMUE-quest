@@ -12,7 +12,7 @@ const D = id => TQ.duong.find(x => x.id === id), V = id => TQ.viet.find(x => x.i
 
 // Chữ thường + $công thức$ + **đậm** + đoạn cách nhau bằng dòng trống
 const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const tex = s => { try { return `<span class="m">${katex.renderToString(s, { throwOnError: false })}</span>`; } catch { return `<code>${esc(s)}</code>`; } };
+const tex = s => { try { return `<span class="m${s.length > 60 ? " dai" : ""}">${katex.renderToString(s, { throwOnError: false })}</span>`; } catch { return `<code>${esc(s)}</code>`; } };
 const md = s => s.split(/(\$[^$]+\$[,.;:)?!]?)/).map(p => { const k = p.lastIndexOf("$"); if (p[0] !== "$" || k < 2) return esc(p); const t = tex(p.slice(1, k)), d = p.slice(k + 1); return "\u0001" + (d && k < 30 ? `<span class="nb">${t}${d}</span>` : t + d) + "\u0001"; }).join("").replace(/\*\*([\s\S]+?)\*\*/g, "<b>$1</b>").replace(/\u0001/g, "");
 const para = s => s.split(/\n\s*\n/).map(p => `<p>${md(p)}</p>`).join("");
 const vn = n => (Math.round(n * 100) / 100).toString().replace(".", ",");
