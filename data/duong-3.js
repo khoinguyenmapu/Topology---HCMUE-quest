@@ -7,20 +7,20 @@ Dg("metric", "dn-metric", "Định nghĩa", "Metric", "", "19", r`$d:X\times X\t
     X(r`$d(x,x)=0$ với mọi $x$ là đủ.`, r`Thiếu chiều $d(x,y)=0\Rightarrow x=y$. Hàm $d\equiv0$ thỏa $d(x,x)=0$ nhưng không là metric khi $X$ có hai điểm.`)),
   Tr("Hai điều kiện còn lại?", r`Đối xứng $d(x,y)=d(y,x)$ và tam giác $d(x,z)\le d(x,y)+d(y,z)$, với **mọi** $x,y,z$.`, r`Đối xứng; bất đẳng thức tam giác`,
     X(r`Đối xứng và $d(x,z)\le\max\{d(x,y),d(y,z)\}$.`, r`Đòi quá mạnh: $|x-y|$ trên $\mathbb R$ không thỏa, với $0,1,2$ thì $2>1$.`)),
-  Tr("ρ(x,y) = ∫|x − y| trên C[a,b]. Ý nào phải lập luận cẩn thận?", r`$\rho(x,y)=0\Rightarrow x=y$: hàm $|x-y|$ **liên tục**, không âm, tích phân bằng 0 nên đồng nhất bằng 0.`, r`$\int|x-y|=0$ và liên tục ⇒ $x=y$`,
-    X(r`Hiển nhiên, tích phân bằng 0 thì hàm bằng 0.`, r`Sai nếu bỏ tính liên tục: hàm bằng 1 tại một điểm, bằng 0 chỗ khác có tích phân 0.`))
+  Tr("ρ(x,y) = ∫|x − y| trên C[a,b], a < b. Ý nào phải lập luận cẩn thận?", r`$\rho(x,y)=0\Rightarrow x=y$: hàm $|x-y|$ **liên tục**, không âm, tích phân bằng 0 nên đồng nhất bằng 0.`, r`$\int|x-y|=0$ và liên tục ⇒ $x=y$`,
+    Th(r`Hiển nhiên, tích phân bằng 0 thì hàm bằng 0.`, r`Với hàm **liên tục**, không âm thì đúng, và phải nói ra điều đó. Hàm bằng 1 tại một điểm, bằng 0 chỗ khác cũng có tích phân 0.`))
 ], [B(r`$(x-y)^2$ có là metric trên $\mathbb R$?`, r`Không: với $0,1,2$ thì $4>1+1$.`),
     B(r`$f:X\to Y$ và $d$ là metric trên $Y$. $d(f(x),f(y))$ là metric trên $X$ khi nào?`, r`Khi và chỉ khi $f$ đơn ánh, để $d(f(x),f(y))=0$ kéo theo $x=y$.`)]);
 
 Dg("metric", "md-5-1", "Mệnh đề", "Bất đẳng thức tam giác ngược", "MĐ 5.1, 5.4", "20, 22", r`$|d(x,y)-d(x,z)|\le d(y,z)$ và $|d(x,y)-d(a,b)|\le d(x,a)+d(y,b)$.`, [
   Tr("Bất đẳng thức thứ nhất?", r`$d(x,y)\le d(x,z)+d(z,y)$ nên $d(x,y)-d(x,z)\le d(y,z)$. Đổi vai $y,z$ được chiều kia.`, r`Tam giác rồi đổi vai $y,z$`,
     X(r`Trừ vế theo vế hai bất đẳng thức tam giác.`, r`Không được trừ hai bất đẳng thức cùng chiều. Phải chuyển vế từng cái.`),
-    L(r`Chỉ cần $d(x,y)-d(x,z)\le d(y,z)$.`, r`Đúng, nhưng muốn có giá trị tuyệt đối phải có thêm chiều đổi vai.`)),
+    Th(r`Chỉ cần $d(x,y)-d(x,z)\le d(y,z)$.`, r`Đúng, nhưng muốn có giá trị tuyệt đối phải có thêm chiều đổi vai.`)),
   Tr("Bất đẳng thức thứ hai?", r`Chèn $d(a,y)$: $|d(x,y)-d(a,y)|+|d(a,y)-d(a,b)|\le d(x,a)+d(y,b)$.`, r`Chèn $d(a,y)$ rồi dùng ý một hai lần`,
     X(r`Áp dụng thẳng ý một cho bốn điểm.`, r`Ý một cần hai khoảng cách có một điểm chung. Bốn điểm khác nhau thì phải chèn trung gian.`))
 ], [B(r`Dùng để làm gì?`, r`Nếu $x_n\to a$, $y_n\to b$ thì $d(x_n,y_n)\to d(a,b)$. Đặc biệt $x\mapsto d(x,x_0)$ liên tục.`)]);
 
-Dg("metric", "cau-7", "Bài tập", "Biến đổi metric: căn, min{1,d}, ln(1+d)", "Câu 7, 14, 15", "23–25", r`$d$ là metric trên $X$. Chứng minh $\rho=\min\{1,d\}$ và $\rho=\sqrt d$ là metric, có cùng dãy hội tụ với $d$.`, [
+Dg("metric", "cau-7", "Bài tập", "Biến đổi metric: căn, min{1,d}, ln(1+d)", "Câu 7, 14, 15", "23–25", r`$d$ là metric trên $X$. Chứng minh $\rho=\min\{1,d\}$ và $\rho=\sqrt d$ là metric, và $x_n\to x$ theo $\rho$ khi và chỉ khi $x_n\to x$ theo $d$.`, [
   Tr("Tam giác cho min{1,d}?", r`Nếu $d(x,y)\ge1$ hoặc $d(y,z)\ge1$ thì vế phải $\ge1\ge\rho(x,z)$. Nếu không, vế phải $=d(x,y)+d(y,z)\ge d(x,z)\ge\rho(x,z)$.`, r`Chia trường hợp: có số hạng $\ge1$ hay không`,
     X(r`$\min\{1,a+b\}=\min\{1,a\}+\min\{1,b\}$.`, r`Sai: $a=b=1$ thì vế trái 1, vế phải 2. Chỉ có $\le$.`)),
   Tr("Tam giác cho √d?", r`$\sqrt{a+b}\le\sqrt a+\sqrt b$ (bình phương hai vế), nên $\sqrt{d(x,z)}\le\sqrt{d(x,y)+d(y,z)}\le\sqrt{d(x,y)}+\sqrt{d(y,z)}$.`, r`$\sqrt{a+b}\le\sqrt a+\sqrt b$`,
@@ -43,12 +43,12 @@ Dg("metric", "cau-18", "Bài tập", "Quả cầu mở là tập mở", "Câu 18
 
 Dg("metric", "dl-6-5", "Định lí", "Tập đóng qua dãy", "ĐL 6.4, 6.5, 6.6", "29–30", r`$X$ metric. $A$ đóng $\iff$ mọi dãy trong $A$ hội tụ về $x\in X$ thì $x\in A$.`, [
   Tr("Chiều ⇒: giả sử x ∉ A?", r`$X-A$ mở nên có $r>0$ với $B(x,r)\cap A=\varnothing$. Nhưng $x_n\in B(x,r)$ khi $n$ lớn, mà $x_n\in A$: vô lí.`, r`$B(x,r)$ rời $A$, trong khi $x_n\in B(x,r)\cap A$`,
-    X(r`$x$ là giới hạn các điểm của $A$ nên $x\in A$.`, r`Đó là điều phải chứng minh: $\frac1n\in(0,1)$ nhưng $0\notin(0,1)$.`)),
+    Vg(r`$x$ là giới hạn các điểm của $A$ nên $x\in A$.`, r`Đó là điều phải chứng minh: $\frac1n\in(0,1)$ nhưng $0\notin(0,1)$.`)),
   Tr("Chiều ⇐: giả sử A không đóng?", r`Có $x\notin A$ mà mọi quả cầu $B(x,\frac1n)$ đều cắt $A$. Chọn $x_n\in B(x,\frac1n)\cap A$.`, r`$x\notin A$, chọn $x_n\in B(x,\frac1n)\cap A$`,
     X(r`Có $r$ và một điểm của $A$ trong $B(x,r)$.`, r`Một điểm chưa cho dãy hội tụ. Phải làm với mọi bán kính $\frac1n$.`)),
   Tr("Kết thúc?", r`$x_n\to x$, $x_n\in A$ mà $x\notin A$: trái giả thiết.`, r`$x_n\to x\notin A$: mâu thuẫn`,
-    X(r`$x_n\to x$ nên $x\in A$.`, r`Đúng theo giả thiết, và chính vì vậy mà **mâu thuẫn** với $x\notin A$. Phải nói rõ mâu thuẫn.`))
-], [B(r`Trong không gian topo tổng quát?`, r`Chiều ⇒ vẫn đúng. Chiều ⇐ cần DD1.`, "bu-dem-duoc"),
+    Th(r`$x_n\to x$ nên $x\in A$.`, r`Đúng theo giả thiết, và chính nó **mâu thuẫn** với $x\notin A$. Còn thiếu câu chỉ ra mâu thuẫn.`))
+], [B(r`Trong không gian topo tổng quát?`, r`Chiều ⇒ vẫn đúng. Chiều ⇐ đúng khi $X$ là DD1, còn trong không gian bất kỳ thì có thể sai. DD1 là điều kiện đủ, không phải điều kiện cần.`, "bu-dem-duoc"),
     B(r`Bản cho bao đóng?`, r`$x\in\overline A$ khi và chỉ khi có dãy trong $A$ hội tụ về $x$ (ĐL 6.4). Suy ra $A$ trù mật khi và chỉ khi mọi $x$ là giới hạn của một dãy trong $A$ (ĐL 6.6).`)]);
 
 Dg("metric", "dl-6-1", "Định lí", "Liên tục qua dãy (metric)", "ĐL 6.1", "34", r`$X,Y$ metric. $f$ liên tục tại $x_0\iff$ ($x_n\to x_0\Rightarrow f(x_n)\to f(x_0)$).`, [
@@ -57,7 +57,7 @@ Dg("metric", "dl-6-1", "Định lí", "Liên tục qua dãy (metric)", "ĐL 6.1"
   Tr("Chiều ⇐, phản chứng?", r`Có $\varepsilon_0$ mà với mỗi $\delta=\frac1n$ có $x_n$: $d(x_n,x_0)<\frac1n$ nhưng $d(f(x_n),f(x_0))\ge\varepsilon_0$.`, r`$\delta=\frac1n$: $d(x_n,x_0)<\frac1n$, $d(f(x_n),f(x_0))\ge\varepsilon_0$`,
     X(r`Với mọi $\varepsilon$ có $x_n$ mà $d(f(x_n),f(x_0))\ge\varepsilon$.`, r`Phủ định sai: "mọi $\varepsilon$" phải đổi thành "có $\varepsilon_0$".`)),
   Tr("Mâu thuẫn?", r`$x_n\to x_0$ nhưng $f(x_n)\not\to f(x_0)$.`, r`$x_n\to x_0$, $f(x_n)\not\to f(x_0)$`,
-    L(r`$x_n\to x_0$.`, r`Mới nửa đường. Phải nói thêm $f(x_n)\not\to f(x_0)$ để trái giả thiết.`))
+    Th(r`$x_n\to x_0$.`, r`Mới nửa đường. Phải nói thêm $f(x_n)\not\to f(x_0)$ để trái giả thiết.`))
 ], [B(r`Thử một dãy là đủ để kết luận liên tục?`, r`Không, phải là **mọi** dãy. $f(x)=\sin\frac1x$, $f(0)=0$: với $x_n=\frac1{n\pi}$ thì $f(x_n)=0\to0$ nhưng $f$ gián đoạn tại 0.`)]);
 
 Dg("metric", "dl-6-2", "Định lí", "Chứng minh tập mở, đóng bằng ảnh ngược", "ĐL 6.2", "35", r`Trên $C[0,1]$ với metric max, chứng minh $G=\{x\mid \int_0^1x(t)dt>1\}$ là tập mở.`, [
@@ -105,7 +105,7 @@ Dg("metric", "dl-6-7", "Định lí", "Metric: khả li tương đương DD2", "
 ], [B(r`Ví dụ không gian khả li?`, r`$\mathbb R$ ($\mathbb Q$ trù mật), và $C[a,b]$ với metric max (đa thức hệ số hữu tỉ trù mật, ĐL 6.8).`)]);
 
 /* ===== ÁNH XẠ CO, CANTOR, BAIRE ===== */
-Dg("co", "dl-7-9", "Định lí", "Định lí ánh xạ co Banach", "ĐL 7.9", "41", r`$X\neq\varnothing$ đầy đủ, $d(f(x),f(y))\le k\,d(x,y)$ với $0\le k<1$. Khi đó $f$ có duy nhất điểm bất động.`, [
+Dg("co", "dl-7-9", "Định lí", "Định lí ánh xạ co Banach", "ĐL 7.9", "41", r`$X\neq\varnothing$ là không gian metric đầy đủ, $f:X\to X$, $d(f(x),f(y))\le k\,d(x,y)$ với $0\le k<1$. Khi đó $f$ có duy nhất điểm bất động.`, [
   Tr("Dựng dãy nào?", r`$x_{n+1}=f(x_n)$ với $x_0$ tùy ý. Quy nạp: $d(x_n,x_{n+1})\le k^nd(x_0,x_1)$.`, r`$x_{n+1}=f(x_n)$, $d(x_n,x_{n+1})\le k^nd(x_0,x_1)$`,
     X(r`Lấy dãy bất kỳ trong $X$ rồi rút dãy con hội tụ.`, r`$X$ chỉ đầy đủ, chưa compact. Phải tạo ra dãy Cauchy.`)),
   Tr("Vì sao dãy Cauchy?", r`Với $m>n$: $d(x_n,x_m)\le\sum_{j=n}^{m-1}k^jd(x_0,x_1)\le\frac{k^n}{1-k}d(x_0,x_1)\to0$.`, r`Tổng cấp số nhân: $\le\frac{k^n}{1-k}d(x_0,x_1)$`,
@@ -117,7 +117,7 @@ Dg("co", "dl-7-9", "Định lí", "Định lí ánh xạ co Banach", "ĐL 7.9", 
 ], [B(r`Bỏ đầy đủ?`, r`Sai: $f(x)=\frac x2$ trên $(0,1]$.`),
     B(r`Thay "$k<1$" bằng $d(f(x),f(y))<d(x,y)$?`, r`Sai: $x+\frac1x$ trên $[1,\infty)$.`, "x-cong-1-x")]);
 
-Dg("co", "co-f2", "Bài tập", "f² co thì f có điểm bất động", "ĐL 7.9", "41", r`$X$ đầy đủ, $f:X\to X$ và $f^2=f\circ f$ là ánh xạ co. Chứng minh $f$ có duy nhất điểm bất động.`, [
+Dg("co", "co-f2", "Bài tập", "f² co thì f có điểm bất động", "ĐL 7.9", "41", r`$X\neq\varnothing$ là không gian metric đầy đủ, $f:X\to X$, và $f^2=f\circ f$ là ánh xạ co với hệ số $k\in[0,1)$. Chứng minh $f$ có duy nhất điểm bất động.`, [
   Tr("Áp dụng Banach cho ánh xạ nào?", r`Cho $f^2$: có duy nhất $x^*$ với $f^2(x^*)=x^*$.`, r`Banach cho $f^2$: duy nhất $x^*$`,
     X(r`Cho $f$.`, r`Giả thiết chỉ nói $f^2$ co, $f$ có thể không co.`)),
   Tr("Vì sao f(x*) = x*?", r`$f^2(f(x^*))=f(f^2(x^*))=f(x^*)$ nên $f(x^*)$ cũng bất động của $f^2$. Do duy nhất, $f(x^*)=x^*$.`, r`$f(x^*)$ cũng bất động của $f^2$ ⇒ bằng $x^*$`,
@@ -126,7 +126,7 @@ Dg("co", "co-f2", "Bài tập", "f² co thì f có điểm bất động", "ĐL 
     X(r`Theo Banach cho $f$.`, r`Không áp dụng Banach cho $f$ được.`))
 ], [B(r`Câu này đã ra ở đâu?`, r`Đề kỳ 2 20–21, câu 4. Bản in ghi $f^1(y)$, nhiều khả năng là $f^2(y)$.`)]);
 
-Dg("co", "co-qua-cau", "Bài tập", "Ánh xạ co trên một quả cầu", "ĐL 7.8, 7.9", "41", r`$X$ đầy đủ, $f$ co hệ số $k$, $d(f(x_0),x_0)<r(1-k)$. Chứng minh $f$ có duy nhất điểm bất động trong $B(x_0,r)$.`, [
+Dg("co", "co-qua-cau", "Bài tập", "Ánh xạ co trên một quả cầu", "ĐL 7.8, 7.9", "41", r`$X$ là không gian metric đầy đủ, $f:X\to X$ co hệ số $k\in[0,1)$, $x_0\in X$, $r>0$ và $d(f(x_0),x_0)<r(1-k)$. Chứng minh $f$ có duy nhất điểm bất động trong $B(x_0,r)$.`, [
   Tr("f đưa quả cầu đóng vào đâu?", r`Với $d(x,x_0)\le r$: $d(f(x),x_0)\le d(f(x),f(x_0))+d(f(x_0),x_0)<kr+r(1-k)=r$.`, r`$f(\overline B(x_0,r))\subset B(x_0,r)$ nhờ $kr+r(1-k)=r$`,
     X(r`$d(f(x),x_0)\le k\,d(x,x_0)\le kr$.`, r`Chỉ đúng khi $f(x_0)=x_0$. Phải chèn $f(x_0)$.`)),
   Tr("Vì sao dùng được Banach trên quả cầu?", r`$\overline B(x_0,r)$ đóng trong $X$ đầy đủ nên đầy đủ, và $f$ đưa nó vào chính nó.`, r`Quả cầu **đóng** nên đầy đủ, $f$ vào chính nó`,
@@ -137,15 +137,15 @@ Dg("co", "co-qua-cau", "Bài tập", "Ánh xạ co trên một quả cầu", "Đ
 
 Dg("co", "cau-44", "Bài tập", "Nguyên lí Cantor", "Câu 43, 44", "43", r`$X$ metric. $X$ đầy đủ $\iff$ mọi dãy giảm các tập đóng khác rỗng $(A_n)$ có đường kính $\operatorname{diam}(A_n)\to0$ đều có $\bigcap A_n\neq\varnothing$.`, [
   Tr("Chiều ⇒: chọn dãy?", r`Chọn $x_n\in A_n$. Với $m\ge n$: $x_m,x_n\in A_n$ nên $d(x_n,x_m)\le\operatorname{diam}(A_n)\to0$: Cauchy, hội tụ về $x$.`, r`$x_n\in A_n$, $d(x_n,x_m)\le\operatorname{diam}(A_n)$`,
-    X(r`Lấy $x\in\bigcap A_n$.`, r`Sự tồn tại của điểm đó là điều phải chứng minh.`)),
-  Tr("Vì sao x ∈ A_N với mọi N?", r`Từ chỉ số $N$ trở đi dãy nằm trong $A_N$, mà $A_N$ đóng nên $x\in A_N$.`, r`Đuôi dãy nằm trong $A_N$ đóng`,
+    Vg(r`Lấy $x\in\bigcap A_n$.`, r`Sự tồn tại của điểm đó là điều phải chứng minh.`)),
+  Tr(r`Vì sao $x\in A_N$ với mọi $N$?`, r`Từ chỉ số $N$ trở đi dãy nằm trong $A_N$, mà $A_N$ đóng nên $x\in A_N$.`, r`Đuôi dãy nằm trong $A_N$ đóng`,
     X(r`Vì $x_N\in A_N$ và $x_n\to x$.`, r`Một số hạng chưa đủ. Phải là cả đuôi dãy nằm trong $A_N$, nhờ dãy tập giảm.`)),
-  Tr("Chiều ⇐: từ dãy Cauchy (x_n) lấy tập nào?", r`$A_n=\overline{\{x_k\mid k\ge n\}}$: đóng, khác rỗng, giảm, $\operatorname{diam}(A_n)=\operatorname{diam}(\{x_k\mid k\ge n\})\to0$. Điểm chung $x$ có $d(x_n,x)\le\operatorname{diam}(A_n)\to0$.`, r`$A_n=\overline{\{x_k\mid k\ge n\}}$`,
+  Tr(r`Chiều ⇐: từ dãy Cauchy $(x_n)$ lấy tập nào?`, r`$A_n=\overline{\{x_k\mid k\ge n\}}$: đóng, khác rỗng, giảm, $\operatorname{diam}(A_n)=\operatorname{diam}(\{x_k\mid k\ge n\})\to0$. Điểm chung $x$ có $d(x_n,x)\le\operatorname{diam}(A_n)\to0$.`, r`$A_n=\overline{\{x_k\mid k\ge n\}}$`,
     X(r`$A_n=\{x_k\mid k\ge n\}$.`, r`Chưa chắc đóng. Phải lấy bao đóng; đường kính không đổi.`))
 ], [B(r`Bỏ $\operatorname{diam}(A_n)\to0$?`, r`Sai: $A_n=[n,\infty)$ trong $\mathbb R$.`), B(r`Bỏ "đóng"?`, r`Sai: $A_n=(0,\frac1n)$ trong $\mathbb R$.`),
     B(r`Bỏ "đầy đủ"?`, r`Sai: trong $X=(0,1)$, $A_n=(0,\frac1n]$ với $n\ge2$ đóng trong $X$, đường kính $\to0$, giao rỗng.`)]);
 
-Dg("co", "dl-7-6", "Định lí", "Định lí Baire và cách dùng", "ĐL 7.6, HQ 7.7", "40", r`$X$ đầy đủ, $X=\bigcup_{n\ge1}A_n$. Khi đó có $n_0$ để $\overline{A_{n_0}}$ có phần trong khác rỗng. Dùng để chứng minh $\mathbb Q$ không đầy đủ.`, [
+Dg("co", "dl-7-6", "Định lí", "Định lí Baire và cách dùng", "ĐL 7.6, HQ 7.7", "40", r`$X\neq\varnothing$ là không gian metric đầy đủ, $X=\bigcup_{n\ge1}A_n$. Khi đó có $n_0$ để $\overline{A_{n_0}}$ có phần trong khác rỗng. Dùng để chứng minh $\mathbb Q$ không đầy đủ.`, [
   Tr("Dùng dạng nào?", r`Phản đảo (Hệ quả 7.7): nếu $X=\bigcup A_n$ mà mọi $\overline{A_n}$ có phần trong rỗng thì $X$ **không** đầy đủ.`, r`Mọi $\overline{A_n}$ có phần trong rỗng ⇒ không đầy đủ`,
     X(r`Nếu có $n_0$ mà $\overline{A_{n_0}}$ có phần trong khác rỗng thì $X$ đầy đủ.`, r`Đó là mệnh đề đảo, sai: $\mathbb Q=\mathbb Q$ với $A_1=\mathbb Q$.`)),
   Tr("Viết ℚ thành hợp nào?", r`$\mathbb Q=\bigcup_n\{q_n\}$, đếm được. Mỗi $\{q_n\}$ đóng và có phần trong rỗng trong $\mathbb Q$.`, r`$\mathbb Q=\bigcup\{q_n\}$, phần trong rỗng`,
@@ -163,7 +163,7 @@ Dg("nen", "anh-nguoc", "Bổ đề", "Ảnh và ảnh ngược", "Bài 0, Câu 1
 ], [B(r`Khi nào có dấu bằng?`, r`$f(f^{-1}(C))=C$ với mọi $C$ khi và chỉ khi $f$ toàn ánh; $f^{-1}(f(A))=A$ với mọi $A$ khi và chỉ khi $f$ đơn ánh (Câu 1).`)]);
 
 Dg("nen", "de-morgan", "Bổ đề", "Quy tắc De Morgan", "Bài 0", "10", r`Phần bù của hợp và của giao là gì?`, [
-  Tr("x ∉ ⋃E_α nghĩa là gì?", r`$x\notin E_\alpha$ với **mọi** $\alpha$. Vậy $X-\bigcup E_\alpha=\bigcap(X-E_\alpha)$.`, r`Phần bù của hợp là giao các phần bù`,
+  Tr(r`$x\notin\bigcup E_\alpha$ nghĩa là gì?`, r`$x\notin E_\alpha$ với **mọi** $\alpha$. Vậy $X-\bigcup E_\alpha=\bigcap(X-E_\alpha)$.`, r`Phần bù của hợp là giao các phần bù`,
     X(r`Có $\alpha$ để $x\notin E_\alpha$.`, r`Đó là $x\notin\bigcap E_\alpha$. Phủ định của "có" là "với mọi … không".`)),
   Tr("Phần bù của giao?", r`$X-\bigcap E_\alpha=\bigcup(X-E_\alpha)$.`, r`Phần bù của giao là hợp các phần bù`,
     X(r`$X-\bigcap E_\alpha=\bigcap(X-E_\alpha)$.`, r`Với $E_1=\{1\}$, $E_2=\{2\}$ trong $\{1,2\}$: vế trái $\{1,2\}$, vế phải rỗng.`))
@@ -190,7 +190,7 @@ Dg("lienthong", "dl-3-4", "Định lí", "Tập liên thông của ℝ", "ĐL 3.
   Tr("A không là khoảng thì tách thế nào?", r`Có $x<y<z$ với $x,z\in A$, $y\notin A$. Lấy $U=(-\infty,y)$, $V=(y,\infty)$.`, r`$y\notin A$ ở giữa: $U=(-\infty,y)$, $V=(y,\infty)$`,
     X(r`$U=(-\infty,y]$, $V=[y,\infty)$.`, r`Hai tập này không mở.`)),
   Tr("Vì sao khoảng thì liên thông (ý chính)?", r`Giả sử $U,V$ tách $A$, lấy $x\in U$, $z\in V$, $x<z$. Xét $s=\sup\{t\in[x,z]\mid t\in U\}$. $s\in U$ hay $s\in V$ đều mâu thuẫn vì $U,V$ mở.`, r`Xét $s=\sup$ phần thuộc $U$ trên $[x,z]$`,
-    X(r`Vì khoảng không có lỗ hổng.`, r`Đó là trực giác. Chỗ dùng thật sự là tiên đề cận trên đúng; trên $\mathbb Q$ lập luận này hỏng.`))
+    Th(r`Vì khoảng không có lỗ hổng.`, r`Trực giác đúng, nhưng phải nói bằng tiên đề cận trên đúng. Trên $\mathbb Q$ câu này nghe cũng ổn mà kết luận sai.`))
 ], [B(r`$\mathbb Q$ có liên thông?`, r`Không: $(-\infty,\sqrt2)$ và $(\sqrt2,\infty)$ tách $\mathbb Q$.`, "q")]);
 
 Dg("lienthong", "dl-3-5", "Định lí", "Ảnh liên tục và giá trị trung gian", "ĐL 3.5, 3.6", "67", r`$f$ liên tục, $A$ liên thông thì $f(A)$ liên thông. Suy ra định lí giá trị trung gian.`, [
@@ -212,14 +212,14 @@ Dg("metric", "dn-hoi-tu", "Định nghĩa", "Dãy hội tụ trong không gian m
   Tr("Định nghĩa?", r`$\forall\varepsilon>0,\ \exists n_0,\ \forall n\ge n_0:\ d(x_n,a)<\varepsilon$, tức $d(x_n,a)\to0$ trong $\mathbb R$.`, r`$d(x_n,a)\to0$`,
     X(r`$\exists n_0,\ \forall\varepsilon>0,\ \forall n\ge n_0:\ d(x_n,a)<\varepsilon$.`, r`Đổi thứ tự lượng từ: khi đó $d(x_n,a)=0$ với $n\ge n_0$, tức dãy phải dừng. $\frac1n\to0$ không thỏa.`),
     X(r`$\forall\varepsilon>0$ có vô hạn $n$ với $d(x_n,a)<\varepsilon$.`, r`$(-1)^n$ thỏa với $a=1$ mà không hội tụ về 1.`)),
-  Tr("Giới hạn duy nhất: giả sử x_n → a và x_n → b?", r`$d(a,b)\le d(a,x_n)+d(x_n,b)\to0$ nên $d(a,b)=0$, $a=b$.`, r`$d(a,b)\le d(a,x_n)+d(x_n,b)\to0$`,
+  Tr(r`Giới hạn duy nhất: giả sử $x_n\to a$ và $x_n\to b$?`, r`$d(a,b)\le d(a,x_n)+d(x_n,b)\to0$ nên $d(a,b)=0$, $a=b$.`, r`$d(a,b)\le d(a,x_n)+d(x_n,b)\to0$`,
     X(r`$d(a,b)=d(a,x_n)+d(x_n,b)$.`, r`Chỉ có $\le$. Dấu bằng cần $x_n$ "nằm giữa" $a$ và $b$.`)),
   Tr("Dãy con?", r`$x_n\to a$ thì mọi dãy con $x_{n_k}\to a$, vì $n_k\ge k$.`, r`Mọi dãy con cùng giới hạn, do $n_k\ge k$`,
     X(r`Có một dãy con $x_{n_k}\to a$ thì $x_n\to a$.`, r`Chiều ngược sai: $(-1)^n$.`))
 ], [B(r`Cách chứng minh một dãy **không** hội tụ?`, r`Chỉ ra hai dãy con có giới hạn khác nhau, hoặc chỉ ra không dãy con nào Cauchy, hoặc giả sử có giới hạn rồi chỉ ra mâu thuẫn.`)]);
 
-Dg("metric", "md-5-2", "Ví dụ", "Các metric chuẩn", "MĐ 5.2", "20–21", r`Trên $\mathbb R^m$, $C[a,b]$ và tập bất kỳ thường dùng những metric nào?`, [
-  Tr("Trên ℝᵐ?", r`$d=\sqrt{\sum|x_i-y_i|^2}$, $d_1=\sum|x_i-y_i|$, $d_\infty=\max|x_i-y_i|$. Ba metric này so sánh được: $d_\infty\le d\le d_1\le m\,d_\infty$.`, r`$d_\infty\le d\le d_1\le m\,d_\infty$`,
+Dg("metric", "md-5-2", "Ví dụ", "Các metric chuẩn", "MĐ 5.2", "20–21", r`Trên $\mathbb R^m$, $C[a,b]$ ($a<b$) và tập bất kỳ thường dùng những metric nào?`, [
+  Tr("Trên ℝᵐ (m ≥ 1)?", r`$d=\sqrt{\sum|x_i-y_i|^2}$, $d_1=\sum|x_i-y_i|$, $d_\infty=\max|x_i-y_i|$. Ba metric này so sánh được: $d_\infty\le d\le d_1\le m\,d_\infty$.`, r`$d_\infty\le d\le d_1\le m\,d_\infty$`,
     X(r`$\min_i|x_i-y_i|$ cũng là metric.`, r`Hai điểm $(0,0)$ và $(0,1)$ khác nhau mà min bằng 0.`)),
   Tr("Trên C[a,b]?", r`$d(x,y)=\max|x(t)-y(t)|$ và $\rho(x,y)=\int_a^b|x(t)-y(t)|dt$, với $\rho\le(b-a)d$ nhưng không có chiều ngược lại.`, r`Max và tích phân, chỉ có $\rho\le(b-a)d$`,
     X(r`Hai metric này so sánh được như trên $\mathbb R^m$.`, r`Dãy tam giác: $\rho\to0$ mà $d=1$, nên không có $C$ với $d\le C\rho$.`, "tam-giac")),
@@ -245,7 +245,7 @@ Dg("tapla", "dn-day", "Định nghĩa", "Dãy hội tụ trong không gian topo"
 ], [B(r`Topo rời rạc?`, r`$\{x\}$ mở nên $x_n\to x$ khi và chỉ khi $x_n=x$ từ một chỗ trở đi.`, "roi-rac-r")]);
 
 Dg("compact", "vd-8", "Ví dụ", "Đoạn [a,b] compact", "Ví dụ 8", "70", r`Chứng minh $[a,b]$ compact trong $\mathbb R$ bằng phủ mở.`, [
-  Tr("Cho phủ mở (V_α). Xét tập nào?", r`$S=\{x\in[a,b]\mid [a,\}$ phủ được bằng hữu hạn $V_\alpha\}$. Ta có $a\in S$. Đặt $s=\sup S$.`, r`$S=\{x\mid [a,\}$ phủ hữu hạn$\}$, $s=\sup S$`,
+  Tr(r`Cho phủ mở $(V_\alpha)$. Xét tập nào?`, r`$S=\{x\in[a,b]\mid[a,x]$ phủ được bằng hữu hạn $V_\alpha\}$. Ta có $a\in S$. Đặt $s=\sup S$.`, r`$S=\{x\mid[a,x]$ phủ hữu hạn$\}$, $s=\sup S$`,
     X(r`Chọn với mỗi $x\in[a,b]$ một $V_x\ni x$, được phủ con hữu hạn.`, r`$[a,b]$ có vô hạn điểm nên họ này có thể vô hạn.`)),
   Tr("Vì sao s ∈ S?", r`$s\in V_{\alpha_0}$ mở nên có $\varepsilon$ với $(s-\varepsilon,s+\varepsilon)\subset V_{\alpha_0}$. Có $x\in S$, $x>s-\varepsilon$. Thêm $V_{\alpha_0}$ vào phủ hữu hạn của $[a,x]$ thì phủ được $[a,s]$.`, r`$V_{\alpha_0}\ni s$, thêm vào phủ của $[a,x]$, $x>s-\varepsilon$`,
     X(r`Vì sup của một tập luôn thuộc tập đó.`, r`Sai: $\sup(0,1)=1\notin(0,1)$.`)),
@@ -264,10 +264,10 @@ Dg("compact", "cau-110", "Bài tập", "Hợp và giao các tập compact", "Câ
 ], [B(r`Chứng minh hợp bằng dãy, trong không gian metric?`, r`Dãy trong $A\cup B$ có vô hạn số hạng thuộc $A$ hoặc thuộc $B$. Rút dãy con trong tập đó rồi dùng tính compact.`)]);
 
 Dg("tich", "dl-8-12", "Định lí", "Tích của hai không gian metric", "ĐL 8.12, 8.14", "48", r`$X,Y\neq\varnothing$ metric. $X\times Y$ compact $\iff$ $X$ và $Y$ compact.`, [
-  Tr("Chiều ⇐: cho dãy (x_n, y_n). Rút dãy con thế nào?", r`Rút **lần lượt**: $x_{n_k}\to x$ nhờ $X$ compact, rồi từ $(y_{n_k})$ rút tiếp $y_{n_{k_j}}\to y$ nhờ $Y$ compact.`, r`Rút hai lần, lần hai rút từ dãy con`,
+  Tr(r`Chiều ⇐: cho dãy $(x_n,y_n)$. Rút dãy con thế nào?`, r`Rút **lần lượt**: $x_{n_k}\to x$ nhờ $X$ compact, rồi từ $(y_{n_k})$ rút tiếp $y_{n_{k_j}}\to y$ nhờ $Y$ compact.`, r`Rút hai lần, lần hai rút từ dãy con`,
     X(r`Rút $x_{n_k}\to x$ và $y_{m_k}\to y$ độc lập.`, r`Hai dãy chỉ số khác nhau nên $(x_{n_k},y_{m_k})$ không là dãy con của $(x_n,y_n)$.`)),
   Tr("Kết luận?", r`$x_{n_{k_j}}\to x$ (dãy con của dãy hội tụ) nên $(x_{n_{k_j}},y_{n_{k_j}})\to(x,y)$.`, r`Dãy con của dãy hội tụ vẫn hội tụ, ghép tọa độ`,
-    L(r`$y_{n_{k_j}}\to y$.`, r`Đúng, nhưng còn phải nói tọa độ thứ nhất vẫn hội tụ theo chỉ số mới.`)),
+    Th(r`$y_{n_{k_j}}\to y$.`, r`Đúng, còn thiếu tọa độ thứ nhất: $x_{n_{k_j}}\to x$ vì là dãy con của dãy hội tụ $(x_{n_k})$.`)),
   Tr("Chiều ⇒?", r`$X=p_1(X\times Y)$, $Y=p_2(X\times Y)$ là ảnh liên tục của tập compact.`, r`Ảnh của phép chiếu liên tục`,
     X(r`$X\subset X\times Y$ nên $X$ compact.`, r`$X$ không là tập con của $X\times Y$. Dùng phép chiếu, và cần $Y\ne\varnothing$ để $p_1$ toàn ánh.`))
 ], [B(r`Còn tính chất nào truyền qua tích như vậy?`, r`Đầy đủ, khả li, hoàn toàn bị chặn (ĐL 8.12). Với tập con khác rỗng: $A\times B$ đóng (mở, trù mật) khi và chỉ khi $A$ và $B$ đều đóng (mở, trù mật) (ĐL 8.14).`),

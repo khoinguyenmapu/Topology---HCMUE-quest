@@ -1,7 +1,7 @@
 // PHÒNG VIẾT: dãy hàm và đầy đủ; họ tập lạ; metric.
 // b(câu hỏi tự chấm, điểm, "id-duong/số trạm" hoặc null, "y" quên ý | "tb" trình bày, nhóm lỗi trong loinhan.js)
 const b = (hoi, diem, tram, loai, nhom) => ({ hoi, diem, tram, loai, nhom });
-const Vt = (cum, id, nguon, kho, loai, muc, de, goiy, barem, giai, ghichu) => TQ.viet.push({ cum, id, nguon, kho, loai, muc, de, goiy, barem, giai, ghichu, duyet: false });
+const Vt = (cum, id, nguon, kho, loai, muc, de, goiy, barem, giai, ghichu) => TQ.viet.push({ cum, id, nguon, kho, loai, muc, de, goiy, barem, giai, ghichu, duyet: true });
 
 /* ===== DÃY HÀM, ĐẦY ĐỦ ===== */
 Vt("ham", "de-k1-1819-b4", "Đề kỳ 1 18–19, bài 4", "de", "Dãy hàm", "Trung bình", r`Cho $X=C[0,1]$. Xét các metric $d(f,g)=\max_{x\in[0,1]}e^{-x^2}|f(x)-g(x)|$, $p(f,g)=\int_0^1|f(x)-g(x)|dx$.
@@ -332,13 +332,13 @@ Vt("tapla", "de-k3-2526-c3", "Đề kỳ 3 25–26, câu 3", "de", "Họ tập l
 a) Tìm một topo $\mathcal T$ trên $A$ sao cho $\mathcal T$ chỉ có 4 phần tử (phải chứng minh $\mathcal T$ là topo).
 
 b) Có tất cả bao nhiêu topo có 4 phần tử trên $A$ (chỉ cần liệt kê, không cần chứng minh)?`,
-[r`b) $\mathcal T=\{\varnothing,A,S,T\}$. Hoặc $S\subset T$, hoặc $S,T$ là phần bù của nhau. Vì sao?`],
+[r`b) $\mathcal T=\{\varnothing,A,P,Q\}$. Hoặc một tập nằm trong tập kia, hoặc $P,Q$ là phần bù của nhau. Vì sao?`],
 [b(r`a) Bạn có cho một họ cụ thể và kiểm tra hợp, giao của **từng cặp** không?`, .5, "dn-1-1/1", "y", "truonghop"),
  b(r`b) Bạn có đủ 6 topo dạng lồng nhau không?`, .25, "dn-1-1/2", "y", "truonghop"),
  b(r`b) Bạn có đủ 3 topo dạng phần bù và ra tổng 9 không?`, .25, "dn-1-1/2", "y", "truonghop")],
-r`**a)** Lấy $\mathcal T=\{\varnothing,A,\{a\},\{a,b\}\}$. Có $\varnothing,A\in\mathcal T$. Bốn tập này lồng nhau $\varnothing\subset\{a\}\subset\{a,b\}\subset A$ nên hợp của một họ bất kỳ là tập lớn nhất trong họ, giao hai tập là tập nhỏ hơn, đều thuộc $\mathcal T$. Vậy $\mathcal T$ là topo.
+r`**a)** Lấy $\mathcal T=\{\varnothing,A,\{a\},\{a,b\}\}$. Có $\varnothing,A\in\mathcal T$. Bốn tập này lồng nhau $\varnothing\subset\{a\}\subset\{a,b\}\subset A$ nên hợp của một họ khác rỗng là tập lớn nhất trong họ (hợp của họ rỗng là $\varnothing$), giao hai tập là tập nhỏ hơn, đều thuộc $\mathcal T$. Vậy $\mathcal T$ là topo.
 
-**b)** Viết $\mathcal T=\{\varnothing,A,S,T\}$ với $S\ne T$ là hai tập con thực sự, khác rỗng. $S\cap T$ và $S\cup T$ phải thuộc $\mathcal T$, nên hoặc $S\subset T$ (hay ngược lại), hoặc $S\cap T=\varnothing$ và $S\cup T=A$.
+**b)** Viết $\mathcal T=\{\varnothing,A,P,Q\}$ với $P\ne Q$ là hai tập con thực sự, khác rỗng. $P\cap Q$ và $P\cup Q$ phải thuộc $\mathcal T$, nên hoặc $P\subset Q$ (hay ngược lại), hoặc $P\cap Q=\varnothing$ và $P\cup Q=A$.
 
 Lồng nhau, một phần tử nằm trong hai phần tử, có 6: $\{a\}\subset\{a,b\}$; $\{a\}\subset\{a,c\}$; $\{b\}\subset\{a,b\}$; $\{b\}\subset\{b,c\}$; $\{c\}\subset\{a,c\}$; $\{c\}\subset\{b,c\}$.
 
@@ -382,7 +382,7 @@ c) Tìm điều kiện cần và đủ để $A\subset\mathbb R$ trù mật. Tì
  b(r`b) Không compact: bạn có đưa ra phủ cụ thể không có phủ con hữu hạn không?`, .5, "dn-compact/1", "y", "cuthe"),
  b(r`c) Trù mật ⇔ $A$ không bị chặn trên: đủ hai chiều?`, .5, "dn-tru-mat/0", "y", "truonghop"),
  b(r`c) $\overline{\{0\}}=(-\infty,0]$ nhờ dạng của tập đóng?`, .25, "dl-1-4/1", "y", "khung")],
-r`**a)** $\varnothing,\mathbb R\in\mathcal T$. Hợp: bỏ các tập rỗng; nếu có $\mathbb R$ thì hợp là $\mathbb R$. Còn lại $\bigcup_i(a_i,\infty)$: đặt $m=\inf a_i$. Nếu $m=-\infty$ thì hợp là $\mathbb R$; nếu $m\in\mathbb R$ thì hợp là $(m,\infty)$, vì $x>m$ khi và chỉ khi có $a_i<x$. Giao: $(a,\infty)\cap(b,\infty)=(\max\{a,b\},\infty)$; giao với $\varnothing$ hay $\mathbb R$ hiển nhiên.
+r`**a)** $\varnothing,\mathbb R\in\mathcal T$. Hợp: bỏ các tập rỗng (không còn tập nào thì hợp là $\varnothing$); nếu có $\mathbb R$ thì hợp là $\mathbb R$. Còn lại $\bigcup_i(a_i,\infty)$: đặt $m=\inf a_i$. Nếu $m=-\infty$ thì hợp là $\mathbb R$; nếu $m\in\mathbb R$ thì hợp là $(m,\infty)$, vì $x>m$ khi và chỉ khi có $a_i<x$. Giao: $(a,\infty)\cap(b,\infty)=(\max\{a,b\},\infty)$; giao với $\varnothing$ hay $\mathbb R$ hiển nhiên.
 
 **b)** Không $T_2$: hai tập mở khác rỗng bất kỳ có giao chứa một tia nên khác rỗng.
 

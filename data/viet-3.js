@@ -51,7 +51,7 @@ ii) $X$ và $Y$ là các không gian DD1, và mọi dãy trong $Y$ có không qu
  b(r`ii) Bạn có suy ra $Y$ là $T_2$ (Câu 80) và chứng minh lại điều đó không?`, .75, "cau-80/1", "y", "khung")],
 r`**i)** Cho $(x,y)\in X\times Y-G_f$, tức $y\neq f(x)$. $Y$ là $T_2$ nên có $V\ni y$, $W\ni f(x)$ mở, $V\cap W=\varnothing$. $f$ liên tục nên $f^{-1}(W)$ mở, chứa $x$. Vậy $f^{-1}(W)\times V$ là tập mở chứa $(x,y)$. Nếu $(z,f(z))$ thuộc tập này thì $f(z)\in W$ và $f(z)\in V$, vô lí. Do đó $f^{-1}(W)\times V\subset X\times Y-G_f$, và $G_f$ đóng.
 
-**ii)** Ta chứng minh $Y$ là $T_2$, rồi áp dụng i). Giả sử có $u\neq v$ trong $Y$ sao cho mọi tập mở chứa $u$ đều cắt mọi tập mở chứa $v$. Lấy cơ sở địa phương giảm dần $(U_n)$ tại $u$, $(V_n)$ tại $v$, chọn $z_n\in U_n\cap V_n$. Khi đó $z_n\to u$ và $z_n\to v$, trái giả thiết.`, "Đề gốc ở ý ii chỉ cho X là DD1. Mệnh đề đó không đúng với topo tích (phản ví dụ: Bảo tàng, “Đồ thị không đóng”), nên ở đây thêm giả thiết Y là DD1. Ngoài giáo trình (topo tích)");
+**ii)** Ta chứng minh $Y$ là $T_2$, rồi áp dụng i). Giả sử có $u\neq v$ trong $Y$ sao cho mọi tập mở chứa $u$ đều cắt mọi tập mở chứa $v$. Lấy cơ sở địa phương giảm dần $(U_n)$ tại $u$, $(V_n)$ tại $v$, chọn $z_n\in U_n\cap V_n$. Khi đó $z_n\to u$ và $z_n\to v$, trái giả thiết.`, "Bản in trong Tuyển tập đề thi ở ý ii chỉ cho X là DD1. Phát biểu như vậy không đúng với topo tích (phản ví dụ: Bảo tàng, “Đồ thị không đóng”). Một cách đủ để sửa là thêm giả thiết Y là DD1, và ở đây làm như vậy (khi đó giả thiết X là DD1 không cần dùng tới, giữ lại cho gần đề gốc). Ngoài giáo trình (topo tích)");
 
 Vt("docthem", "de-k1-2021-b2", "Đề kỳ 1 20–21, bài 2", "de", "Topo tích", "Trung bình", r`Cho các không gian topo $X,Y,Z$. Trên không gian topo tích $X\times Y$ xét hai phép chiếu $p_1(x,y)=x$, $p_2(x,y)=y$.
 
@@ -86,7 +86,7 @@ r`Đặt $\mathcal T$ là họ tất cả các hợp của các tập thuộc $\
 
 **Mọi $f_\alpha$ liên tục.** Với $G\in\mathcal T_\alpha$: $f_\alpha^{-1}(G)\in\mathcal B\subset\mathcal T$ (lấy $H=\{\alpha\}$).
 
-**Yếu nhất.** Cho $\mathcal T'$ là topo trên $X$ làm mọi $f_\alpha$ liên tục. Khi đó $f_\alpha^{-1}(G_\alpha)\in\mathcal T'$ với mọi $G_\alpha\in\mathcal T_\alpha$, nên các giao hữu hạn, tức $\mathcal B$, nằm trong $\mathcal T'$, và mọi hợp của chúng cũng vậy. Do đó $\mathcal T\subset\mathcal T'$.`, "Bản in ghi f_α : X → X, ở đây sửa thành X → X_α. Ngoài giáo trình");
+**Yếu nhất.** Cho $\mathcal T'$ là topo trên $X$ làm mọi $f_\alpha$ liên tục. Khi đó $f_\alpha^{-1}(G_\alpha)\in\mathcal T'$ với mọi $G_\alpha\in\mathcal T_\alpha$, nên các giao hữu hạn, tức $\mathcal B$, nằm trong $\mathcal T'$, và mọi hợp của chúng cũng vậy. Do đó $\mathcal T\subset\mathcal T'$.`, "Bản in ghi các ánh xạ đi từ X vào chính X, ở đây sửa thành từ X vào không gian thứ α. Ngoài giáo trình");
 
 Vt("docthem", "de-k2-2021-c2", "Đề kỳ 2 20–21, câu 2", "de", "Topo yếu nhất", "Trung bình", r`Cho $X$ là một tập hợp bất kỳ, $\{f_\alpha\}_{\alpha\in I}$ là một họ các ánh xạ $f_\alpha:X\to\mathbb R$. Trên $\mathbb R$ xét topo thông thường. Gọi $\mathcal T$ là topo yếu nhất trên $X$ sao cho mọi $f_\alpha$ đều liên tục. Cho $(x_n)$ là một dãy trong $X$ và $x\in X$. Chứng minh hai mệnh đề sau tương đương:
 
@@ -199,7 +199,9 @@ r`**(1)⇒(2).** Chọn $x_n\in A_n$. Với $m\ge n$: $x_m,x_n\in A_n$ nên $d(x
 
 **(2)⇒(1).** Cho $(x_n)$ Cauchy. Đặt $E_n=\{x_k\mid k\ge n\}$, $A_n=\overline{E_n}$. $(A_n)$ là dãy giảm các tập đóng khác rỗng. Cho $\varepsilon>0$, có $n_0$ để $d(x_k,x_l)<\varepsilon$ khi $k,l\ge n_0$, nên $\operatorname{diam}A_n=\operatorname{diam}E_n\le\varepsilon$ khi $n\ge n_0$. Vậy $\operatorname{diam}A_n\to0$.
 
-Theo (2) có $x\in\bigcap A_n$. Vì $x,x_n\in A_n$ nên $d(x_n,x)\le\operatorname{diam}A_n\to0$. Vậy $x_n\to x$ và $X$ đầy đủ.`);
+Theo (2) có $x\in\bigcap A_n$. Vì $x,x_n\in A_n$ nên $d(x_n,x)\le\operatorname{diam}A_n\to0$. Vậy $x_n\to x$ và $X$ đầy đủ.
+
+Nhận xét: điểm chung ở (2) là duy nhất, vì hai điểm chung $u,v$ có $d(u,v)\le\operatorname{diam}A_n\to0$.`);
 
 Vt("co", "gt-49", "Giáo trình, Câu 49", "gt", "Baire", "Khó", r`Cho $(X,d)$ là không gian metric đầy đủ và $(G_n)$ là dãy các tập mở trù mật trong $X$. Chứng minh $\bigcap_{n=1}^\infty G_n$ trù mật trong $X$.`,
 [r`Cho một quả cầu bất kỳ, nhốt một điểm vào các quả cầu đóng nhỏ dần.`],
@@ -474,7 +476,9 @@ Giao $V_1\cap V_2$: nếu cả hai thuộc $\mathcal T$ thì giao thuộc $\math
 
 **b)** Cho phủ mở $(V_i)$ của $Y$. Có $V_0\ni\infty$. $X-V_0$ compact trong $X$ và được phủ bởi các $V_i\cap X$, là các tập mở của $X$, nên có hữu hạn $V_1,\dots,V_n$ phủ $X-V_0$. Vậy $V_0,V_1,\dots,V_n$ phủ $Y$.
 
-**c)** Cho $V\in\mathcal T_0$ khác rỗng. Nếu $V\in\mathcal T$ thì $V\cap X=V\neq\varnothing$. Nếu $\infty\in V$ thì $X-V$ compact, mà $X$ không compact nên $X-V\ne X$, tức $V\cap X\neq\varnothing$. Vậy $X$ trù mật.`);
+**c)** Cho $V\in\mathcal T_0$ khác rỗng. Nếu $V\in\mathcal T$ thì $V\cap X=V\neq\varnothing$. Nếu $\infty\in V$ thì $X-V$ compact, mà $X$ không compact nên $X-V\ne X$, tức $V\cap X\neq\varnothing$. Vậy $X$ trù mật.
+
+Nhận xét: $Y$ có thể không $T_2$. Nếu $X$ là $T_2$, compact địa phương và không compact thì $Y$ là $T_2$, và đó là "compact hóa một điểm" theo nghĩa của Munkres (§3-8).`);
 
 /* ===== BIẾN THỂ MỚI ===== */
 Vt("metric", "bt-d-1-d", "Biến thể: metric d/(1+d)", "bienthe", "Metric mới", "Trung bình", r`Cho $(X,d)$ là không gian metric, $\rho(x,y)=\frac{d(x,y)}{1+d(x,y)}$.
@@ -531,7 +535,7 @@ r`$g(x)=x-f(x)$ liên tục trên $[0,1]$, $g(0)=-f(0)\le0$, $g(1)=1-f(1)\ge0$. 
 
 Không duy nhất: $f(x)=x$ có mọi điểm bất động.
 
-Với $(0,1)$ thì sai: $f(x)=\frac x2$ biến $(0,1)$ vào $(0,1)$, liên tục, và $f(x)=x$ chỉ khi $x=0\notin(0,1)$.`);
+Với $(0,1)$ thì sai: $f(x)=\frac x2$ biến $(0,1)$ vào $(0,1)$, liên tục, và $\frac x2=x$ chỉ khi $x=0\notin(0,1)$.`);
 
 Vt("compact", "bt-anh-gan-dung", "Biến thể: compact và T₂ qua ánh xạ", "bienthe", "Có phải… không?", "Trung bình", r`Cho $f:X\to Y$ liên tục, toàn ánh. Mỗi mệnh đề sau đúng hay sai? Đúng thì chứng minh, sai thì cho phản ví dụ.
 

@@ -4,7 +4,10 @@
 //   B(câu hỏi bỏ giả thiết, trả lời, "id phản ví dụ")
 const Tr = (hoi, dung, nhan, ...sai) => ({ hoi, dung, nhan, sai });
 const X = (t, vi, pv) => ({ t, vi, pv }), L = (t, vi, pv) => ({ t, vi, pv, kieu: "lech" }), B = (hoi, dap, pv) => ({ hoi, dap, pv });
-const Dg = (cum, id, loai, ten, so, trang, phat, tram, bo) => TQ.duong.push({ cum, id, loai, ten, so, trang, phat, tram, bo, duyet: false });
+// Ba loại nữa, vì một ý chưa dùng được không có nghĩa là sai:
+//   Kh(...) hướng khác, đúng, được đi tiếp   Th(...) đúng nhưng thiếu lí do   Vg(...) lập luận vòng tròn
+const Kh = (t, vi, pv) => ({ t, vi, pv, kieu: "khac" }), Th = (t, vi, pv) => ({ t, vi, pv, kieu: "thieu" }), Vg = (t, vi, pv) => ({ t, vi, pv, kieu: "vong" });
+const Dg = (cum, id, loai, ten, so, trang, phat, tram, bo) => TQ.duong.push({ cum, id, loai, ten, so, trang, phat, tram, bo, duyet: true });
 
 /* ===== DÃY HÀM TRÊN C[a,b], CAUCHY, ĐẦY ĐỦ ===== */
 Dg("ham", "dn-7-1", "Định nghĩa", "Dãy Cauchy", "ĐN 7.1", "39", r`Dãy $(x_n)$ trong không gian metric $(X,d)$ là dãy Cauchy khi nào?`, [
@@ -26,16 +29,16 @@ Dg("ham", "md-7-2", "Mệnh đề", "Cauchy có dãy con hội tụ", "MĐ 7.2",
 
 Dg("ham", "dn-7-3", "Định nghĩa", "Không gian đầy đủ", "ĐN 7.3", "40", r`Không gian metric $X$ đầy đủ khi nào? Muốn chứng minh không đầy đủ thì làm gì?`, [
   Tr("Định nghĩa?", r`**Mọi** dãy Cauchy trong $X$ đều hội tụ về một điểm **của $X$**.`, r`Mọi dãy Cauchy hội tụ trong $X$`,
-    X(r`Mọi dãy hội tụ trong $X$ đều là dãy Cauchy.`, r`Điều này đúng trong mọi không gian metric, nên không phân biệt được gì.`)),
+    L(r`Mọi dãy hội tụ trong $X$ đều là dãy Cauchy.`, r`Câu này đúng trong mọi không gian metric, nên không phân biệt được không gian nào đầy đủ.`)),
   Tr("Chứng minh X không đầy đủ?", r`Chỉ ra một dãy **Cauchy** mà không có giới hạn nào trong $X$.`, r`Một dãy Cauchy, loại mọi giới hạn trong $X$`,
     X(r`Chỉ ra một dãy không hội tụ trong $X$.`, r`Chưa đủ: $x_n=n$ không hội tụ trong $\mathbb R$ mà $\mathbb R$ vẫn đầy đủ. Phải là dãy Cauchy.`),
     X(r`Chỉ ra dãy Cauchy không hội tụ về một điểm $x_0$ nào đó.`, r`Mới loại được $x_0$. Phải loại **mọi** điểm của $X$.`))
 ], [B(r`Hai metric cùng topo thì cùng đầy đủ?`, r`Sai: trên $\mathbb R$, $|x-y|$ đầy đủ còn $|\arctan x-\arctan y|$ thì không, dù cùng các tập mở.`, "arctan")]);
 
-Dg("ham", "cau-8", "Bài tập", "Hội tụ đều kéo theo hội tụ tích phân", "Câu 8", "23", r`Trên $C[a,b]$: $d(x,y)=\max|x(t)-y(t)|$, $\rho(x,y)=\int_a^b|x(t)-y(t)|dt$. Nếu $x_n\to z$ theo $d$ thì $x_n\to z$ theo $\rho$.`, [
+Dg("ham", "cau-8", "Bài tập", "Hội tụ đều kéo theo hội tụ tích phân", "Câu 8", "23", r`Trên $C[a,b]$, $a<b$: $d(x,y)=\max|x(t)-y(t)|$, $\rho(x,y)=\int_a^b|x(t)-y(t)|dt$. Nếu $x_n\to z$ theo $d$ thì $x_n\to z$ theo $\rho$.`, [
   Tr("So sánh hai metric thế nào?", r`$|x(t)-y(t)|\le d(x,y)$ với mọi $t$, lấy tích phân: $\rho(x,y)\le(b-a)\,d(x,y)$.`, r`$\rho\le(b-a)d$`,
     X(r`$d(x,y)\le\rho(x,y)$.`, r`Ngược chiều. Hàm có đỉnh cao mà hẹp thì $d$ lớn, $\rho$ nhỏ.`, "tam-giac")),
-  Tr("Nếu metric có trọng số, như max của e^(−t²)|x − y| trên [0,1]?", r`Chặn trọng số: $e^{-t^2}\ge e^{-1}$ nên $|x(t)-y(t)|\le e\cdot d(x,y)$, rồi lấy tích phân.`, r`Chặn dưới trọng số của $d$, chặn trên trọng số của $\rho$`,
+  Tr(r`Nếu metric có trọng số, như $\max e^{-t^2}|x(t)-y(t)|$ trên $[0,1]$?`, r`Chặn trọng số: $e^{-t^2}\ge e^{-1}$ nên $|x(t)-y(t)|\le e\cdot d(x,y)$, rồi lấy tích phân.`, r`Chặn dưới trọng số của $d$, chặn trên trọng số của $\rho$`,
     L(r`Tính đúng giá trị của hai metric.`, r`Không cần. Chỉ cần một hằng số $\alpha$ với $\rho\le\alpha d$.`)),
   Tr("Kết luận?", r`$0\le\rho(x_n,z)\le(b-a)d(x_n,z)\to0$.`, r`Kẹp: $\rho(x_n,z)\to0$`,
     X(r`$\rho$ và $d$ so sánh được nên hai kiểu hội tụ như nhau.`, r`Mới có một chiều $\rho\le\alpha d$. Chiều kia sai trên $C[a,b]$.`, "tam-giac"))
@@ -44,8 +47,8 @@ Dg("ham", "cau-8", "Bài tập", "Hội tụ đều kéo theo hội tụ tích p
 Dg("ham", "cau-9-10", "Bài tập", "Dãy tam giác", "Câu 9, 10", "23–24", r`Trên $C[0,1]$ xét $x_n(t)=1-nt$ khi $0\le t\le\frac1n$ và $x_n(t)=0$ khi $\frac1n<t\le1$. Chứng minh $x_n$ hội tụ theo $\rho$ (tích phân) nhưng không hội tụ theo $d$ (max).`, [
   Tr("Theo ρ?", r`$\rho(x_n,0)=\int_0^{1/n}(1-nt)dt=\frac1{2n}\to0$, vậy $x_n\to0$.`, r`$\rho(x_n,0)=\frac1{2n}\to0$ (diện tích tam giác)`,
     X(r`$x_n(0)=1$ nên $x_n$ không hội tụ về 0 theo $\rho$.`, r`Giá trị tại một điểm không ảnh hưởng tích phân. Theo $\rho$ chỉ cần diện tích tiến về 0.`)),
-  Tr("Giả sử x_n → x theo d. Biết gì về x?", r`Hội tụ theo $d$ kéo theo hội tụ theo $\rho$; giới hạn theo $\rho$ là duy nhất nên $x=0$.`, r`Qua $\rho$: giới hạn bắt buộc là $0$`,
-    X(r`$d(x_n,0)=1\not\to0$ nên $x_n$ không hội tụ theo $d$.`, r`Mới loại được giới hạn 0. Phải giải thích vì sao **chỉ có thể** là 0.`)),
+  Tr(r`Giả sử $x_n\to x$ theo $d$. Biết gì về $x$?`, r`Hội tụ theo $d$ kéo theo hội tụ theo $\rho$; giới hạn theo $\rho$ là duy nhất nên $x=0$.`, r`Qua $\rho$: giới hạn bắt buộc là $0$`,
+    Th(r`$d(x_n,0)=1\not\to0$ nên $x_n$ không hội tụ theo $d$.`, r`Kết luận đúng nhưng mới loại được giới hạn 0. Phải giải thích vì sao **chỉ có thể** là 0.`)),
   Tr("Mâu thuẫn ở đâu?", r`$d(x_n,0)=x_n(0)=1$ với mọi $n$, không tiến về 0.`, r`$d(x_n,0)=x_n(0)=1$`,
     X(r`$d(x_n,0)=\frac1{2n}$.`, r`Đó là $\rho$. Còn $d$ là **chiều cao** lớn nhất, bằng $x_n(0)=1$.`))
 ], [B(r`Có cách khác không?`, r`Có: hội tụ theo $d$ kéo theo hội tụ từng điểm. Giới hạn từng điểm bằng 1 tại $t=0$ và bằng 0 khi $t>0$, gián đoạn, nên không thuộc $C[0,1]$.`),
@@ -62,8 +65,8 @@ Dg("ham", "cau-11", "Bài tập", "Dãy n(tⁿ − tⁿ⁺¹)", "Câu 11", "24",
 
 Dg("ham", "cau-39", "Bài tập", "Dãy dốc: Cauchy mà không hội tụ", "Câu 39", "42", r`Trên $C[-1,1]$ với metric tích phân $\rho$, xét $x_n(t)=0$ khi $t\le0$; $nt$ khi $0<t<\frac1n$; $1$ khi $t\ge\frac1n$. Chứng minh $(x_n)$ Cauchy nhưng không hội tụ.`, [
   Tr("Chứng minh Cauchy?", r`Với $m\ge n$: $x_n,x_m$ chỉ khác nhau trên $[0,\frac1n]$ và $|x_n-x_m|\le1$, nên $\rho(x_n,x_m)\le\frac1n$.`, r`Chỉ khác nhau trên $[0,\frac1n]$: $\rho(x_n,x_m)\le\frac1n$`,
-    X(r`$x_n$ hội tụ về hàm bậc thang nên là dãy Cauchy.`, r`Hàm bậc thang không liên tục, không thuộc $C[-1,1]$, nên không gọi là hội tụ trong không gian này được.`)),
-  Tr("Giả sử x_n → x trong C[−1,1]. Tìm x trên (0,1]?", r`Cố định $c\in(0,1)$. Khi $n>\frac1c$, $x_n=1$ trên $[c,1]$ nên $\int_c^1|1-x|\le\rho(x_n,x)\to0$. Hàm $|1-x|$ liên tục, không âm nên $x=1$ trên $[c,1]$, với mọi $c$.`, r`Cố định đoạn $[c,1]$: $\int_c^1|1-x|=0$ ⇒ $x=1$`,
+    Th(r`$x_n$ hội tụ về hàm bậc thang nên là dãy Cauchy.`, r`Ý này dùng được nếu nói rõ không gian: hàm bậc thang $h$ không thuộc $C[-1,1]$, nhưng $\int|x_n-h|\to0$ vẫn cho $\rho(x_n,x_m)\le\int|x_n-h|+\int|h-x_m|\to0$. Không được viết "$x_n$ hội tụ trong $C[-1,1]$".`)),
+  Tr(r`Giả sử $x_n\to x$ trong $C[-1,1]$. Tìm $x$ trên $(0,1]$?`, r`Cố định $c\in(0,1)$. Khi $n>\frac1c$, $x_n=1$ trên $[c,1]$ nên $\int_c^1|1-x|\le\rho(x_n,x)\to0$. Hàm $|1-x|$ liên tục, không âm nên $x=1$ trên $[c,1]$, với mọi $c$.`, r`Cố định đoạn $[c,1]$: $\int_c^1|1-x|=0$ ⇒ $x=1$`,
     X(r`$x_n(t)\to1$ với mỗi $t>0$ nên $x(t)=1$.`, r`Hội tụ theo tích phân không kéo theo hội tụ từng điểm. Phải làm trên đoạn cố định $[c,1]$ và dùng tính liên tục của $x$.`)),
   Tr("Mâu thuẫn ở đâu?", r`Tương tự $x=0$ trên $[-1,0]$. Vậy $x$ gián đoạn tại $0$, trái với $x\in C[-1,1]$.`, r`$x=0$ bên trái, $x=1$ bên phải: gián đoạn tại 0`,
     X(r`$\rho(x_n,0)\not\to0$ nên dãy không hội tụ.`, r`Mới loại giới hạn 0. Phải loại mọi hàm liên tục.`))
@@ -71,8 +74,8 @@ Dg("ham", "cau-39", "Bài tập", "Dãy dốc: Cauchy mà không hội tụ", "C
     B(r`Dãy này có Cauchy theo metric max không?`, r`Không: tại $t=\frac1{2n}$ thì $x_n=\frac12$ còn $x_{2n}=1$, nên $d(x_n,x_{2n})\ge\frac12$.`)]);
 
 Dg("ham", "md-7-4", "Mệnh đề", "C[a,b] với metric max đầy đủ", "MĐ 7.4", "40", r`$(C[a,b],d)$ với $d(x,y)=\max|x(t)-y(t)|$ là không gian đầy đủ.`, [
-  Tr("Cho (x_n) Cauchy. Tìm ứng viên giới hạn ở đâu?", r`Với mỗi $t$: $|x_n(t)-x_m(t)|\le d(x_n,x_m)$, nên $(x_n(t))$ Cauchy trong $\mathbb R$. Đặt $x(t)=\lim x_n(t)$.`, r`Giới hạn từng điểm, nhờ $\mathbb R$ đầy đủ`,
-    X(r`Đặt $x=\lim x_n$ theo metric $d$.`, r`Vòng tròn: sự tồn tại của giới hạn đó chính là điều phải chứng minh.`)),
+  Tr(r`Cho $(x_n)$ Cauchy. Tìm ứng viên giới hạn ở đâu?`, r`Với mỗi $t$: $|x_n(t)-x_m(t)|\le d(x_n,x_m)$, nên $(x_n(t))$ Cauchy trong $\mathbb R$. Đặt $x(t)=\lim x_n(t)$.`, r`Giới hạn từng điểm, nhờ $\mathbb R$ đầy đủ`,
+    Vg(r`Đặt $x=\lim x_n$ theo metric $d$.`, r`Vòng tròn: sự tồn tại của giới hạn đó chính là điều phải chứng minh.`)),
   Tr("Chứng minh hội tụ đều?", r`Với $n,m\ge n_0$ và **mọi** $t$: $|x_n(t)-x_m(t)|<\varepsilon$. Cho $m\to\infty$: $|x_n(t)-x(t)|\le\varepsilon$ với mọi $t$.`, r`Cho $m\to\infty$: $|x_n(t)-x(t)|\le\varepsilon$, $n_0$ chung cho mọi $t$`,
     X(r`Với mỗi $t$ có $n_0(t)$ để $|x_n(t)-x(t)|<\varepsilon$, nên hội tụ đều.`, r`$n_0$ phụ thuộc $t$ thì mới là hội tụ từng điểm. Phải có một $n_0$ chung.`)),
   Tr("Còn phải kiểm tra gì?", r`$x$ liên tục: $|x(t)-x(s)|\le|x(t)-x_n(t)|+|x_n(t)-x_n(s)|+|x_n(s)-x(s)|$, mỗi số hạng nhỏ hơn hoặc bằng $\varepsilon$ khi $s$ gần $t$.`, r`$x\in C[a,b]$: chia ba qua $x_n$`,
@@ -83,12 +86,13 @@ Dg("ham", "md-7-5", "Mệnh đề", "Metric so sánh được và tính đầy �
   Tr("Bước một?", r`Hai metric có cùng các dãy **Cauchy**: $d(x_n,x_m)\le B\rho(x_n,x_m)$ và $\rho(x_n,x_m)\le\frac1Ad(x_n,x_m)$.`, r`Cùng dãy Cauchy`,
     X(r`Hai metric có cùng tập mở nên cùng đầy đủ.`, r`Cùng topo chưa đủ: $|x-y|$ và $|\arctan x-\arctan y|$ trên $\mathbb R$.`, "arctan")),
   Tr("Bước hai?", r`Hai metric có cùng các dãy **hội tụ**, cùng giới hạn. Suy ra cùng tính đầy đủ.`, r`Cùng dãy hội tụ ⇒ cùng đầy đủ`,
-    X(r`Cùng dãy Cauchy là đủ.`, r`Còn phải chuyển sự hội tụ từ metric này sang metric kia. Ở đây dễ, nhưng phải nói.`))
-], [B(r`Không so sánh được thì chắc chắn khác nhau?`, r`Không: $d=|x-y|$ và $\min\{1,d\}$ trên $\mathbb R$ không so sánh được nhưng vẫn cùng dãy Cauchy, cùng đầy đủ.`, "min-1")]);
+    Th(r`Cùng dãy Cauchy là đủ.`, r`Mệnh đề này đúng, nhưng phải chứng minh. Với dãy $(x_n)$ và điểm $x$, xét dãy xen kẽ $x_1,x,x_2,x,\dots$ Dãy này Cauchy khi và chỉ khi $x_n\to x$. Vậy cùng dãy Cauchy kéo theo cùng dãy hội tụ, cùng giới hạn. Ở đây có thể đi thẳng: $\rho(x_n,x)\le\frac1Ad(x_n,x)$ và $d(x_n,x)\le B\rho(x_n,x)$.`))
+], [B(r`Không so sánh được thì chắc chắn khác nhau?`, r`Không: $d=|x-y|$ và $\min\{1,d\}$ trên $\mathbb R$ không so sánh được nhưng vẫn cùng dãy Cauchy, cùng đầy đủ.`, "min-1"),
+  B(r`Chỉ biết hai metric trên cùng tập $X$ có cùng các dãy Cauchy thì đã suy ra được gì?`, r`Cùng dãy hội tụ, cùng giới hạn, và cùng tính đầy đủ. Lí do là dãy xen kẽ $z_{2n-1}=x_n$, $z_{2n}=x$: nếu $(z_n)$ Cauchy thì nó có dãy con hằng bằng $x$ nên hội tụ về $x$ (MĐ 7.2), do đó $x_n\to x$.`)]);
 
 Dg("ham", "dl-7-8", "Định lí", "Tập đóng trong không gian đầy đủ", "ĐL 7.8", "41", r`$X$ đầy đủ, $A\subset X$. Khi đó: $A$ đầy đủ $\iff$ $A$ đóng trong $X$.`, [
   Tr("Chiều A đóng ⇒ A đầy đủ?", r`Dãy Cauchy trong $A$ cũng Cauchy trong $X$ nên hội tụ về $x\in X$; vì $A$ đóng nên $x\in A$.`, r`Hội tụ trong $X$ (đầy đủ), ở lại $A$ (đóng)`,
-    X(r`$A$ đóng nên mọi dãy Cauchy trong $A$ hội tụ trong $A$.`, r`Bỏ quên $X$ đầy đủ. $\mathbb Q$ đóng trong chính nó mà không đầy đủ.`, "q")),
+    Th(r`$A$ đóng nên mọi dãy Cauchy trong $A$ hội tụ trong $A$.`, r`Kết luận đúng, nhưng chưa nhắc tới $X$ đầy đủ, mà thiếu nó thì hỏng: $\mathbb Q$ đóng trong chính nó mà không đầy đủ.`)),
   Tr("Chiều A đầy đủ ⇒ A đóng?", r`Cho $x_n\in A$, $x_n\to x\in X$. Dãy này Cauchy nên hội tụ về một $a\in A$; giới hạn duy nhất nên $x=a\in A$.`, r`Dãy hội tụ thì Cauchy; giới hạn duy nhất ⇒ $x\in A$`,
     X(r`$X$ đầy đủ nên giới hạn $x$ thuộc $A$.`, r`$X$ đầy đủ chỉ cho $x\in X$. Phải dùng $A$ đầy đủ.`))
 ], [B(r`Chiều nào vẫn đúng khi $X$ không đầy đủ?`, r`Chiều "$A$ đầy đủ ⇒ $A$ đóng". Chứng minh trên không dùng $X$ đầy đủ.`)]);
@@ -123,7 +127,7 @@ Dg("tapla", "bd-1-2", "Bổ đề", "Topo thông thường trên ℝ", "BĐ 1.2"
 ], [B(r`Vì sao không gian này khả li?`, r`$\mathbb Q$ đếm được và mọi khoảng mở đều chứa số hữu tỉ.`)]);
 
 Dg("tapla", "cau-68", "Bài tập", "Topo bù hữu hạn là topo", "Câu 68", "59", r`$X$ vô hạn, $\mathcal T=\{\varnothing\}\cup\{G\subset X\mid X-G\text{ hữu hạn}\}$. Chứng minh $\mathcal T$ là topo.`, [
-  Tr("Hợp các tập G_α?", r`Nếu mọi $G_\alpha=\varnothing$ thì hợp rỗng. Nếu có $G_{\alpha_0}\ne\varnothing$: $X-\bigcup G_\alpha=\bigcap(X-G_\alpha)\subset X-G_{\alpha_0}$, hữu hạn.`, r`Phần bù nằm trong $X-G_{\alpha_0}$, hữu hạn`,
+  Tr(r`Hợp các tập $G_\alpha$?`, r`Nếu mọi $G_\alpha=\varnothing$ thì hợp rỗng. Nếu có $G_{\alpha_0}\ne\varnothing$: $X-\bigcup G_\alpha=\bigcap(X-G_\alpha)\subset X-G_{\alpha_0}$, hữu hạn.`, r`Phần bù nằm trong $X-G_{\alpha_0}$, hữu hạn`,
     X(r`$X-\bigcup G_\alpha=\bigcup(X-G_\alpha)$, hợp các tập hữu hạn nên hữu hạn.`, r`Sai hai chỗ: De Morgan phải ra **giao**, và hợp vô hạn các tập hữu hạn có thể vô hạn.`)),
   Tr("Giao hai tập G₁, G₂?", r`Nếu có một tập rỗng thì giao rỗng. Nếu không: $X-(G_1\cap G_2)=(X-G_1)\cup(X-G_2)$ hữu hạn.`, r`Phần bù là hợp **hai** tập hữu hạn`,
     X(r`Lập luận như vậy cho cả giao vô hạn.`, r`$\bigcap_{n}(\mathbb R-\{n\})=\mathbb R-\mathbb Z_+$ có phần bù vô hạn.`)),

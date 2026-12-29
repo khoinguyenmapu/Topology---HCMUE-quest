@@ -3,10 +3,10 @@
 // Cách viết Tr, X, L, B, Dg: xem đầu tệp duong-1.js
 
 /* ===== HỌ TẬP, VỊ TRÍ, TRÙ MẬT ===== */
-Dg("tapla", "cau-70", "Bài tập", "Thêm một điểm vào không gian topo", "Câu 70", "59", r`$(X,\mathcal T)$ là không gian topo, $a\notin X$, $Y=X\cup\{a\}$, $\mathcal T_0=\mathcal T\cup\{Y\}$. Chứng minh $\mathcal T_0$ là topo trên $Y$ và $(Y,\mathcal T_0)$ không $T_2$.`, [
+Dg("tapla", "cau-70", "Bài tập", "Thêm một điểm vào không gian topo", "Câu 70", "59", r`$(X,\mathcal T)$ là không gian topo khác rỗng, $a\notin X$, $Y=X\cup\{a\}$, $\mathcal T_0=\mathcal T\cup\{Y\}$. Chứng minh $\mathcal T_0$ là topo trên $Y$ và $(Y,\mathcal T_0)$ không $T_2$.`, [
   Tr("Hợp và giao?", r`Có tập bằng $Y$ thì hợp bằng $Y$, còn giao bằng tập kia. Không có thì mọi thứ ở trong $\mathcal T$.`, r`Chia trường hợp: có $Y$ hay không`,
     X(r`$\mathcal T_0$ là hợp của hai topo nên là topo.`, r`Hợp của hai topo chưa chắc là topo, và $\mathcal T$ là topo trên $X$, không phải trên $Y$.`)),
-  Tr("Vì sao không T₂?", r`Tập mở duy nhất chứa $a$ là $Y$, nên không tách được $a$ khỏi điểm nào của $X$.`, r`Tập mở duy nhất chứa $a$ là $Y$`,
+  Tr("Vì sao không T₂?", r`Tập mở duy nhất chứa $a$ là $Y$, nên không tách được $a$ khỏi điểm nào của $X$ (và $X\neq\varnothing$).`, r`Tập mở duy nhất chứa $a$ là $Y$`,
     X(r`Vì $(X,\mathcal T)$ không $T_2$.`, r`Đúng cả khi $X$ là $T_2$. Vướng ở điểm $a$.`))
 ], [B(r`$(Y,\mathcal T_0)$ có compact không?`, r`Luôn compact: phủ mở nào cũng phải có một tập chứa $a$, tức có $Y$.`),
     B(r`So với họ "$\mathbb R$ và các tập không chứa 0"?`, r`Là trường hợp $X=\mathbb R-\{0\}$ rời rạc, $a=0$.`, "loai-tru-0")]);
@@ -44,17 +44,17 @@ Dg("tapla", "cau-86", "Bài tập", "Trong T₂, tập một điểm đóng", "C
 
 Dg("tapla", "cau-87", "Bài tập", "Tập mở và bao đóng của giao", "Câu 21, 85, 87", "32, 61", r`$V$ mở, $A\subset X$. Chứng minh $V\cap\overline A\subset\overline{V\cap A}$, và $\overline{V\cap A}=\overline{V\cap\overline A}$.`, [
   Tr("Cho x ∈ V ∩ Ā và W mở chứa x. Xét tập nào?", r`$W\cap V$: mở, chứa $x$, nên cắt $A$.`, r`$W\cap V$ mở, chứa $x$ ⇒ cắt $A$`,
-    X(r`$W$ cắt $A$ vì $x\in\overline A$.`, r`Đúng nhưng chưa đủ: cần $W$ cắt $V\cap A$.`)),
+    Th(r`$W$ cắt $A$ vì $x\in\overline A$.`, r`Đúng nhưng chưa đủ: cần $W$ cắt $V\cap A$, không chỉ cắt $A$.`)),
   Tr("Kết luận?", r`$W\cap(V\cap A)\ne\varnothing$ với mọi $W\ni x$, nên $x\in\overline{V\cap A}$.`, r`$W\cap(V\cap A)\neq\varnothing$`,
     X(r`$V\cap\overline A=\overline{V\cap A}$.`, r`Chỉ có $\subset$: $V=(0,1)$, $A=\mathbb R$ cho $(0,1)\ne[0,1]$.`)),
   Tr("Đẳng thức thứ hai?", r`$V\cap A\subset V\cap\overline A\subset\overline{V\cap A}$, lấy bao đóng ba vế.`, r`Kẹp rồi lấy bao đóng`,
-    X(r`Hiển nhiên vì $\overline{\overline A}=\overline A$.`, r`Còn phải qua giao với $V$, và cần $V$ mở.`))
+    Th(r`Hiển nhiên vì $\overline{\overline A}=\overline A$.`, r`Mới dùng một nửa. Còn phải kẹp $V\cap A\subset V\cap\overline A\subset\overline{V\cap A}$, và chỗ này cần $V$ mở.`))
 ], [B(r`Bỏ "$V$ mở"?`, r`Sai: $V=\{0\}$, $A=(0,1)$ trong $\mathbb R$: $V\cap\overline A=\{0\}$ nhưng $\overline{V\cap A}=\varnothing$.`),
     B(r`$V\cap A=\varnothing$ thì sao? (Câu 85)`, r`$V\cap\overline A=\varnothing$: tập mở không chạm $A$ thì không chạm $\overline A$.`)]);
 
 Dg("tapla", "cau-88", "Bài tập", "Tập mở và tập trù mật", "Câu 88", "61", r`$A$ trù mật trong $X$, $V$ mở. (a) $V\subset\overline{V\cap A}$. (b) Nếu $V$ cũng trù mật thì $V\cap A$ trù mật.`, [
   Tr("Ý (a)?", r`Áp dụng Câu 87 với $\overline A=X$: $V=V\cap X\subset\overline{V\cap A}$.`, r`Câu 87 với $\overline A=X$`,
-    X(r`$V\subset\overline V=\overline{V\cap A}$ do định nghĩa.`, r`Đẳng thức thứ hai chính là điều cần chứng minh.`)),
+    Vg(r`$V\subset\overline V=\overline{V\cap A}$ do định nghĩa.`, r`Đẳng thức thứ hai chính là điều cần chứng minh.`)),
   Tr("Ý (b): cho G mở khác rỗng?", r`$G\cap V$ mở, khác rỗng ($V$ trù mật), nên cắt $A$ ($A$ trù mật).`, r`$G\cap V\neq\varnothing$ mở ⇒ cắt $A$`,
     X(r`$G$ cắt $V$ và $G$ cắt $A$ nên $G$ cắt $V\cap A$.`, r`Hai điểm chung có thể khác nhau. Phải làm lần lượt và dùng $V$ mở.`))
 ], [B(r`Bỏ "$V$ mở"?`, r`Sai: $\mathbb Q$ và $\mathbb R-\mathbb Q$ đều trù mật trong $\mathbb R$ mà giao rỗng.`)]);
@@ -68,15 +68,15 @@ Dg("tapla", "cau-89", "Bài tập", "Tập không đâu trù mật", "Câu 89", 
 
 /* ===== DÃY, ÁNH XẠ LIÊN TỤC ===== */
 Dg("dd1", "cau-75", "Bài tập", "Tiêu chuẩn dãy con của dãy con", "Câu 74, 75", "59–60", r`Mọi dãy con của $(x_n)$ đều có một dãy con hội tụ về $x$. Chứng minh $x_n\to x$.`, [
-  Tr("Giả sử x_n không hội tụ về x?", r`Có tập mở $U\ni x$ và vô hạn $n$ với $x_n\notin U$: được dãy con nằm ngoài $U$.`, r`Dãy con nằm hẳn ngoài $U\ni x$`,
+  Tr(r`Giả sử $x_n\not\to x$?`, r`Có tập mở $U\ni x$ và vô hạn $n$ với $x_n\notin U$: được dãy con nằm ngoài $U$.`, r`Dãy con nằm hẳn ngoài $U\ni x$`,
     X(r`Mọi tập mở $U\ni x$ đều có vô hạn $n$ với $x_n\notin U$.`, r`Phủ định sai: chỉ cần **một** $U$.`)),
   Tr("Mâu thuẫn?", r`Dãy con này không có dãy con nào hội tụ về $x$, vì mọi số hạng đều ở ngoài $U$.`, r`Dãy con của nó cũng ngoài $U$`,
     X(r`Dãy con này hội tụ về $x$ theo giả thiết.`, r`Giả thiết chỉ cho một dãy con **của nó** hội tụ.`))
-], [B(r`Hay dùng khi nào?`, r`Với không gian compact: nếu mọi dãy con hội tụ đều có cùng giới hạn $x$ thì $x_n\to x$ (trong không gian metric compact).`)]);
+], [B(r`Hay dùng khi nào?`, r`Trong không gian **metric** compact: nếu mọi dãy con hội tụ của $(x_n)$ đều có giới hạn $x$ thì $x_n\to x$. Trong không gian topo compact bất kỳ, một dãy có thể không có dãy con hội tụ, nên không dùng được.`)]);
 
 Dg("dd1", "cau-78", "Bài tập", "Tập đóng qua dãy trong không gian DD1", "Câu 76, 78", "60", r`$X$ là DD1. $A$ đóng $\iff$ mọi dãy trong $A$ hội tụ về $x$ thì $x\in A$.`, [
   Tr("Chiều nào không cần DD1?", r`Chiều ⇒: $x_n\in A$, $x_n\to x$ thì $x\in\overline A=A$.`, r`⇒ đúng trong mọi không gian`,
-    X(r`Chiều ⇐.`, r`Chiều này phải dựng dãy, cần DD1.`, "bu-dem-duoc")),
+    X(r`Chiều ⇐.`, r`Chiều này phải dựng dãy. Bỏ DD1 thì có thể sai.`, "bu-dem-duoc")),
   Tr("Chiều ⇐?", r`Cho $x\in\overline A$. DD1 cho dãy trong $A$ hội tụ về $x$ (Câu 77), nên $x\in A$. Vậy $\overline A=A$.`, r`$x\in\overline A$ ⇒ có dãy (Câu 77) ⇒ $x\in A$`,
     X(r`Cho $x\in A$, có dãy hằng hội tụ về $x$.`, r`Không cho thông tin gì. Phải bắt đầu từ $x\in\overline A$.`))
 ], [B(r`Bỏ DD1?`, r`Sai: $\mathbb R$ bù đếm được, $A=\mathbb R-\{0\}$ giữ mọi giới hạn dãy mà không đóng.`, "bu-dem-duoc")]);
@@ -91,8 +91,8 @@ Dg("lientuc", "cau-90", "Bài tập", "Hai topo làm mọi ánh xạ liên tục
 Dg("dd1", "cau-97", "Bài tập", "{f = g} đóng, bản dùng dãy", "Câu 33, 97", "37, 64", r`$X$ là DD1, mỗi dãy trong $Y$ có không quá một giới hạn, $f,g:X\to Y$ liên tục. Chứng minh $A=\{x\mid f(x)=g(x)\}$ đóng.`, [
   Tr("Vì sao được dùng dãy?", r`$X$ là DD1, nên chỉ cần chứng minh $A$ giữ mọi giới hạn dãy (Câu 78).`, r`DD1 ⇒ kiểm tra bằng dãy`,
     X(r`Vì $Y$ có giới hạn dãy duy nhất.`, r`Điều kiện dùng dãy để chứng minh tập đóng nằm ở không gian **chứa tập đó**, là $X$.`)),
-  Tr("Cho x_n ∈ A, x_n → x?", r`$f(x_n)\to f(x)$, $g(x_n)\to g(x)$, mà $f(x_n)=g(x_n)$: cùng một dãy trong $Y$ có hai giới hạn, nên $f(x)=g(x)$.`, r`Cùng dãy ⇒ $f(x)=g(x)$`,
-    X(r`$f(x_n)=g(x_n)$ nên $f(x)=g(x)$ do liên tục.`, r`Còn thiếu lí do: giới hạn của dãy trong $Y$ là duy nhất.`))
+  Tr(r`Cho $x_n\in A$, $x_n\to x$?`, r`$f(x_n)\to f(x)$, $g(x_n)\to g(x)$, mà $f(x_n)=g(x_n)$: cùng một dãy trong $Y$ có hai giới hạn, nên $f(x)=g(x)$.`, r`Cùng dãy ⇒ $f(x)=g(x)$`,
+    Th(r`$f(x_n)=g(x_n)$ nên $f(x)=g(x)$ do liên tục.`, r`Đúng, còn thiếu lí do: giới hạn của một dãy trong $Y$ là duy nhất.`))
 ], [B(r`So với Câu 93?`, r`Câu 93 yêu cầu $Y$ là $T_2$ và $X$ bất kỳ. Ở đây $Y$ yếu hơn $T_2$, bù lại $X$ phải DD1.`)]);
 
 Dg("lientuc", "cau-98", "Bài tập", "Từ g∘f liên tục suy ra f hoặc g", "Câu 98", "64–65", r`$g\circ f$ liên tục. (a) $g$ đơn ánh, mở thì $f$ liên tục. (b) $f$ toàn ánh, mở thì $g$ liên tục.`, [
@@ -135,7 +135,7 @@ Dg("lientuc", "cau-104", "Bài tập", "ℝ đồng phôi với (−1, 1)", "Câ
   Tr("Tìm bằng cách nào?", r`$x$ và $y$ cùng dấu, $|y|=\frac{|x|}{1+|x|}$ nên $|x|=\frac{|y|}{1-|y|}$.`, r`Lấy trị tuyệt đối, giữ dấu`,
     X(r`Bỏ trị tuyệt đối cho gọn rồi giải.`, r`Mất trường hợp $x<0$.`)),
   Tr("Kết luận?", r`$f$, $g$ liên tục (mẫu khác 0) và $g\circ f$, $f\circ g$ là đồng nhất.`, r`$f,g$ liên tục, là ngược của nhau`,
-    L(r`$f$ là song ánh liên tục.`, r`Chưa đủ: phải thêm hàm ngược liên tục.`))
+    Th(r`$f$ là song ánh liên tục.`, r`Đúng nhưng chưa đủ theo định nghĩa: phải thêm hàm ngược liên tục.`))
 ], [B(r`Rút ra điều gì?`, r`"Bị chặn" và "đầy đủ" không phải tính chất topo: $\mathbb R$ đầy đủ, không bị chặn; $(-1,1)$ ngược lại.`)]);
 
 Dg("lientuc", "cau-106", "Bài tập", "T₂ và khả li trong không gian con", "Câu 105, 106", "67", r`(a) $X$ là $T_2$ thì $D\subset X$ là $T_2$. (b) $X$ khả li, $D$ **mở** thì $D$ khả li.`, [
@@ -144,11 +144,11 @@ Dg("lientuc", "cau-106", "Bài tập", "T₂ và khả li trong không gian con"
   Tr("Ý (b): S đếm được, trù mật trong X?", r`$S\cap D$ trù mật trong $D$: tập mở khác rỗng $W$ của $D$ cũng mở trong $X$ nên cắt $S$.`, r`$S\cap D$; $W$ mở trong $D$ ⇒ mở trong $X$`,
     X(r`$S\cap D$ trù mật với mọi $D$.`, r`Sai khi $D$ không mở: $S=\mathbb Q$, $D=\mathbb R-\mathbb Q$ thì $S\cap D=\varnothing$.`))
 ], [B(r`Bỏ "$D$ mở"?`, r`Sai: $\mathbb R$ với các tập chứa 0 khả li, nhưng $\mathbb R-\{0\}$ rời rạc, không đếm được.`, "chua-a"),
-    B(r`Nếu $X$ là metric?`, r`Mọi không gian con đều khả li, vì khả li tương đương DD2, mà DD2 truyền xuống không gian con. Đề kỳ 1 25–26 dùng ý này cho $\mathbb R-\mathbb Q$.`)]);
+    B(r`Nếu $X$ là không gian metric **khả li**?`, r`Mọi không gian con của $X$ đều khả li: trong không gian metric, khả li tương đương DD2, mà DD2 truyền xuống không gian con. Không được bỏ chữ "khả li": $\mathbb R$ với metric rời rạc là không gian metric mà không khả li. Đề kỳ 1 25–26 dùng ý này cho $\mathbb R-\mathbb Q$.`)]);
 
 Dg("lientuc", "cau-107", "Bài tập", "Liên tục là tính chất địa phương", "Câu 107, 108, 109", "68", r`$f:X\to Y$, $a\in\operatorname{Int}A$ và $f|A$ liên tục tại $a$. Chứng minh $f$ liên tục tại $a$.`, [
   Tr("Cho V ∋ f(a) mở. Giả thiết cho gì?", r`Có $G$ mở trong $X$, $a\in G$, với $f(G\cap A)\subset V$.`, r`$f(G\cap A)\subset V$, $G$ mở trong $X$`,
-    X(r`Có $U\ni a$ mở trong $X$ với $f(U)\subset V$.`, r`Đó là điều phải chứng minh. Tập mở trong $A$ có dạng $G\cap A$.`)),
+    Vg(r`Có $U\ni a$ mở trong $X$ với $f(U)\subset V$.`, r`Đó là điều phải chứng minh. Tập mở trong $A$ có dạng $G\cap A$.`)),
   Tr("Lấy tập mở nào của X?", r`$W=G\cap\operatorname{Int}A$: mở trong $X$, chứa $a$, $f(W)\subset f(G\cap A)\subset V$.`, r`$W=G\cap\operatorname{Int}A$`,
     X(r`$W=G\cap A$.`, r`Chưa chắc mở trong $X$ vì $A$ chưa chắc mở.`))
 ], [B(r`Nếu $a\in A$ nhưng không là điểm trong?`, r`Sai: $f$ bằng 0 trên $[0,\infty)$ và bằng 1 trên $(-\infty,0)$, $A=[0,\infty)$, $a=0$.`),
@@ -156,7 +156,7 @@ Dg("lientuc", "cau-107", "Bài tập", "Liên tục là tính chất địa phư
 
 /* ===== COMPACT ===== */
 Dg("compact", "cau-111", "Bài tập", "Mọi tập con của không gian bù hữu hạn đều compact", "Câu 111", "71", r`$X$ với topo bù hữu hạn, $A\subset X$ bất kỳ. Chứng minh $A$ compact.`, [
-  Tr("Cho phủ mở (V_α) của A ≠ ∅. Bắt đầu?", r`Lấy một $V_{\alpha_0}\ne\varnothing$: phần bù hữu hạn, nên chỉ hữu hạn điểm của $A$ nằm ngoài $V_{\alpha_0}$.`, r`Một $V_{\alpha_0}$ đã chừa lại hữu hạn điểm`,
+  Tr(r`Cho phủ mở $(V_\alpha)$ của $A\neq\varnothing$. Bắt đầu?`, r`Lấy một $V_{\alpha_0}\ne\varnothing$: phần bù hữu hạn, nên chỉ hữu hạn điểm của $A$ nằm ngoài $V_{\alpha_0}$.`, r`Một $V_{\alpha_0}$ đã chừa lại hữu hạn điểm`,
     X(r`$A$ hữu hạn nên compact.`, r`$A$ có thể vô hạn, ví dụ $A=X$.`)),
   Tr("Kết thúc?", r`Mỗi điểm còn lại lấy thêm một $V_\alpha$ chứa nó: tổng cộng hữu hạn tập.`, r`Thêm hữu hạn tập`,
     X(r`$V_{\alpha_0}$ phủ $A$.`, r`Có thể còn sót hữu hạn điểm.`))
@@ -170,13 +170,13 @@ Dg("compact", "cau-116", "Bài tập", "Compact hóa một điểm (Alexandrov)"
   Tr("Vì sao X trù mật?", r`Tập mở $V\ni\infty$ có $X-V$ compact nên khác $X$, do đó $V\cap X\neq\varnothing$.`, r`$X$ không compact ⇒ $X-V\ne X$ ⇒ $V\cap X\neq\varnothing$`,
     X(r`Vì $X$ mở trong $Y$.`, r`Tập mở chưa chắc trù mật. Phải dùng $X$ không compact.`))
 ], [B(r`Nếu $X$ đã compact?`, r`$\{\infty\}$ là tập mở (vì $X-\{\infty\}=X$ compact, đóng), nên $X$ không trù mật.`),
-    B(r`Ví dụ?`, r`$X=\mathbb R$ cho $Y$ đồng phôi với đường tròn. Munkres gọi đây là one-point compactification (§3-8).`)]);
+    B(r`Ví dụ?`, r`$X=\mathbb R$ cho $Y$ đồng phôi với đường tròn. Munkres (§3-8) dành tên one-point compactification cho trường hợp $X$ là $T_2$, compact địa phương, không compact; khi đó $Y$ là $T_2$. Bài này không giả thiết như vậy, nên $Y$ có thể không $T_2$.`)]);
 
 Dg("compact", "giao-huu-han", "Định lí", "Compact qua tính giao hữu hạn", "Munkres, §3-5", "ngoài giáo trình", r`$X$ compact $\iff$ mọi họ tập đóng mà giao hữu hạn nào cũng khác rỗng thì giao cả họ khác rỗng.`, [
   Tr("Dịch phủ mở sang tập đóng?", r`$(V_\alpha)$ phủ $X\iff\bigcap(X-V_\alpha)=\varnothing$.`, r`Phủ $X$ ⇔ giao các phần bù rỗng`,
     X(r`$(V_\alpha)$ phủ $X\iff\bigcup(X-V_\alpha)=\varnothing$.`, r`De Morgan: phần bù của hợp là **giao** các phần bù.`)),
   Tr("Compact dịch thành gì?", r`"Giao cả họ rỗng thì có hữu hạn tập đã có giao rỗng." Phản đảo chính là mệnh đề cần chứng minh.`, r`Phản đảo của "phủ có phủ con hữu hạn"`,
-    X(r`"Giao cả họ khác rỗng thì mọi giao hữu hạn khác rỗng."`, r`Điều này luôn đúng, không cần compact.`))
+    L(r`"Giao cả họ khác rỗng thì mọi giao hữu hạn khác rỗng."`, r`Câu này luôn đúng, không cần compact, nên không phải bản dịch của "compact".`))
 ], [B(r`Liên hệ với Câu 115?`, r`Họ lồng nhau, khác rỗng thì giao hữu hạn nào cũng khác rỗng, nên Câu 115 là trường hợp riêng.`)]);
 
 /* ===== NGOÀI GIÁO TRÌNH, ĐÃ TỪNG RA THI ===== */
@@ -200,17 +200,17 @@ Dg("docthem", "chieu-tich", "Định lí", "Phép chiếu và ánh xạ vào tí
     B(r`Liên tục theo từng biến có đủ để $h:X\times Y\to Z$ liên tục?`, r`Không: $h(x,y)=\frac{xy}{x^2+y^2}$, $h(0,0)=0$ liên tục theo từng biến mà gián đoạn tại $(0,0)$.`)]);
 
 Dg("docthem", "do-thi-t2", "Bài tập", "Đồ thị đóng trong topo tích", "Munkres, §3-5 (bài tập)", "ngoài giáo trình", r`$f:X\to Y$ liên tục, $Y$ là $T_2$. Chứng minh $G_f$ đóng trong $X\times Y$ (topo tích).`, [
-  Tr("Cho (x, y) ∉ G_f?", r`$y\neq f(x)$. Tách trong $Y$: $V\ni y$, $W\ni f(x)$ mở, rời nhau.`, r`$y\neq f(x)$, tách $V\ni y$, $W\ni f(x)$`,
+  Tr(r`Cho $(x,y)\notin G_f$?`, r`$y\neq f(x)$. Tách trong $Y$: $V\ni y$, $W\ni f(x)$ mở, rời nhau.`, r`$y\neq f(x)$, tách $V\ni y$, $W\ni f(x)$`,
     X(r`Lấy dãy trong $G_f$ hội tụ về $(x,y)$.`, r`Không gian topo bất kỳ không cho dùng dãy.`)),
-  Tr("Hộp mở nào tránh G_f?", r`$f^{-1}(W)\times V$: nếu $(z,f(z))$ thuộc hộp thì $f(z)\in W\cap V=\varnothing$.`, r`$f^{-1}(W)\times V$`,
+  Tr(r`Hộp mở nào tránh $G_f$?`, r`$f^{-1}(W)\times V$: nếu $(z,f(z))$ thuộc hộp thì $f(z)\in W\cap V=\varnothing$.`, r`$f^{-1}(W)\times V$`,
     X(r`$f^{-1}(V)\times W$.`, r`Không chứa $(x,y)$: $x\in f^{-1}(W)$ và $y\in V$.`))
-], [B(r`Thay "$Y$ là $T_2$" bằng "$X$ là DD1 và mọi dãy trong $Y$ có không quá một giới hạn" (đề kỳ 1 19–20, bài 4 ii)?`, r`**Không còn đúng** với topo tích. Có phản ví dụ với $X$ là không gian metric. Muốn đúng phải thêm $Y$ là DD1, khi đó $Y$ là $T_2$ theo Câu 80.`, "do-thi-khong-dong")]);
+], [B(r`Thay "$Y$ là $T_2$" bằng "$X$ là DD1 và mọi dãy trong $Y$ có không quá một giới hạn" (đề kỳ 1 19–20, bài 4 ii)?`, r`**Không còn đúng** với topo tích. Có phản ví dụ với $X$ là không gian metric. Một cách đủ để sửa là thêm giả thiết $Y$ là DD1, khi đó $Y$ là $T_2$ theo Câu 80.`, "do-thi-khong-dong")]);
 
 Dg("docthem", "duong-cheo-t2", "Bài tập", "T₂ khi và chỉ khi đường chéo đóng", "Munkres, §2-6 (bài tập)", "ngoài giáo trình", r`$X$ là $T_2\iff\Delta=\{(x,x)\mid x\in X\}$ đóng trong $X\times X$.`, [
   Tr("Dịch U ∩ V = ∅ sang tích?", r`$U\cap V=\varnothing\iff(U\times V)\cap\Delta=\varnothing$.`, r`$U\cap V=\varnothing$ ⇔ $U\times V$ tránh $\Delta$`,
     X(r`$U\cap V=\varnothing\iff U\times V=\varnothing$.`, r`$(0,1)\times(2,3)$ khác rỗng.`)),
   Tr("Hai chiều?", r`$x\neq y$ nghĩa là $(x,y)\notin\Delta$. Tách được $x,y$ khi và chỉ khi có hộp mở quanh $(x,y)$ tránh $\Delta$.`, r`$(x,y)\notin\Delta$ có hộp tránh $\Delta$ ⇔ tách được`,
-    X(r`$\Delta$ đóng vì là đồ thị của ánh xạ đồng nhất.`, r`Đồ thị đóng cần đích là $T_2$, tức đã dùng chính điều đang xét.`))
+    Th(r`$\Delta$ đóng vì là đồ thị của ánh xạ đồng nhất.`, r`Đúng cho chiều ⇒: khi $X$ là $T_2$, đồ thị của ánh xạ đồng nhất đóng. Chưa cho chiều ⇐.`))
 ], [B(r`Suy ra Câu 93 thế nào?`, r`$\{f=g\}=h^{-1}(\Delta)$ với $h=(f,g):X\to Y\times Y$ liên tục.`)]);
 
 Dg("docthem", "t2-qua-anh-xa-mo", "Bài tập", "Ảnh T₂ qua ánh xạ mở", "Đề kỳ 1 21–22, câu 5", "ngoài giáo trình", r`$f:X\to Y$ toàn ánh, mở; $A=\{(x_1,x_2)\mid f(x_1)=f(x_2)\}$ đóng trong $X\times X$. Chứng minh $Y$ là $T_2$.`, [
@@ -225,11 +225,12 @@ Dg("docthem", "t2-qua-anh-xa-mo", "Bài tập", "Ảnh T₂ qua ánh xạ mở",
 Dg("docthem", "topo-yeu-nhat", "Định lí", "Topo yếu nhất làm một họ ánh xạ liên tục", "Đề kỳ 2 20–21, câu 1", "ngoài giáo trình", r`$f_\alpha:X\to(X_\alpha,\mathcal T_\alpha)$, $\alpha\in I$. Tìm topo yếu nhất $\mathcal T$ trên $X$ để mọi $f_\alpha$ liên tục, và một cơ sở của nó.`, [
   Tr("Những tập nào bắt buộc mở?", r`Mọi $f_\alpha^{-1}(G_\alpha)$ với $G_\alpha\in\mathcal T_\alpha$, nên mọi giao **hữu hạn** của chúng.`, r`Các $f_\alpha^{-1}(G_\alpha)$ và giao hữu hạn`,
     X(r`Mọi giao tùy ý của các $f_\alpha^{-1}(G_\alpha)$.`, r`Topo chỉ kín với giao hữu hạn.`)),
-  Tr("Cơ sở?", r`$\mathcal B=\{\bigcap_{\alpha\in H}f_\alpha^{-1}(G_\alpha)\mid H\subset I\text{ hữu hạn}\}$. Giao hai tập của $\mathcal B$ lại thuộc $\mathcal B$, và $X\in\mathcal B$.`, r`$\mathcal B$: các giao hữu hạn; kín với giao`,
+  Tr("Cơ sở?", r`$\mathcal B=\{\bigcap_{\alpha\in H}f_\alpha^{-1}(G_\alpha)\mid H\subset I\text{ hữu hạn}\}$, quy ước $H=\varnothing$ cho giao bằng $X$. Giao hai tập của $\mathcal B$ lại thuộc $\mathcal B$, và $X\in\mathcal B$.`, r`$\mathcal B$: các giao hữu hạn (kể cả giao rỗng $=X$); kín với giao`,
     X(r`Các $f_\alpha^{-1}(G_\alpha)$ đã là cơ sở.`, r`Giao của hai tập ứng với $\alpha\neq\beta$ thường không chứa tập nào dạng $f_\gamma^{-1}(G_\gamma)$. Họ này chỉ là tiền cơ sở.`)),
   Tr("Vì sao yếu nhất?", r`Đặt $\mathcal T$ là các hợp tập thuộc $\mathcal B$. Topo $\mathcal T'$ nào làm mọi $f_\alpha$ liên tục cũng chứa $\mathcal B$, nên chứa $\mathcal T$.`, r`$\mathcal B\subset\mathcal T'$ ⇒ $\mathcal T\subset\mathcal T'$`,
-    X(r`Vì $\mathcal T$ là topo.`, r`Mới xong một nửa. Phải so với mọi topo khác thỏa yêu cầu.`))
-], [B(r`Ví dụ quen thuộc?`, r`Topo tích trên $X\times Y$ là topo yếu nhất làm $p_1,p_2$ liên tục.`)]);
+    Th(r`Vì $\mathcal T$ là topo.`, r`Mới xong một nửa. Phải so với mọi topo khác thỏa yêu cầu.`))
+], [B(r`Ví dụ quen thuộc?`, r`Topo tích trên $X\times Y$ là topo yếu nhất làm $p_1,p_2$ liên tục.`),
+  B(r`$I=\varnothing$ thì được topo nào?`, r`Không có điều kiện gì nên topo yếu nhất là topo thô $\{\varnothing,X\}$.`, "tho")]);
 
 Dg("docthem", "hoi-tu-topo-yeu", "Bài tập", "Hội tụ trong topo yếu nhất", "Đề kỳ 2 20–21, câu 2", "ngoài giáo trình", r`$\mathcal T$ là topo yếu nhất trên $X$ làm mọi $f_\alpha:X\to\mathbb R$ liên tục. Chứng minh $x_n\to x$ theo $\mathcal T\iff f_\alpha(x_n)\to f_\alpha(x)$ với mọi $\alpha$.`, [
   Tr("Chiều ⇒?", r`$f_\alpha$ liên tục nên giữ giới hạn dãy.`, r`$f_\alpha$ liên tục`,
@@ -238,15 +239,17 @@ Dg("docthem", "hoi-tu-topo-yeu", "Bài tập", "Hội tụ trong topo yếu nh�
     X(r`$U=f_\alpha^{-1}(G)$ với một $\alpha$.`, r`Tập mở tổng quát là hợp các giao hữu hạn.`)),
   Tr("Chọn n₀?", r`Mỗi $\alpha\in H$ có $n_\alpha$ để $f_\alpha(x_n)\in G_\alpha$ khi $n\ge n_\alpha$. Lấy $n_0=\max_{\alpha\in H}n_\alpha$.`, r`$n_0=\max_{\alpha\in H}n_\alpha$, $H$ hữu hạn`,
     X(r`$n_0=\max_{\alpha\in I}n_\alpha$.`, r`$I$ có thể vô hạn nên max có thể không tồn tại. Tính hữu hạn của $H$ là mấu chốt.`))
-], [B(r`Ví dụ?`, r`Với $f_t(x)=x(t)$ trên tập các hàm $[0,1]\to\mathbb R$: hội tụ theo topo yếu nhất chính là hội tụ từng điểm.`)]);
+], [B(r`Ví dụ?`, r`Với $f_t(x)=x(t)$ trên tập các hàm $[0,1]\to\mathbb R$: hội tụ theo topo yếu nhất chính là hội tụ từng điểm.`),
+  B(r`$H=\varnothing$ thì sao, và có cần $X_\alpha=\mathbb R$ không?`, r`$H=\varnothing$ thì tập cơ sở là cả $X$, lấy $n_0=1$. Chứng minh chỉ dùng tập mở, nên đúng với $f_\alpha:X\to X_\alpha$ vào không gian topo bất kỳ.`)]);
 
-Dg("docthem", "tich-lien-thong", "Định lí", "Tích hai tập liên thông", "Munkres, §3-1; đề hè 18–19, câu 1", "ngoài giáo trình", r`$A\subset X$, $B\subset Y$ liên thông. Chứng minh $A\times B$ liên thông trong topo tích.`, [
+Dg("docthem", "tich-lien-thong", "Định lí", "Tích hai tập liên thông", "Munkres, §3-1; đề hè 18–19, câu 1", "ngoài giáo trình", r`$A\subset X$, $B\subset Y$ liên thông, khác rỗng. Chứng minh $A\times B$ liên thông trong topo tích.`, [
   Tr("Bổ đề cần có?", r`Hợp các tập liên thông có một điểm chung là liên thông.`, r`Hợp các tập liên thông chung một điểm`,
     X(r`Hợp các tập liên thông là liên thông.`, r`Thiếu điểm chung: $(0,1)\cup(2,3)$.`)),
   Tr("Vì sao bổ đề đúng?", r`Giả sử $U,V$ tách hợp và điểm chung $p\in U$. Mỗi tập liên thông chứa $p$ nên nằm trọn trong $U$, vậy $V$ không cắt hợp, vô lí.`, r`Tập nào cũng nằm trọn về phía chứa $p$`,
-    X(r`Vì các tập chồng lên nhau.`, r`Đó là trực giác. Phải lập luận theo cặp tập mở tách.`)),
+    Th(r`Vì các tập chồng lên nhau.`, r`Trực giác đúng. Phải lập luận theo cặp tập mở tách.`)),
   Tr("Dựng các tập?", r`Cố định $b\in B$. Với $x\in A$, đặt $T_x=(A\times\{b\})\cup(\{x\}\times B)$: hai thanh liên thông chung điểm $(x,b)$.`, r`$T_x=(A\times\{b\})\cup(\{x\}\times B)$`,
     X(r`$T_x=\{x\}\times B$.`, r`Các thanh đứng này rời nhau, không có điểm chung.`)),
   Tr("Kết thúc?", r`Mọi $T_x$ chứa $A\times\{b\}\neq\varnothing$, và $\bigcup_{x\in A}T_x=A\times B$.`, r`Các $T_x$ chung $A\times\{b\}$, hợp là $A\times B$`,
     X(r`Vì $A\times B$ là tích hai khoảng.`, r`$A$, $B$ không nhất thiết là khoảng của $\mathbb R$.`))
-], [B(r`Vì sao $A\times\{b\}$ liên thông?`, r`Là ảnh của $A$ qua ánh xạ liên tục $x\mapsto(x,b)$.`)]);
+], [B(r`Vì sao $A\times\{b\}$ liên thông?`, r`Là ảnh của $A$ qua ánh xạ liên tục $x\mapsto(x,b)$.`),
+  B(r`Nếu $A$ hoặc $B$ rỗng?`, r`$A\times B=\varnothing$. Theo định nghĩa đang dùng, tập rỗng liên thông vì không tách được thành hai tập khác rỗng.`)]);

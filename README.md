@@ -1,6 +1,6 @@
 # Topo Quest
 
-Web tĩnh ôn Tô pô đại cương, dạng trò chơi. Bản thảo: nội dung toán chưa được duyệt hết. Trang do sinh viên làm, không phải trang chính thức của khoa hay trường.
+Web tĩnh ôn Tô pô đại cương, dạng trò chơi. Nội dung toán đã rà soát hai lượt và được duyệt ngày 29/12/2026; barem là đề xuất, số hiệu trích dẫn chưa được kiểm tra từng chỗ. Trang do sinh viên làm, không phải trang chính thức của khoa hay trường.
 
 Lí thuyết soạn theo giáo trình Tô pô đại cương, TS. Nguyễn Ngọc Trọng (ĐHSP TP.HCM, 2022), đối chiếu với Morris, *Topology Without Tears*, và Munkres, *Topology*. Repo không chứa tệp giáo trình hay đề thi gốc.
 
@@ -10,12 +10,12 @@ Kí hiệu viết theo Munkres (`Int A`, `Bd A`, `X − A`, `{x | …}`, `ℤ₊
 Không cần cài đặt: mở `index.html` là chạy (cần mạng để tải KaTeX và phông chữ).
 
 - `data/duong.js`: thứ tự các cụm, và cụm T₂, compact (đã duyệt)
-- `data/duong-1.js`, `duong-2.js`, `duong-3.js`: lí thuyết còn lại (bản thảo)
-- `data/duong-4.js`, `duong-5.js`: các bài tập còn lại của giáo trình, và phần ngoài giáo trình đã từng ra thi (bản thảo)
+- `data/duong-1.js`, `duong-2.js`, `duong-3.js`: lí thuyết còn lại
+- `data/duong-4.js`, `duong-5.js`: các bài tập còn lại của giáo trình, và phần ngoài giáo trình đã từng ra thi
 - `data/viet.js`: bảng thời gian và 4 câu viết đã duyệt
-- `data/viet-1.js`, `viet-2.js`, `viet-3.js`: các câu viết còn lại, có barem và lời giải (bản thảo)
+- `data/viet-1.js`, `viet-2.js`, `viet-3.js`: các câu viết còn lại, có barem và lời giải
 
-Duyệt xong một mục thì đổi `duyet: false` thành `duyet: true`. Trong các tệp có số, thêm `duyet: true` bằng cách sửa hàm `Dg` hoặc `Vt` ở đầu tệp khi đã duyệt cả tệp.
+Mục có `duyet: false` hiện nhãn "Bản thảo, chưa duyệt". Hàm `Dg` và `Vt` ở `duong-1.js`, `viet-1.js` đang đặt `duyet: true` cho mọi mục; mục mới chưa ai kiểm tra thì thêm dòng `TQ.duong.at(-1).duyet = false` (hoặc `TQ.viet`) ngay sau nó.
 
 - `data/baotang.js`, `baotang-1.js`: phản ví dụ và bảng tính chất
 - `data/thuvien.js`: danh sách mục giáo trình và câu đề thi liên quan

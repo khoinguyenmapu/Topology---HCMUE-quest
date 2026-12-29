@@ -39,37 +39,37 @@ Dg("lientuc", "cau-92a", "Bài tập", "Toàn ánh liên tục chuyển tính kh
   Tr("Ứng viên tập đếm được trù mật trong Y?", r`Lấy $D$ đếm được trù mật trong $X$, xét $f(D)$. Tập này đếm được vì $|f(D)|\le|D|$.`, r`$f(D)$ đếm được`,
     X(r`Lấy $f^{-1}(D)$.`, r`$D\subset X$ nên phải đẩy xuôi sang $Y$ bằng $f$.`)),
   Tr("Cho V mở khác rỗng trong Y. Kéo về X?", r`$f^{-1}(V)$ mở vì $f$ liên tục, và **khác rỗng** vì $f$ toàn ánh.`, r`$f^{-1}(V)$ mở (liên tục), $\ne\varnothing$ (toàn ánh)`,
-    X(r`$f^{-1}(V)\neq\varnothing$ vì $V\ne\varnothing$.`, r`Chỉ đúng nhờ toàn ánh. Nếu $f$ không phủ tới $V$ thì $f^{-1}(V)=\varnothing$.`)),
+    Th(r`$f^{-1}(V)\neq\varnothing$ vì $V\ne\varnothing$.`, r`Kết luận đúng, thiếu lí do: phải nhắc $f$ **toàn ánh**. Nếu $f$ không phủ tới $V$ thì $f^{-1}(V)=\varnothing$.`)),
   Tr("Kết thúc?", r`Có $x\in D\cap f^{-1}(V)$, nên $f(x)\in f(D)\cap V$. Vậy $f(D)$ trù mật.`, r`$x\in D\cap f^{-1}(V)$ ⇒ $f(x)\in f(D)\cap V$`,
-    X(r`$f(D)$ trù mật vì $D$ trù mật và $f(\overline D)=\overline{f(D)}$.`, r`Liên tục chỉ cho $f(\overline D)\subset\overline{f(D)}$. Dùng được bao hàm này, nhưng không được viết dấu bằng.`))
+    Vg(r`$f(D)$ trù mật vì $D$ trù mật và $f(\overline D)=\overline{f(D)}$.`, r`Liên tục không cho dấu bằng: $f=\arctan$, $D=\mathbb R$ có $f(\overline D)=(-\frac\pi2,\frac\pi2)$ còn $\overline{f(D)}=[-\frac\pi2,\frac\pi2]$. Ở bài này $f(\overline D)=Y$, nên giả sử dấu bằng tức là giả sử luôn $\overline{f(D)}=Y$. Hướng đúng chỉ dùng bao hàm: $Y=f(X)=f(\overline D)\subset\overline{f(D)}$.`))
 ], [B(r`Bỏ giả thiết toàn ánh?`, r`Sai: ánh xạ từ một điểm vào $\mathbb R$ rời rạc liên tục, nguồn khả li, đích không khả li.`, "roi-rac-r")]);
 
 Dg("lientuc", "cau-92b", "Bài tập", "Đơn ánh liên tục kéo về T₂", "Câu 92(2)", "64", r`$f:X\to Y$ liên tục, đơn ánh, $Y$ là $T_2$. Khi đó $X$ là $T_2$.`, [
   Tr("Cho x ≠ y trong X. Bước đầu?", r`$f(x)\ne f(y)$ vì $f$ đơn ánh.`, r`Đơn ánh ⇒ $f(x)\neq f(y)$`,
-    X(r`Tách $x,y$ bằng hai tập mở rời nhau trong $X$.`, r`Đó là điều phải chứng minh. Chưa biết $X$ là $T_2$.`)),
+    Vg(r`Tách $x,y$ bằng hai tập mở rời nhau trong $X$.`, r`Đó là điều phải chứng minh. Chưa biết $X$ là $T_2$.`)),
   Tr("Dùng T₂ ở đâu?", r`Trong $Y$: có $V_1\ni f(x)$, $V_2\ni f(y)$ mở, rời nhau.`, r`Tách $f(x),f(y)$ trong $Y$`,
-    X(r`Trong $X$: tách $x$ và $y$.`, r`Giả thiết $T_2$ là của $Y$.`)),
+    Vg(r`Trong $X$: tách $x$ và $y$.`, r`Giả thiết $T_2$ là của $Y$.`)),
   Tr("Kéo về X?", r`$f^{-1}(V_1)\ni x$, $f^{-1}(V_2)\ni y$ mở, và $f^{-1}(V_1)\cap f^{-1}(V_2)=f^{-1}(V_1\cap V_2)=\varnothing$.`, r`Kéo về, ảnh ngược giữ giao nên rời nhau`,
     X(r`Chúng rời nhau vì $f$ đơn ánh.`, r`Đơn ánh đã dùng ở bước đầu. Chúng rời nhau vì $f^{-1}(V_1\cap V_2)=f^{-1}(\varnothing)$.`))
 ], [B(r`Đổi vai: $X$ là $T_2$, $f$ toàn ánh liên tục thì $Y$ là $T_2$?`, r`Sai: ánh xạ đồng nhất từ $\mathbb R$ thường vào $\mathbb R$ thô.`, "tho")]);
 
 Dg("lientuc", "cau-93", "Bài tập", "Tập {f = g} đóng", "Câu 93", "64", r`$f,g:X\to Y$ liên tục, $Y$ là $T_2$. Khi đó $A=\{x\mid f(x)=g(x)\}$ đóng trong $X$.`, [
   Tr("Chứng minh A đóng bằng cách nào?", r`Chứng minh $X-A$ mở: lấy $x$ với $f(x)\neq g(x)$, tìm tập mở $W\ni x$ mà $f\ne g$ trên $W$.`, r`Lấy $x$ có $f(x)\ne g(x)$, tìm lân cận $f\neq g$`,
-    X(r`Lấy dãy $x_n\in A$, $x_n\to x$, chứng minh $x\in A$.`, r`Tiêu chuẩn dãy cần $X$ là DD1. Ở đây $X$ là không gian topo bất kỳ. (Nếu $X$ metric thì cách này dùng được.)`)),
+    X(r`Lấy dãy $x_n\in A$, $x_n\to x$, chứng minh $x\in A$.`, r`Dùng dãy để kết luận tập đóng chỉ chắc chắn khi có giả thiết như DD1. Ở đây $X$ là không gian topo bất kỳ. (Nếu $X$ metric thì cách này dùng được.)`)),
   Tr("Dùng T₂?", r`Có $U\ni f(x)$, $V\ni g(x)$ mở trong $Y$, $U\cap V=\varnothing$.`, r`Tách $f(x)$ và $g(x)$ trong $Y$`,
-    X(r`Có $U\ni x$ mở với $f(U)\cap g(U)=\varnothing$ ngay do $T_2$.`, r`Đi quá nhanh: $T_2$ cho hai tập trong $Y$, còn kéo về $X$ phải nhờ tính liên tục.`)),
+    Th(r`Có $U\ni x$ mở với $f(U)\cap g(U)=\varnothing$ ngay do $T_2$.`, r`Kết luận đúng nhưng thiếu một bước. $T_2$ cho hai tập mở rời nhau trong $Y$: $G\ni f(x)$, $H\ni g(x)$. Sau đó tính liên tục cho $U=f^{-1}(G)\cap g^{-1}(H)$.`)),
   Tr("Tập W?", r`$W=f^{-1}(U)\cap g^{-1}(V)$: mở, chứa $x$. Với $z\in W$: $f(z)\in U$, $g(z)\in V$ nên $f(z)\neq g(z)$.`, r`$W=f^{-1}(U)\cap g^{-1}(V)$`,
     X(r`$W=f^{-1}(U)\cup g^{-1}(V)$.`, r`Với hợp thì chỉ biết một trong hai điều $f(z)\in U$, $g(z)\in V$, chưa suy ra $f(z)\ne g(z)$.`))
 ], [B(r`$f=g$ trên một tập trù mật $B$ thì sao?`, r`$f=g$ trên cả $X$: $A$ đóng và chứa $B$ nên $A\supset\overline B=X$. (Đề kỳ 1 21–22)`),
     B(r`Bỏ giả thiết $Y$ là $T_2$?`, r`Sai. Cho $Y=\{0,1\}$ topo thô, $f=0$, $g$ là hàm bằng 0 trên $(0,1)$ và bằng 1 chỗ khác, trên $\mathbb R$. Cả hai liên tục nhưng $\{f=g\}=(0,1)$ không đóng.`, "tho")]);
 
 Dg("dd1", "dl-1-9", "Định lí", "Cơ sở địa phương giảm dần", "ĐL 1.9", "58", r`$X$ là DD1. Khi đó tại mỗi $x$ có cơ sở địa phương $(U_n)$ sao cho: $x_n\in U_n\ \forall n$ thì $x_n\to x$.`, [
-  Tr("Bắt đầu từ cơ sở địa phương đếm được (W_n). Sửa thế nào?", r`Đặt $U_n=W_1\cap W_2\cap\dots\cap W_n$.`, r`$U_n=W_1\cap\dots\cap W_n$`,
+  Tr(r`Bắt đầu từ cơ sở địa phương đếm được $(W_n)$. Sửa thế nào?`, r`Đặt $U_n=W_1\cap W_2\cap\dots\cap W_n$.`, r`$U_n=W_1\cap\dots\cap W_n$`,
     X(r`Giữ nguyên $U_n=W_n$.`, r`Các $W_n$ có thể không lồng nhau: $W_n$ với $n$ lớn vẫn có thể rất rộng, nên $x_n\in W_n$ chưa đủ để hội tụ.`),
     X(r`Đặt $U_n=\bigcap_{k\ge n}W_k$.`, r`Giao vô hạn, có thể không mở.`)),
-  Tr("Vì sao U_n dùng được?", r`$U_n$ mở (giao hữu hạn), chứa $x$, giảm dần, và mỗi $V\ni x$ mở có $W_k\subset V$ nên $U_k\subset V$.`, r`Mở, giảm dần, vẫn là cơ sở địa phương`,
-    L(r`Vì $U_n\subset W_n$.`, r`Đúng nhưng chưa đủ. Cần nói $U_n$ mở, chứa $x$ và giảm dần.`)),
-  Tr("Cho x_n ∈ U_n. Vì sao x_n → x?", r`Cho $V\ni x$ mở, chọn $k$ với $U_k\subset V$. Với $n\ge k$: $x_n\in U_n\subset U_k\subset V$.`, r`$n\ge k$: $x_n\in U_n\subset U_k\subset V$`,
+  Tr(r`Vì sao $U_n$ dùng được?`, r`$U_n$ mở (giao hữu hạn), chứa $x$, giảm dần, và mỗi $V\ni x$ mở có $W_k\subset V$ nên $U_k\subset V$.`, r`Mở, giảm dần, vẫn là cơ sở địa phương`,
+    Th(r`Vì $U_n\subset W_n$.`, r`Đúng nhưng chưa đủ. Cần nói $U_n$ mở, chứa $x$ và giảm dần.`)),
+  Tr(r`Cho $x_n\in U_n$. Vì sao $x_n\to x$?`, r`Cho $V\ni x$ mở, chọn $k$ với $U_k\subset V$. Với $n\ge k$: $x_n\in U_n\subset U_k\subset V$.`, r`$n\ge k$: $x_n\in U_n\subset U_k\subset V$`,
     X(r`Vì $\bigcap U_n=\{x\}$.`, r`Không cần và chưa chắc đúng khi $X$ không $T_1$. Lập luận phải theo định nghĩa hội tụ.`))
 ], [B(r`Trong không gian metric, $(U_n)$ là gì?`, r`$U_n=B(x,\frac1n)$. Vì vậy các chứng minh "chọn $x_n\in B(x,\frac1n)$" chuyển thẳng sang không gian DD1.`)]);
 
@@ -102,7 +102,7 @@ Dg("dd1", "cau-95", "Bài tập", "Liên tục theo dãy", "Câu 94, 95", "64", 
 
 Dg("lientuc", "cau-99", "Bài tập", "Ghép hai ánh xạ qua biên", "Câu 99", "65", r`$f,g:X\to Y$ liên tục, $\varphi=f$ trên $A$ và $\varphi=g$ trên $X-A$. $\varphi$ liên tục ở đâu?`, [
   Tr("x không là điểm biên của A. Vì sao φ liên tục tại x?", r`Khi đó $x\in \operatorname{Int} A$ hoặc $x\in\operatorname{Int}(X-A)$. Trên tập mở đó $\varphi$ trùng với $f$ (hoặc $g$), vốn liên tục.`, r`$x\in \operatorname{Int} A$ hoặc $x\in\operatorname{Int}(X-A)$: trùng $f$ hoặc $g$`,
-    X(r`$x\in A$ nên $\varphi=f$ tại $x$, mà $f$ liên tục.`, r`Tính liên tục tại $x$ phụ thuộc cả một lân cận của $x$. $x\in A$ chưa đủ, cần $x\in \operatorname{Int} A$.`)),
+    X(r`$x\in A$ nên $\varphi=f$ tại $x$, mà $f$ liên tục.`, r`Tính liên tục tại $x$ phụ thuộc cả một lân cận của $x$. $x\in\operatorname{Int}A$ thì chắc chắn được. Còn $x\in A\cap\operatorname{Bd}A$ thì phải so $f(x)$ với $g(x)$ (trạm 3 và phần cuối bài).`)),
   Tr(r`Viết chặt: cho $V$ mở chứa $\varphi(x)=f(x)$, $x\in\operatorname{Int}A$?`, r`Lấy $U\ni x$ mở với $f(U)\subset V$, đặt $W=U\cap \operatorname{Int} A$. Khi đó $\varphi(W)=f(W)\subset V$.`, r`$W=U\cap \operatorname{Int} A$`,
     X(r`Lấy $W=U$.`, r`$U$ có thể ra ngoài $A$, ở đó $\varphi=g$ chứ không phải $f$.`)),
   Tr(r`$Y$ là $T_2$, $\varphi$ liên tục, $x\in\operatorname{Bd}A$. Vì sao $f(x)=g(x)$?`, r`Nếu $f(x)\ne g(x)$, tách $U\ni f(x)$, $V\ni g(x)$. Có tập mở $W\ni x$ với $f(W)\subset U$, $g(W)\subset V$ và $\varphi(W)$ nằm trong $U$ hoặc trong $V$. Nhưng $W$ chứa điểm của $A$ (ảnh trong $U$) lẫn của $X-A$ (ảnh trong $V$). Mâu thuẫn.`, r`Tách $f(x),g(x)$; lân cận của $x$ chạm cả $A$ lẫn $X-A$`,
@@ -122,7 +122,7 @@ Dg("lientuc", "cau-91", "Bài tập", "Liên tục qua bao đóng", "Câu 91", "
   Tr("Chiều f liên tục ⇒ bao hàm?", r`$f^{-1}(\overline B)$ là tập **đóng** (vì $f$ liên tục) và chứa $f^{-1}(B)$.`, r`$f^{-1}(\overline B)$ đóng, chứa $f^{-1}(B)$`,
     X(r`$f^{-1}(\overline B)=\overline{f^{-1}(B)}$ vì $f$ liên tục.`, r`Chỉ có một bao hàm. Với $f=0$ trên $\mathbb R$, $B=(0,1)$: $f^{-1}(\overline B)=\mathbb R$ nhưng $\overline{f^{-1}(B)}=\varnothing$.`)),
   Tr("Kết thúc chiều này?", r`Bao đóng là tập đóng **nhỏ nhất** chứa $f^{-1}(B)$, nên $\overline{f^{-1}(B)}\subset f^{-1}(\overline B)$.`, r`Bao đóng là tập đóng nhỏ nhất`,
-    X(r`Lấy bao đóng hai vế của $f^{-1}(B)\subset f^{-1}(\overline B)$ là xong, không cần gì thêm.`, r`Vế phải sau khi lấy bao đóng là $\overline{f^{-1}(\overline B)}$. Nó bằng $f^{-1}(\overline B)$ chỉ nhờ tập này đóng.`)),
+    Th(r`Lấy bao đóng hai vế của $f^{-1}(B)\subset f^{-1}(\overline B)$ là xong, không cần gì thêm.`, r`Thiếu một ý: vế phải thành $\overline{f^{-1}(\overline B)}$, và nó bằng $f^{-1}(\overline B)$ là nhờ tập này đóng (trạm trước).`)),
   Tr("Chiều ngược: chọn B nào?", r`Lấy $B=F$ đóng: $\overline{f^{-1}(F)}\subset f^{-1}(\overline F)=f^{-1}(F)$, nên $f^{-1}(F)$ đóng. Vậy $f$ liên tục.`, r`Lấy $B=F$ đóng ⇒ $f^{-1}(F)$ đóng`,
     X(r`Lấy $B$ mở.`, r`Bao hàm có bao đóng nên hợp với tập đóng: khi $B$ đóng thì $\overline B=B$.`))
 ], [B(r`Dạng dùng ảnh xuôi?`, r`$f$ liên tục $\iff f(\overline A)\subset\overline{f(A)}$ với mọi $A\subset X$.`)]);
@@ -130,18 +130,19 @@ Dg("lientuc", "cau-91", "Bài tập", "Liên tục qua bao đóng", "Câu 91", "
 Dg("lientuc", "dl-3-2", "Định lí", "Không gian con", "ĐN 3.1, ĐL 3.2", "66", r`$A\subset X$ với topo cảm sinh. Tập nào mở trong $A$? Thu hẹp của ánh xạ liên tục thế nào?`, [
   Tr("B mở trong A khi nào?", r`Khi $B=G\cap A$ với $G$ mở trong $X$.`, r`$B=G\cap A$, $G$ mở trong $X$`,
     X(r`Khi $B$ mở trong $X$ và $B\subset A$.`, r`Đủ nhưng không cần: $[1,\frac32)$ mở trong $[1,2]$ mà không mở trong $\mathbb R$.`)),
-  Tr("B mở trong A. Khi nào B mở trong X?", r`Khi $A$ mở trong $X$: $B=G\cap A$ là giao hai tập mở.`, r`Cần thêm $A$ mở trong $X$`,
+  Tr("Khi nào **mọi** tập mở trong A đều mở trong X?", r`Khi và chỉ khi $A$ mở trong $X$. Nếu $A$ mở thì $B=G\cap A$ là giao hai tập mở. Ngược lại, $A$ mở trong chính nó nên $A$ phải mở trong $X$.`, r`Khi và chỉ khi $A$ mở trong $X$`,
     X(r`Luôn luôn.`, r`$[1,2]$ mở trong chính nó nhưng không mở trong $\mathbb R$.`)),
   Tr("Vì sao f|_A liên tục?", r`$(f|A)^{-1}(V)=f^{-1}(V)\cap A$, mở trong $A$ khi $V$ mở.`, r`$(f|A)^{-1}(V)=f^{-1}(V)\cap A$`,
     X(r`Vì $f(A)$ mở trong $Y$.`, r`Không liên quan. Tính liên tục xét ảnh ngược.`))
-], [B(r`Tính chất nào truyền xuống không gian con?`, r`$T_2$, DD1, DD2 thì có. Khả li và liên thông nói chung không; khả li truyền xuống tập con **mở** (Câu 106).`, "chua-a")]);
+], [B(r`Tính chất nào truyền xuống không gian con?`, r`$T_2$, DD1, DD2 thì có. Khả li và liên thông nói chung không; khả li truyền xuống tập con **mở** (Câu 106).`, "chua-a"),
+  B(r`Một tập $B$ cụ thể vừa mở trong $A$ vừa mở trong $X$ thì $A$ có phải mở trong $X$ không?`, r`Không. $A=[0,2]$, $B=(0,1)$ trong $\mathbb R$.`)]);
 
 /* ===== BỔ SUNG CỤM T₂ VÀ COMPACT ===== */
 Dg("compact", "cau-114", "Bài tập", "Tách hai tập đóng trong không gian T₂ compact", "Câu 114", "71–72", r`$X$ là $T_2$ compact, $A,B$ đóng, rời nhau. Khi đó có $G\supset A$, $H\supset B$ mở, rời nhau.`, [
   Tr("Bước đầu?", r`$A,B$ đóng trong $X$ compact nên **compact**.`, r`$A,B$ compact`,
     X(r`$T_2$ cho ngay $G\supset A$, $H\supset B$ rời nhau.`, r`$T_2$ chỉ tách hai điểm.`)),
   Tr("Tách từng điểm a ∈ A với B?", r`Vì $a\notin B$ và $B$ compact nên có $U_a\ni a$, $V_a\supset B$ mở, rời nhau.`, r`Mỗi $a$: $U_a\ni a$, $V_a\supset B$ rời nhau`,
-    L(r`Tách $a$ với từng $b\in B$.`, r`Đó là bước con đã làm trong bài "tách điểm với tập compact". Dùng luôn kết quả đó.`)),
+    Kh(r`Tách $a$ với từng $b\in B$.`, r`Đi được, chỉ dài hơn: đó là chứng minh lại bài "tách điểm với tập compact". Có thể dùng luôn kết quả đó.`)),
   Tr("Ghép lại?", r`$A\subset U_{a_1}\cup\dots\cup U_{a_n}=G$ và $H=V_{a_1}\cap\dots\cap V_{a_n}\supset B$. Mỗi $U_{a_i}$ rời $H$.`, r`$G=\bigcup U_{a_i}$, $H=\bigcap V_{a_i}$`,
     X(r`$G=\bigcap U_{a_i}$, $H=\bigcup V_{a_i}$.`, r`Đảo vai: giao các $U_{a_i}$ không còn phủ $A$, và hợp các $V_{a_i}$ có thể cắt $G$.`))
 ], [B(r`Có cần $X$ compact không?`, r`Chỉ cần $X$ là $T_2$ và $A,B$ **compact** (đề kỳ 1 20–21, bài 3). $X$ compact dùng để suy ra $A,B$ compact.`)]);
@@ -182,7 +183,7 @@ Dg("htbc", "dl-8-4", "Định lí", "Hoàn toàn bị chặn thì khả li", "Đ
     B(r`HTBC có kéo theo bị chặn?`, r`Có: lấy lưới $x_1,\dots,x_k$ bán kính 1. Với $x\in B(x_i,1)$ thì $d(x,x_1)<1+\max_i d(x_1,x_i)$.`)]);
 
 Dg("htbc", "cau-66", "Bài tập", "HTBC và dãy con Cauchy", "Câu 66", "51", r`$A$ hoàn toàn bị chặn $\iff$ mọi dãy trong $A$ có dãy con Cauchy.`, [
-  Tr("Chiều ⇒: bắt đầu với dãy (x_n) ⊂ A?", r`Hữu hạn quả cầu bán kính 1 phủ $A$, nên một quả chứa $x_n$ với **vô hạn** chỉ số: dãy con $S_1$. Lặp lại trên $S_1$ với bán kính $\frac12$, $\frac13$, …`, r`Chia nhỏ liên tiếp: $S_1\supset S_2\supset\dots$, $S_k$ trong một quả cầu bán kính $\frac1k$`,
+  Tr(r`Chiều ⇒: bắt đầu với dãy $(x_n)\subset A$?`, r`Hữu hạn quả cầu bán kính 1 phủ $A$, nên một quả chứa $x_n$ với **vô hạn** chỉ số: dãy con $S_1$. Lặp lại trên $S_1$ với bán kính $\frac12$, $\frac13$, …`, r`Chia nhỏ liên tiếp: $S_1\supset S_2\supset\dots$, $S_k$ trong một quả cầu bán kính $\frac1k$`,
     X(r`Lấy một quả cầu bán kính 1 chứa vô hạn số hạng, dãy con đó là Cauchy.`, r`Hai số hạng trong đó có thể cách nhau gần 2. Phải thu nhỏ bán kính về 0.`)),
   Tr("Chọn dãy con Cauchy thế nào?", r`Đường chéo: $y_k$ là số hạng thứ $k$ của $S_k$. Với $k,l\ge m$ thì $y_k,y_l\in S_m$ nên $d(y_k,y_l)<\frac2m$.`, r`Đường chéo: $y_k$ là số hạng thứ $k$ của $S_k$`,
     X(r`Lấy các số hạng chung của mọi $S_k$.`, r`Giao của các $S_k$ có thể rỗng.`)),
@@ -202,7 +203,7 @@ Dg("htbc", "dl-8-7", "Định lí", "Compact ⇔ đầy đủ và hoàn toàn b�
 
 Dg("htbc", "dl-8-8", "Định lí", "Compact thì đóng và bị chặn", "ĐL 8.8, MĐ 8.6", "45, 47", r`$A$ compact trong không gian metric $X$ thì $A$ đóng và bị chặn. Trong $\mathbb R^n$ chiều ngược cũng đúng.`, [
   Tr("Vì sao đóng?", r`Cho $x_n\in A$, $x_n\to x\in X$. Có dãy con $x_{n_k}\to a\in A$. Dãy con cũng tiến về $x$, nên $x=a\in A$.`, r`Dãy con → $a\in A$, giới hạn duy nhất ⇒ $x=a$`,
-    X(r`$x_n\to x$ và $x_n\in A$ nên $x\in A$.`, r`Đó là điều phải chứng minh.`)),
+    Vg(r`$x_n\to x$ và $x_n\in A$ nên $x\in A$.`, r`Đó là điều phải chứng minh.`)),
   Tr("Vì sao bị chặn?", r`Nếu không, cố định $x_0$ và chọn $x_n\in A$ với $d(x_n,x_0)\ge n$. Dãy con nào cũng không bị chặn nên không hội tụ. Mâu thuẫn.`, r`Không bị chặn ⇒ dãy $d(x_n,x_0)\ge n$ không có dãy con hội tụ`,
     X(r`Vì tập đóng thì bị chặn.`, r`$\mathbb R$ đóng mà không bị chặn.`)),
   Tr("Đóng và bị chặn thì compact?", r`Đúng trong $\mathbb R^n$ (metric thông thường), **sai** nói chung.`, r`Chỉ đúng trong $\mathbb R^n$`,
@@ -210,12 +211,12 @@ Dg("htbc", "dl-8-8", "Định lí", "Compact thì đóng và bị chặn", "ĐL 
 ], [B(r`Phản ví dụ trong $C[0,1]$ với metric max?`, r`Quả cầu đơn vị đóng: dãy $x_n(t)=t^n$ không có dãy con hội tụ, vì giới hạn từng điểm gián đoạn tại 1.`, "cau-don-vi")]);
 
 Dg("htbc", "md-8-9", "Mệnh đề", "Ảnh liên tục của tập compact (theo dãy)", "MĐ 8.9", "47", r`$X,Y$ metric, $f:X\to Y$ liên tục, $K$ compact trong $X$. Khi đó $f(K)$ compact.`, [
-  Tr("Cho (y_n) ⊂ f(K). Bước đầu?", r`Chọn $x_n\in K$ với $f(x_n)=y_n$.`, r`Kéo về: $y_n=f(x_n)$, $x_n\in K$`,
-    X(r`Rút dãy con hội tụ của $(y_n)$.`, r`Đó là điều phải chứng minh. Tính compact đang có là của $K$.`)),
+  Tr(r`Cho $(y_n)\subset f(K)$. Bước đầu?`, r`Chọn $x_n\in K$ với $f(x_n)=y_n$.`, r`Kéo về: $y_n=f(x_n)$, $x_n\in K$`,
+    Vg(r`Rút dãy con hội tụ của $(y_n)$.`, r`Đó là điều phải chứng minh. Tính compact đang có là của $K$.`)),
   Tr("Dùng K compact?", r`Có dãy con $x_{n_k}\to x\in K$.`, r`$x_{n_k}\to x\in K$`,
     X(r`$x_n\to x\in K$.`, r`Chỉ có dãy con hội tụ.`)),
   Tr("Kết thúc?", r`$f$ liên tục nên $y_{n_k}=f(x_{n_k})\to f(x)\in f(K)$.`, r`$y_{n_k}\to f(x)\in f(K)$`,
-    L(r`$y_{n_k}\to f(x)$.`, r`Còn thiếu: giới hạn phải **thuộc** $f(K)$, vì $x\in K$.`))
+    Th(r`$y_{n_k}\to f(x)$.`, r`Đúng. Khi viết bài thêm nửa câu: $x\in K$ nên $f(x)\in f(K)$, vì định nghĩa compact đòi giới hạn thuộc chính tập đó.`))
 ], [B(r`Hệ quả với hàm thực? (Câu 50)`, r`$f:K\to\mathbb R$ liên tục, $K\neq\varnothing$ compact thì $f$ đạt max và min.`)]);
 
 Dg("htbc", "md-8-10", "Mệnh đề", "Liên tục trên compact thì liên tục đều", "MĐ 8.10", "47–48", r`$X$ compact (metric), $f:X\to Y$ liên tục. Khi đó $f$ liên tục đều.`, [
@@ -232,19 +233,19 @@ Dg("tich", "dl-8-11", "Định lí", "Hội tụ trong không gian tích", "ĐL 
     X(r`Phải chứng minh riêng cho từng metric.`, r`Không cần: $d_\infty\le d_2\le d_1\le2d_\infty$.`)),
   Tr("Chứng minh?", r`$\max\{d_X(x_n,x),d_Y(y_n,y)\}\to0$ khi và chỉ khi cả hai số hạng $\to0$.`, r`Max → 0 ⇔ cả hai → 0`,
     X(r`Chỉ cần $d_X(x_n,x)\to0$.`, r`Thiếu tọa độ thứ hai: $(\frac1n,n)$ không hội tụ trong $\mathbb R^2$.`)),
-  Tr("X × Y compact khi nào (X, Y khác rỗng)?", r`Khi và chỉ khi cả $X$ và $Y$ compact. Rút dãy con theo $X$ trước, rồi rút tiếp theo $Y$.`, r`Compact ⇔ cả hai compact; rút dãy con hai lần`,
+  Tr("X × Y compact khi nào (X, Y khác rỗng)?", r`Khi và chỉ khi cả $X$ và $Y$ compact. Chiều ⇐: rút dãy con theo $X$ trước, rồi rút tiếp theo $Y$. Chiều ⇒: $X=p_1(X\times Y)$, $Y=p_2(X\times Y)$ là ảnh liên tục của tập compact.`, r`Compact ⇔ cả hai compact; ⇐ rút dãy con hai lần, ⇒ dùng phép chiếu`,
     X(r`Chỉ cần một trong hai compact.`, r`$[0,1]\times\mathbb R$ không compact.`))
 ], [B(r`Phép chiếu $p_1$ có là ánh xạ đóng?`, r`Không chắc: $\{(x,y)\mid xy=1\}$ đóng trong $\mathbb R^2$ nhưng hình chiếu là $\mathbb R-\{0\}$. Nếu $Y$ compact thì $p_1$ đóng (Câu 65).`, "chieu")]);
 
 Dg("tich", "cau-57a", "Bài tập", "f liên tục thì đồ thị đóng", "Câu 57(1)", "50", r`$X,Y$ metric, $f:X\to Y$ liên tục. Khi đó $G_f=\{(x,f(x))\mid x\in X\}$ đóng trong $X\times Y$.`, [
   Tr("Bắt đầu?", r`Cho $(x_n,f(x_n))\to(x,y)$ trong $X\times Y$. Khi đó $x_n\to x$ và $f(x_n)\to y$.`, r`$(x_n,f(x_n))\to(x,y)$ ⇒ từng tọa độ hội tụ`,
-    X(r`Cho $(x_n,f(x_n))\to(x,f(x))$.`, r`Giả sử sẵn điều phải chứng minh. Giới hạn tổng quát là $(x,y)$ với $y$ chưa biết.`)),
+    Vg(r`Cho $(x_n,f(x_n))\to(x,f(x))$.`, r`Giả sử sẵn điều phải chứng minh. Giới hạn tổng quát là $(x,y)$ với $y$ chưa biết.`)),
   Tr("Vì sao y = f(x)?", r`$f$ liên tục nên $f(x_n)\to f(x)$. Giới hạn duy nhất trong $Y$, vậy $y=f(x)$ và $(x,y)\in G_f$.`, r`Liên tục + giới hạn duy nhất ⇒ $y=f(x)$`,
     X(r`Vì $(x_n,f(x_n))\in G_f$ với mọi $n$.`, r`Các số hạng thuộc $G_f$ chưa cho giới hạn thuộc $G_f$. Phải dùng $f$ liên tục.`))
 ], [B(r`Đồ thị đóng thì $f$ liên tục?`, r`Sai: $f(x)=\frac1x$ khi $x\neq0$, $f(0)=0$ có đồ thị đóng trong $\mathbb R^2$ mà gián đoạn tại 0.`, "do-thi")]);
 
 Dg("tich", "cau-57b", "Bài tập", "Đồ thị đóng, Y compact thì f liên tục", "Câu 57(2)", "50", r`$X,Y$ metric, $G_f$ đóng trong $X\times Y$ và $Y$ compact. Khi đó $f$ liên tục.`, [
-  Tr("Cho x_n → x. Phản chứng thế nào?", r`Giả sử $f(x_n)\not\to f(x)$: có $\varepsilon_0>0$ và dãy con với $d(f(x_{n_k}),f(x))\ge\varepsilon_0$.`, r`Dãy con đứng xa: $d(f(x_{n_k}),f(x))\ge\varepsilon_0$`,
+  Tr(r`Cho $x_n\to x$. Phản chứng thế nào?`, r`Giả sử $f(x_n)\not\to f(x)$: có $\varepsilon_0>0$ và dãy con với $d(f(x_{n_k}),f(x))\ge\varepsilon_0$.`, r`Dãy con đứng xa: $d(f(x_{n_k}),f(x))\ge\varepsilon_0$`,
     X(r`Giả sử $f(x_n)\to y\neq f(x)$.`, r`Không hội tụ về $f(x)$ chưa có nghĩa là hội tụ về điểm khác. Phải đi qua dãy con.`)),
   Tr("Dùng Y compact?", r`Rút tiếp từ $(f(x_{n_k}))$ một dãy con $f(x_{n_{k_j}})\to y\in Y$.`, r`Rút tiếp: $f(x_{n_{k_j}})\to y$`,
     X(r`$f(x_n)\to y\in Y$.`, r`Compact chỉ cho dãy con.`)),
@@ -257,16 +258,16 @@ Dg("htbc", "cau-60", "Bài tập", "Khoảng cách từ tập compact", "Câu 60
   Tr("Hàm nào giúp ta?", r`$\varphi(x)=d(x,B)$ liên tục, nên đạt min trên $A$ compact: có $x_0\in A$ với $d(x_0,B)=d(A,B)$.`, r`$x\mapsto d(x,B)$ đạt min trên $A$ tại $x_0$`,
     X(r`Theo định nghĩa inf, có $a\in A$, $b\in B$ với $d(a,b)=d(A,B)$.`, r`Inf chưa chắc đạt. Ở đây chỉ chắc đạt theo $x\in A$, nhờ $A$ compact.`)),
   Tr("Vì sao d(x₀, B) > 0?", r`$d(x_0,B)=0\iff x_0\in\overline B=B$, mà $x_0\in A$ nên $x_0\notin B$.`, r`$B$ đóng, $x_0\notin B$ ⇒ $d(x_0,B)>0$`,
-    X(r`Vì $x_0\notin B$.`, r`Thiếu $B$ đóng: $0\notin(0,1)$ nhưng $d(0,(0,1))=0$.`))
+    Th(r`Vì $x_0\notin B$.`, r`Kết luận đúng, nhưng phải nhắc $B$ **đóng**. Thiếu nó thì hỏng: $0\notin(0,1)$ mà $d(0,(0,1))=0$.`))
 ], [B(r`Cả hai chỉ đóng thì sao?`, r`Sai: $A=\mathbb Z_+$ và $B=\{n+\frac1n\mid n\ge2\}$ trong $\mathbb R$ đóng, rời nhau, $d(A,B)=0$.`, "hai-tap-dong")]);
 
 Dg("htbc", "cau-62", "Bài tập", "Tập bất biến A = ∩fⁿ(X)", "Câu 62", "51", r`$X\neq\varnothing$ compact (metric), $f:X\to X$ liên tục, $A=\bigcap_{n\ge1}f^n(X)$. Khi đó $A\neq\varnothing$ và $f(A)=A$.`, [
   Tr("Vì sao A ≠ ∅?", r`Các $X_n=f^n(X)$ compact nên đóng, khác rỗng, giảm dần: giao khác rỗng.`, r`$X_n$ compact, giảm, khác rỗng ⇒ giao khác rỗng`,
     X(r`Vì giao các tập khác rỗng thì khác rỗng.`, r`Cần compact và lồng nhau: $\bigcap[n,\infty)=\varnothing$.`)),
   Tr("Vì sao f(A) ⊂ A?", r`$x\in A$ thì $x\in X_n$ nên $f(x)\in X_{n+1}$ với mọi $n$; và $f(x)\in X_1$.`, r`$x\in X_n$ ⇒ $f(x)\in X_{n+1}$`,
-    X(r`Vì $f(\bigcap X_n)=\bigcap f(X_n)$.`, r`Ảnh xuôi chỉ có $\subset$. Bao hàm này đủ cho chiều đang xét, nhưng dấu bằng thì chưa có.`)),
+    Vg(r`Vì $f(\bigcap X_n)=\bigcap f(X_n)$.`, r`Ở bài này dấu bằng đúng, nhưng nó chính là điều phải chứng minh. Bao hàm $\subset$ thì luôn có, và chiều này chỉ cần bấy nhiêu.`)),
   Tr("Vì sao A ⊂ f(A)?", r`Cho $y\in A$. Với mỗi $n$, $y\in X_{n+1}=f(X_n)$ nên $y=f(z_n)$, $z_n\in X_n$. Dãy con $z_{n_k}\to z$; vì các $X_m$ đóng, giảm nên $z\in A$, và $f(z)=y$.`, r`$y=f(z_n)$, $z_n\in X_n$, dãy con → $z\in A$`,
-    X(r`$y\in A$ nên $y=f(z)$ với $z\in X$, xong.`, r`Còn phải có $z\in A$. Với mỗi $n$ chỉ biết có một $z_n\in X_n$, có thể khác nhau.`))
+    Th(r`$y\in A$ nên $y=f(z)$ với $z\in X$, xong.`, r`Đúng nhưng chưa đủ: còn phải có $z\in A$. Với mỗi $n$ chỉ biết có một $z_n\in X_n$, có thể khác nhau.`))
 ], [B(r`Nếu $X$ chỉ là không gian $T_2$ compact, không metric? (Đề kỳ 3 18–19, câu 4)`, r`Thay dãy bằng các tập $K_n=f^{-1}(\{y\})\cap X_n$: đóng, khác rỗng, giảm dần nên có điểm chung (Câu 115).`)]);
 
 Dg("htbc", "cau-52", "Bài tập", "Ảnh liên tục đều của không gian HTBC", "Câu 52", "49", r`$f:X\to Y$ liên tục đều, toàn ánh, $X$ hoàn toàn bị chặn. Khi đó $Y$ hoàn toàn bị chặn.`, [
@@ -276,11 +277,11 @@ Dg("htbc", "cau-52", "Bài tập", "Ảnh liên tục đều của không gian H
     X(r`$f(B(x_i,\delta))=B(f(x_i),\varepsilon)$.`, r`Chỉ có $\subset$, và chỉ cần $\subset$.`))
 ], [B(r`Chỉ liên tục thôi thì sao?`, r`Sai: $f(x)=\frac1x$ từ $(0,1]$ lên $[1,\infty)$. Nguồn HTBC, đích không bị chặn.`)]);
 
-Dg("htbc", "cau-63", "Bài tập", "Giảm khoảng cách trên không gian compact", "Câu 63", "51", r`$X\neq\varnothing$ compact, $d(f(x),f(y))<d(x,y)$ khi $x\ne y$. Khi đó $f$ có duy nhất điểm bất động.`, [
+Dg("htbc", "cau-63", "Bài tập", "Giảm khoảng cách trên không gian compact", "Câu 63", "51", r`$X\neq\varnothing$ là không gian metric compact, $f:X\to X$, $d(f(x),f(y))<d(x,y)$ khi $x\ne y$. Khi đó $f$ có duy nhất điểm bất động.`, [
   Tr("Xét hàm nào?", r`$g(x)=d(x,f(x))$ liên tục trên $X$ compact nên đạt min tại một $x_0$.`, r`$g(x)=d(x,f(x))$ đạt min tại $x_0$`,
     X(r`Lặp $x_{n+1}=f(x_n)$ rồi dùng Banach.`, r`Không có hằng số $k<1$ chung nên không áp dụng được Banach.`, "x-cong-1-x")),
   Tr("Vì sao f(x₀) = x₀?", r`Nếu không: $g(f(x_0))=d(f(x_0),f(f(x_0)))<d(x_0,f(x_0))=g(x_0)$, trái với min.`, r`Nếu không thì $g(f(x_0))<g(x_0)$`,
-    X(r`Vì min của $g$ bằng 0.`, r`Đó là điều phải chứng minh. Biết $g$ đạt min nhưng chưa biết min bằng 0.`)),
+    Vg(r`Vì min của $g$ bằng 0.`, r`Đó là điều phải chứng minh. Biết $g$ đạt min nhưng chưa biết min bằng 0.`)),
   Tr("Duy nhất?", r`Hai điểm bất động $x\neq y$ cho $d(x,y)=d(f(x),f(y))<d(x,y)$, vô lí.`, r`$x\ne y$ bất động ⇒ $d(x,y)<d(x,y)$`,
     X(r`Vì $g$ đạt min tại một điểm duy nhất.`, r`Hàm liên tục có thể đạt min ở nhiều điểm.`))
 ], [B(r`Thay compact bằng đầy đủ?`, r`Sai: $f(x)=x+\frac1x$ trên $[1,\infty)$ giảm khoảng cách nhưng $f(x)>x$.`, "x-cong-1-x")]);

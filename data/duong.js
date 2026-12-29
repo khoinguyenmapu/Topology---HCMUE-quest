@@ -1,7 +1,8 @@
 // LỚP 1: ĐƯỜNG ĐI (lấy từ giáo trình). Thêm một định lý = thêm một mục vào mảng này, không cần sửa app.js.
 // tram[i] = { hoi, dung, nhan, sai: [{ t, vi, kieu }] }
 //   dung: bước đúng;  nhan: ý ngắn để nhớ (dùng ở chế độ Sương mù)
-//   kieu: "sai" (mặc định) hoặc "lech" = đúng nhưng chưa giúp ở bước này
+//   kieu: "sai" (mặc định), "lech" = đúng nhưng chưa phải bước này, "thieu" = đúng nhưng thiếu lí do,
+//         "vong" = vòng tròn, "khac" = hướng khác, đúng, được đi tiếp
 // Công thức viết giữa dấu $...$ ; dùng String.raw nên gõ LaTeX bình thường.
 const r = String.raw;
 window.TQ = window.TQ || {};
@@ -20,6 +21,11 @@ TQ.cum = [
   { id: "lienthong", ten: "Liên thông (đọc thêm)" },
   { id: "docthem", ten: "Ngoài giáo trình, đã từng ra thi: topo tích, topo yếu nhất" }
 ];
+// Nhãn hiện ra khi bấm vào một phương án không phải bước mẫu
+TQ.kieu = {
+  sai: "Ngõ cụt", vong: "Vòng tròn: đang dùng chính điều phải chứng minh",
+  thieu: "Đúng, nhưng còn thiếu", lech: "Đúng, nhưng chưa phải bước này", khac: "Hướng khác, cũng đúng"
+};
 TQ.duong = [
 {
   id: "dn-t2", cum: "compact", loai: "Định nghĩa", ten: "Không gian T₂", trang: "55", duyet: true,
@@ -51,7 +57,7 @@ TQ.duong = [
     { hoi: "Dùng giả thiết T₂ ra sao?",
       dung: r`Lấy $U\ni x$, $V\ni y$ mở với $U\cap V=\varnothing$.`,
       nhan: r`$T_2$: tách $U\ni x$, $V\ni y$, rời nhau`,
-      sai: [{ t: r`Lấy $U$ mở chứa $x$ không chứa $y$, $V$ mở chứa $y$ không chứa $x$.`, vi: r`Chưa đủ để có mâu thuẫn. Trong $\mathbb Z_+$ với topo bù hữu hạn luôn có $U,V$ như vậy, thế mà dãy $x_n=n$ hội tụ về mọi điểm.`, pv: "bu-huu-han" }] },
+      sai: [{ kieu: "thieu", t: r`Lấy $U$ mở chứa $x$ không chứa $y$, $V$ mở chứa $y$ không chứa $x$.`, vi: r`Chưa đủ để có mâu thuẫn. Trong $\mathbb Z_+$ với topo bù hữu hạn luôn có $U,V$ như vậy, thế mà dãy $x_n=n$ hội tụ về mọi điểm.`, pv: "bu-huu-han" }] },
     { hoi: "Lấy mâu thuẫn ở đâu?",
       dung: r`$x_n\in U$ khi $n\ge n_1$, $x_n\in V$ khi $n\ge n_2$. Với $n_0=\max\{n_1,n_2\}$ thì $x_{n_0}\in U\cap V=\varnothing$, vô lí.`,
       nhan: r`$n_0=\max\{n_1,n_2\}$: $x_{n_0}\in U\cap V$, vô lí`,
@@ -106,7 +112,7 @@ TQ.duong = [
     { hoi: "Chứng minh A đóng bằng cách nào?",
       dung: r`Chứng minh $X-A$ mở: lấy $x\in X-A$ tùy ý, tìm tập mở chứa $x$ và không cắt $A$.`,
       nhan: r`Lấy $x\notin A$, tìm tập mở quanh $x$ rời $A$`,
-      sai: [{ t: r`Lấy dãy $(x_n)\subset A$, $x_n\to x$ rồi chứng minh $x\in A$.`, vi: r`Tiêu chuẩn dãy chỉ tương đương với tính đóng khi $X$ là DD1 (Câu 78). Ở đây $X$ chỉ được giả thiết $T_2$.`, pv: "bu-dem-duoc" },
+      sai: [{ t: r`Lấy dãy $(x_n)\subset A$, $x_n\to x$ rồi chứng minh $x\in A$.`, vi: r`Tiêu chuẩn dãy chỉ chắc chắn dùng được khi có giả thiết như $X$ là DD1 (Câu 78). Ở đây $X$ chỉ được giả thiết $T_2$.`, pv: "bu-dem-duoc" },
             { t: r`Lấy một phủ mở của $A$ rồi rút phủ con hữu hạn.`, kieu: "lech", vi: r`Sẽ cần tới, nhưng lúc này chưa có phủ nào gắn với điều phải chứng minh. Phải tạo ra phủ đó từ giả thiết $T_2$.` }] },
     { hoi: "Dùng T₂ ra sao?",
       dung: r`Với mỗi $a\in A$: vì $a\neq x$ nên có $U_a\ni x$, $V_a\ni a$ mở và $U_a\cap V_a=\varnothing$.`,

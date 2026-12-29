@@ -58,8 +58,8 @@ h1.nho{font-size:24px}
 .road>li.fog{opacity:.5}.road .q{font-weight:600;padding-top:5px}
 .opts{display:grid;gap:10px;margin-top:12px}.opt{text-align:left;padding:13px 16px;min-height:48px;border:1.5px solid var(--line);background:var(--panel);border-radius:12px;cursor:pointer}
 .opt:hover:not(:disabled){border-color:var(--go)}.opt:disabled{cursor:default;opacity:.62}
-.opt.bad{border-color:var(--bad);opacity:1}.opt.far{border-color:var(--mid);opacity:1}
-.why{margin-top:8px;padding:12px 16px;border-radius:12px;background:color-mix(in srgb,var(--bad) 11%,var(--panel))}.why.far{background:color-mix(in srgb,var(--mid) 15%,var(--panel))}.why b:first-child{display:block}
+.opt.bad{border-color:var(--bad);opacity:1}.opt.far{border-color:var(--mid);opacity:1}.opt.alt{border-color:var(--ok);opacity:1}
+.why{margin-top:8px;padding:12px 16px;border-radius:12px;background:color-mix(in srgb,var(--bad) 11%,var(--panel))}.why.far{background:color-mix(in srgb,var(--mid) 15%,var(--panel))}.why.alt{background:color-mix(in srgb,var(--ok) 14%,var(--panel))}.why .row{margin-top:10px}.why b:first-child{display:block}
 .step{padding-top:5px}.bo{border-top:1px solid var(--line);padding:12px 0}.bo summary{cursor:pointer;font-weight:600;min-height:28px}.bo div{padding-top:8px}
 /* Phòng viết */
 .sheet{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,30px);margin-top:18px}.sheet p+p,.giai p+p{margin-top:12px}
