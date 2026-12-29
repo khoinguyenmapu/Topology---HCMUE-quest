@@ -5,7 +5,7 @@ TQ.huongDan = [
   { t: "Phòng viết", nd: "Dùng để **trình bày lời giải**. Chọn một câu, đọc đề, phác các trạm chính, rồi viết **ra giấy**. Danh sách lọc được theo cụm, theo đề, theo nguồn hoặc theo độ khó. “Tính giờ” đặt giờ theo điểm và độ khó; hết giờ không thua, bạn gạch một vạch ngang trên giấy rồi viết tiếp. “Luyện” thì không có đồng hồ. Bí thì xin gợi ý, lượt đó sẽ được ghi là có dùng gợi ý." },
   { t: "Tự chấm bài", nd: "Viết xong, web hỏi từng ý trong barem. Nhìn vào giấy và chọn **Đủ**, **Chưa chặt** (được nửa số điểm) hoặc **Thiếu**. Chấm hết các ý thì lời giải mẫu mới mở. Mất ý nào, web chỉ về đúng đường đi của ý đó để ôn lại." },
   { t: "Thư viện và Bảo tàng", nd: "**Thư viện** có phát biểu đầy đủ của từng mục, 116 bài tập giáo trình, bảng kí hiệu theo Munkres, thuật ngữ Việt Anh và bảng tính chất; tìm bằng chữ không dấu cũng được. **Bảo tàng** cất các phản ví dụ, lọc được kiểu “có khả li mà không DD2”." },
-  { t: "Những người trên bản đồ", nd: "**Người dẫn đường** chỉ đường nên đi tiếp. **Người hay hỏi** đố nhanh về giả thiết. **Người phân tích** đọc kết quả tự chấm và nhắc lỗi bạn hay gặp. **NVKN** thì động viên bạn." },
+  { t: "Những người trên bản đồ", nd: "Bạn vào vai **NVKN**, sinh viên HCMUE. **Leonhard Euler** hướng dẫn cách dùng trang, chính là tôi. **Johann Benedict Listing** dẫn đường, chỉ đường nên đi tiếp. **Felix Hausdorff** hay hỏi, đố nhanh về giả thiết. **Kazimierz Kuratowski** phân tích kết quả tự chấm và nhắc lỗi bạn hay gặp. Tên các ông là tên thật; lời thoại do người làm trang viết để dẫn trò chơi, không phải câu nói của các ông." },
   { t: "Tiến độ được lưu ở đâu", nd: "Lưu ngay trong trình duyệt này, không cần tài khoản. Đổi máy, đổi trình duyệt hoặc xóa dữ liệu duyệt web thì sẽ bắt đầu lại từ đầu." }
 ];
 
@@ -30,7 +30,15 @@ TQ.meoViet = [
   r`Soát bài thì soát theo giả thiết: mỗi giả thiết của đề đã được dùng ở dòng nào? Giả thiết chưa dùng là dấu hiệu nên đọc lại.`
 ];
 
-// NVKN: các câu động viên. {n}, {tong} được thay bằng số thật của người chơi.
+// Vài dòng về bốn nhà toán học, hiện ở mục "Ông là ai?" trong hộp thoại.
+TQ.tieuSu = {
+  huongdan: "Leonhard Euler (1707–1783), nhà toán học Thụy Sĩ. Lời giải bài toán bảy cây cầu ở Königsberg (1736) của ông thường được xem là một trong những điểm khởi đầu của tô pô: chỉ cần biết các vùng đất nối với nhau ra sao, không cần biết dài ngắn.",
+  dan: "Johann Benedict Listing (1808–1882), nhà toán học Đức. Ông là người đặt ra chữ “Topologie”, dùng trong cuốn Vorstudien zur Topologie (1847), và năm 1858 tìm ra dải Möbius độc lập với Möbius.",
+  hoi: "Felix Hausdorff (1868–1942), nhà toán học Đức. Trong Grundzüge der Mengenlehre (1914), ông xây dựng không gian topo từ các lân cận, kèm tiên đề tách hai điểm. Vì vậy không gian T₂ còn gọi là không gian Hausdorff.",
+  phantich: "Kazimierz Kuratowski (1896–1980), nhà toán học Ba Lan. Năm 1922 ông đưa ra các tiên đề cho phép lấy bao đóng, và chứng minh rằng từ một tập, lấy bao đóng và phần bù bao nhiêu lần cũng chỉ được nhiều nhất 14 tập."
+};
+
+// NVKN là người chơi: đây là các câu tự nhủ. {n}, {tong} được thay bằng số thật.
 TQ.nvkn = {
   chung: ["Đi chậm cũng được, miễn là hôm nào cũng đi.", "Nhớ thêm một trạm là đã hơn hôm qua rồi.", "Rẽ nhầm ở đây thì vào phòng thi đỡ rẽ nhầm.", "Chưa nhớ thì đi lại. Ít ai thuộc ngay lần đầu.", "Mệt thì ra bờ hồ đứng một lúc rồi học tiếp.", "Một câu viết trọn vẹn đáng hơn mười câu đọc lướt.", "Uống nước chưa? Uống rồi chứng minh tiếp.", "Bí thì quay về định nghĩa. Định nghĩa luôn ở đó."],
   khuya: ["Khuya rồi. Ngủ đủ thì mai nhớ lâu hơn, đường vẫn ở đây.", "Muộn rồi đó. Xong trạm này thì nghỉ nhé."],

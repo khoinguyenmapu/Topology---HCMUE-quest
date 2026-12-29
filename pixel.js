@@ -1,5 +1,5 @@
 // BỘ VẼ PIXEL. Mọi hình đều vẽ bằng mã, không có tệp ảnh. 1 ô pixel = 3 đơn vị của bản đồ.
-// Muốn đổi màu: sửa bảng M. Muốn đổi nhân vật: sửa AI. Muốn đổi nhà: sửa NHA.
+// Muốn đổi màu: sửa bảng M. Muốn đổi nhân vật: sửa data/nguoi.js. Muốn đổi nhà: sửa NHA.
 window.TQ = window.TQ || {};
 TQ.px = (() => {
 const M = {
@@ -35,55 +35,24 @@ function vien(c, mau = M.k) {
   return c;
 }
 
-/* ---------- Nhân vật: 16 × 22 ô, ghép từ đầu, thân, chân ---------- */
-const DAU = {
-  d: ["....kkkkkkkk....", "...khhhhhhhhk...", "..khhHHHHhhhhk..", "..khHHhhhhhhhk..", "..khhhhhhhhhhk..", "..khhshhhhshhk..", "..khsssssssshk..", "..kssessssessk..", "..kssessssessk..", "..ksrssssssrsk..", "...kSssssssSk...", "....kkkkkkkk...."],
-  u: ["....kkkkkkkk....", "...khhhhhhhhk...", "..khhHHHHhhhhk..", "..khHHhhhhhhhk..", "..khhhhhhhhhhk..", "..khhhhhhhhhhk..", "..khhhhhhhhhhk..", "..khhhhhhhhhhk..", "..kshhhhhhhhsk..", "..kShhhhhhhhSk..", "...khhhhhhhhk...", "....kkkkkkkk...."],
-  r: ["....kkkkkkkk....", "...khhhhhhhhk...", "..khhhHHHHhhhk..", "..khhHHhhhhhhk..", "..khhhhhhhhhhk..", "..khhhhhhhsssk..", "..khhhhhsssssk..", "..khhhsSssessk..", "..khhhsSssessk..", "..khhhssssrssk..", "...kkssssssSk...", "....kkkkkkkk...."]
-};
-const THAN = {
-  d: ["...kaaaaaaaak...", "..kaaaaaaaaaak..", "..kAaaaaaaaaAk..", "..ksAaaaaaaAsk..", "...kAAAAAAAAk..."],
-  u: ["...kaaaaaaaak...", "..kaaaaaaaaaak..", "..kAaaaaaaaaAk..", "..ksAaaaaaaAsk..", "...kAAAAAAAAk..."],
-  r: ["....kaaaaaak....", "....kaaAAaak....", "....kaaAAaak....", "....kaaAsaak....", "....kAAAAAAk...."]
-};
-const CHAN = {
-  d: [["...kppppppppk...", "...kppkkkkppk...", "...kbbk..kbbk...", "....kk....kk...."], ["...kppppppppk...", "...kppkkkbbbk...", "...kbbk..kkk....", "....kk.........."], ["...kppppppppk...", "...kbbbkkkppk...", "....kkk..kbbk...", "..........kk...."]],
-  r: [["....kppppppk....", "....kkppppkk....", ".....kbbbbk.....", "......kkkk......"], ["....kppppppk....", "...kpppkkppk....", "...kbbk..kbbbk..", "....kk....kkk..."], ["....kppppppk....", "....kkpppppk....", ".....kbbkbbk....", "......kk.kk....."]]
-};
-CHAN.u = CHAN.d;
-// Trang phục. doi(g, huong, x, y): vẽ thêm mũ và đồ cầm tay, gốc là góc trên trái của khung 16 × 22
+/* ---------- Nhân vật (lưới ô ở data/nguoi.js). Ô của nhân vật nhỏ hơn ô của cảnh: 3 ô người = 2 ô cảnh ---------- */
 const net = (g, dong, x, y, m) => dong.forEach((s, j) => [...s].forEach((c, i) => c !== "." && m[c] && R(g, m[c], x + i, y + j)));
-const AI = {
-  toi: { a: "#e07a3f", A: "#b2552f", p: "#3b4a78", b: "#5a3730", h: "#3a2a35", H: "#57424a", doi: (g, h, x, y) => { // nón lá
-    for (let j = 0; j < 8; j++) { const n = Math.min(9, 1 + Math.round(j * 1.15)); R(g, M.k, x + 7 - n, y - 3 + j, n * 2 + 2); if (j) { R(g, "#f0dba0", x + 8 - n, y - 3 + j, n * 2); R(g, "#c9a863", x + 8 + Math.floor(n * .35), y - 3 + j, n - Math.floor(n * .35)); R(g, "#fff3cc", x + 8 - Math.ceil(n * .7), y - 3 + j, 1 + (j >> 2)); if (j % 3 === 2) R(g, "#d9bd7c", x + 8 - n, y - 3 + j, n); } }
-    R(g, M.k, x - 1, y + 5, 18); if (h === "d") { R(g, "#b2552f", x + 3, y + 10, 1, 2); R(g, "#b2552f", x + 12, y + 10, 1, 2); } } },
-  dan: { a: M.luc[2], A: M.luc[1], p: M.luc[1], b: "#4a2f34", h: M.luc[1], H: M.luc[2], doi: (g, h, x, y, dem) => { // áo choàng, đèn lồng
-    if (h !== "u") R(g, M.vang[2], x + 7, y + 12, 2, 2);
-    R(g, M.go[1], x + 15, y + 3, 1, 19); R(g, M.go[3], x + 15, y + 3); R(g, M.k, x + 14, y + 2, 3); R(g, M.k, x + 16, y + 3, 1, 1); hop(g, x + 14, y + 4, 5, 6, dem ? "#fff1a8" : M.vang[2]); R(g, dem ? "#ffffff" : M.vang[3], x + 16, y + 5, 1, 3); } },
-  hoi: { a: M.vang[2], A: M.vang[1], p: "#6a4a3a", b: "#3b2a35", h: "#7a4a2e", H: "#a9703f", doi: (g, h, x, y) => { // tóc xoăn, dấu hỏi
-    for (const [i, j] of [[3, 0], [6, -1], [9, -1], [12, 0], [1, 3], [13, 3], [1, 6], [13, 6]]) { R(g, M.k, x + i - 1, y + j, 4, 2); R(g, M.k, x + i, y + j - 1, 2, 4); R(g, "#7a4a2e", x + i, y + j, 2, 2); R(g, "#a9703f", x + i, y + j); } } },
-  huongdan: { a: "#3b8ea3", A: "#2a6a80", p: "#4b5566", b: "#4a2f34", h: "#2f2b45", H: "#4a4668", doi: (g, h, x, y) => { // mũ rộng vành, bảng hướng dẫn
-    hop(g, x + 4, y - 3, 8, 6, "#4aa3b5"); R(g, "#7cc7d0", x + 5, y - 2, 3, 2); R(g, M.vang[2], x + 5, y + 1, 6, 1); hop(g, x, y + 2, 16, 3, "#3b8ea3"); R(g, "#7cc7d0", x + 1, y + 3, 6);
-    if (h !== "u") { R(g, M.go[1], x + 20, y + 11, 2, 11); R(g, M.k, x + 19, y + 21, 4); hop(g, x + 15, y + 1, 12, 11, M.trang); net(g, [".kk.", "k..k", "..k.", ".k..", "....", ".k.."], x + 19, y + 3, { k: M.lam[1] }); } } },
-  phantich: { a: M.tim[2], A: M.tim[1], p: "#3a3550", b: "#2b2137", h: "#3f3a5e", H: "#6b6594", doi: (g, h, x, y) => { // kính, bìa kẹp
-    if (h === "d") { for (const i of [3, 8]) { R(g, M.vang[1], x + i, y + 6, 5, 4); R(g, "#e6f6fa", x + i + 1, y + 7, 3, 2); R(g, M.k, x + i + (i < 5 ? 2 : 2), y + 7, 1, 2); } R(g, M.trang, x + 6, y + 13, 4, 2); R(g, M.doo[2], x + 7, y + 14, 2, 3); }
-    if (h === "r") { R(g, M.vang[1], x + 5, y + 7, 4, 1); R(g, M.vang[1], x + 8, y + 6, 5, 4); R(g, "#e6f6fa", x + 9, y + 7, 3, 2); R(g, M.k, x + 11, y + 7, 1, 2); }
-    if (h !== "u") { hop(g, x + 11, y + 12, 8, 9, M.go[2]); R(g, M.trang, x + 13, y + 14, 4, 5); R(g, M.da[1], x + 13, y + 15, 3); R(g, M.da[1], x + 13, y + 17, 4); R(g, M.da[2], x + 14, y + 12, 2); } } },
-  nvkn: { a: M.hong[2], A: M.hong[1], p: "#4d3a5c", b: "#6a2f45", h: "#51303f", H: "#7d4a55", doi: (g, h, x, y) => { // khăn vàng, tóc buộc
-    R(g, M.k, x + 3, y + 11, 10, 4); R(g, M.vang[2], x + 4, y + 12, 8, 2); R(g, M.vang[3], x + 4, y + 12, 4); hop(g, x + (h === "r" ? 3 : 10), y + 13, 4, 6, M.vang[2]); R(g, M.vang[1], x + (h === "r" ? 4 : 11), y + 17, 2);
-    if (h === "d") { R(g, M.k, x, y + 2, 3, 5); R(g, "#51303f", x + 1, y + 3, 1, 3); R(g, M.k, x + 13, y + 2, 3, 5); R(g, "#51303f", x + 14, y + 3, 1, 3); R(g, M.hong[3], x + 2, y + 3); R(g, M.hong[3], x + 13, y + 3); } else { R(g, M.k, x, y + 3, 3, 7); R(g, "#7d4a55", x + 1, y + 4, 1, 5); } } }
-};
-const kho = new Map();
-// Khung sprite 38 × 30, chân đứng ở (17, 28)
-function nguoi(id, huong = "d", buoc = 0, dem = false) {
-  const lat = huong === "l", h = lat ? "r" : huong, khoa = id + huong + buoc + dem; if (kho.has(khoa)) return kho.get(khoa);
-  const a = AI[id], [c, g] = tao(38, 30), m = { k: M.k, s: "#f5cfa6", S: "#d99f78", r: "#ee9f86", e: "#2b2137", ...a }, X = 9, Y = 6;
-  if (lat) { g.translate(34, 0); g.scale(-1, 1); }
-  const n = buoc ? -1 : 0, dong = [...DAU[h], ...THAN[h]];
-  net(g, CHAN[h][buoc], X, Y + 17, m); net(g, dong, X, Y + n, m); a.doi(g, h, X, Y + n, dem);
-  kho.set(khoa, c); return c;
+const TI = 2 / 3, kho = new Map();
+// Trả về { c: canvas, truc, cao }. huong: d trước, u sau, l trái, r phải. buoc: 0 đứng, 1 và 2 là hai chân bước.
+// Bốn nhà toán học vẽ dáng nghiêng ba phần tư, mặt hơi hướng sang trái, nên hướng phải là hình lật ngang.
+function nguoi(id, huong = "d", buoc = 0) {
+  const khoa = id + huong + buoc; if (kho.has(khoa)) return kho.get(khoa);
+  const n = TQ.nguoiMau[id], ngang = huong === "l" || huong === "r", co = ngang && n.ngang, luoi = (co ? n["ngang" + (buoc || "")] : huong === "u" && n.sau || n.truoc).trim().split("\n"), w = luoi[0].length, lat = co ? huong === "l" : huong === "r", [c, g] = tao(w, 41);
+  if (lat) { g.translate(w, 0); g.scale(-1, 1); }
+  if (co || !buoc) net(g, luoi, 0, buoc ? 0 : 1, n.mau);
+  else { // nhấc một chân lên hai ô, thân nhún một ô
+    const trai = buoc === 1, hang = luoi.slice(n.chan); net(g, hang.map(s => [...s].map((q, i) => (i < n.ke) === trai ? "." : q).join("")), 0, n.chan + 1, n.mau);
+    net(g, hang.map(s => [...s].map((q, i) => (i < n.ke) === trai ? q : ".").join("")), 0, n.chan - 1, n.mau); net(g, luoi.slice(0, n.chan), 0, 0, n.mau); if (n.chan < 40) net(g, [luoi[n.chan - 1]], 0, n.chan, n.mau); }
+  const v = { c, truc: lat ? w - n.truc : n.truc }; kho.set(khoa, v); return v;
 }
-const anh = id => { const k = "anh" + id + toiMau(); if (!kho.has(k)) { const [c, g] = tao(22, 20); R(g, toiMau() ? "#2c4a5a" : "#cfe6c4", 0, 0, 22, 20); R(g, toiMau() ? "#223a48" : "#b3d5a8", 0, 13, 22, 7); g.drawImage(nguoi(id), id === "huongdan" ? 9 : 6, 2, 22, 20, 0, 0, 22, 20); kho.set(k, c.toDataURL()); } return kho.get(k); };
+// Vẽ người với bàn chân ở (x, y), đo bằng ô của cảnh
+const dat = (g, id, x, y, huong, buoc) => { const { c, truc } = nguoi(id, huong, buoc); g.imageSmoothingEnabled = false; g.drawImage(c, x - truc * TI, y - 40 * TI, c.width * TI, 41 * TI); };
+const anh = id => { const t = toiMau(), k = "anh" + id + t; if (!kho.has(k)) { const [c, g] = tao(26, 24), { c: v, truc } = nguoi(id); R(g, t ? "#2c4a5a" : "#cfe6c4", 0, 0, 26, 24); R(g, t ? "#223a48" : "#b3d5a8", 0, 17, 26, 7); g.drawImage(v, Math.round(13 - truc - (id === "dan" ? 1 : 0)), 1); kho.set(k, c.toDataURL()); } return kho.get(k); };
 
 /* ---------- Cây cối, đồ vật ---------- */
 const goc = (g, x, y, w, h) => { R(g, M.go[1], x, y, w, h); R(g, M.go[2], x, y, 1, h); R(g, M.go[0], x + w - 1, y, 1, h); };
@@ -146,5 +115,7 @@ const NHA = {
 };
 const nha = h => lam("nha" + h, 86, 94, (g, c) => { g.translate(1, 1); NHA[h].ve(g); g.setTransform(1, 0, 0, 1, 0, 0); vien(c); });
 
-return { M, tao, R, hop, net, khoi, vien, bam, nhieu, cham4, toiMau, nguoi, anh, VAT, NHA, nha, ngoi, cuaSo, lam };
+// Độ mịn của canvas: bội của 3 để ô người (2/3 ô cảnh) luôn là số nguyên điểm ảnh
+const min = (cv, w, h, S) => { const K = S * devicePixelRatio <= 3 ? 3 : 6; if (cv.width !== w * K || cv.height !== h * K) { cv.width = w * K; cv.height = h * K; } cv.style.width = w * S + "px"; cv.style.height = h * S + "px"; cv.style.imageRendering = K > S * devicePixelRatio ? "auto" : "pixelated"; const g = cv.getContext("2d"); g.setTransform(K, 0, 0, K, 0, 0); g.imageSmoothingEnabled = false; };
+return { M, tao, R, hop, net, khoi, vien, bam, nhieu, cham4, toiMau, nguoi, dat, min, anh, VAT, NHA, nha, ngoi, cuaSo, lam };
 })();

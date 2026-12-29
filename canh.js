@@ -7,7 +7,7 @@ const SACH = [M.doo[1], M.doo[2], M.vang[1], M.vang[2], M.lam[1], M.lam[2], M.lu
 const troi = (g, x, y, w, h, dem) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const t = j / h + (cham4(i, j) - .5) * .22; R(g, dem ? t < .4 ? "#1b2048" : t < .8 ? "#2a3166" : "#434a86" : t < .35 ? "#7cc3e2" : t < .75 ? "#a9dcea" : "#fbe9c0", x + i, y + j); } if (dem) for (let i = 0; i < w * h / 90; i++) R(g, i % 3 ? "#aab3e8" : "#fff", x + bam(i, 1, 60) * w, y + bam(i, 2, 60) * h * .7); };
 const khung = (g, x, y, w, h, ve, m = M.vang) => { hop(g, x, y, w, h, m[1]); R(g, m[3], x + 1, y + 1, w - 2, 1); R(g, m[2], x + 1, y + 1, 1, h - 2); R(g, M.k, x + 2, y + 2, w - 4, h - 4); R(g, "#f7edd6", x + 3, y + 3, w - 6, h - 6); g.save(); g.beginPath(); g.rect(x + 3, y + 3, w - 6, h - 6); g.clip(); ve(x + 3, y + 3, w - 6, h - 6); g.restore(); };
 const nen = (g, w, y, h, m1, m2, m3) => { for (let j = 0; j < h; j++) { R(g, j % 5 === 4 ? m3 : m1, 0, y + j, w); } for (let i = 0; i < w; i += 1) { const r = i / 23 | 0; if (i % 23 === 0) for (let j = 0; j < h; j++) if ((j / 5 | 0) % 2 === r % 2) R(g, m3, i, y + j); if (bam(i, 1, 61) > .8) R(g, m2, i, y + (bam(i, 2, 61) * h | 0), 4, 1); } };
-const ngay = (g, id, x, y, h = "d", b = 0) => { R(g, "rgba(30,25,40,.3)", x - 5, y - 1, 11, 2); g.drawImage(X.nguoi(id, h, b), x - 17, y - 28); };
+const ngay = (g, id, x, y, h = "d", b = 0) => { R(g, "rgba(30,25,40,.3)", x - 6, y - 1, 13, 2); X.dat(g, id, x, y, h, b); };
 const quang = (g, x, y, r, m) => { g.save(); g.globalCompositeOperation = "lighter"; for (let i = 3; i; i--) { g.fillStyle = m; const q = r * i / 3; for (let j = -q | 0; j <= q; j++) { const n = Math.sqrt(q * q - j * j) | 0; g.fillRect(x - n, y + j, n * 2, 1); } } g.restore(); };
 
 // Mỗi cảnh: nen(g, w, dem) vẽ một lần; dong(g, w, s, dem) vẽ lại theo thời gian
@@ -21,7 +21,7 @@ const CANH = {
       const dat = (v, s, x, y) => { const [im, ox, oy] = X.VAT[v](s); g.drawImage(im, x - ox, y - oy); };
       dat("thong", 1, 22, 40); dat("soi", 2, w - 24, 42); dat("bienChi", 1, w * .3 | 0, 42); dat("bui", 3, w * .56 | 0, 40); dat("den", 1, w * .78 | 0, 42); if (w > 260) { dat("phuong", 1, w * .64 | 0, 41); dat("thong", 3, 66, 38); } dat("bui", 5, 60, 55); dat("da", 1, w * .5 | 0, 55); },
     dong(g, w, s, dem) { if (!dem) for (const [i, y, n] of [[0, 5, 22], [1, 11, 16], [2, 3, 14]]) { const x = ((s * (3 + i) + i * w / 2.6) % (w + 40)) - 30 | 0; R(g, "#ffffffcc", x, y + 2, n, 3); R(g, "#ffffffcc", x + 3, y, n - 9, 2); }
-      const x = ((s * 14 + w * .36) % (w + 60)) - 30, y = 50 + Math.sin(x / 34) * 3 | 0; ngay(g, "dan", x + 22 | 0, y + (Math.sin((x + 22) / 34) - Math.sin(x / 34)) * 3 | 0, "r", [1, 0, 2, 0][(s * 6 + 1 | 0) % 4]); ngay(g, "toi", x | 0, y, "r", [1, 0, 2, 0][(s * 6 | 0) % 4]); },
+      const x = ((s * 14 + w * .36) % (w + 60)) - 30, y = 50 + Math.sin(x / 34) * 3 | 0; ngay(g, "dan", x + 25 | 0, y + (Math.sin((x + 25) / 34) - Math.sin(x / 34)) * 3 | 0, "r", [1, 0, 2, 0][(s * 6 + 1 | 0) % 4]); ngay(g, "toi", x | 0, y, "r", [1, 0, 2, 0][(s * 6 | 0) % 4]); },
     den: w => [[w * .78 | 0, 23, 22]]
   },
   "phong-viet": {
@@ -69,7 +69,7 @@ const CANH = {
       R(g, M.k, c - 16, 36, 34, 14); R(g, M.da[3], c - 15, 37, 32, 3); R(g, M.da[2], c - 13, 40, 28, 7); R(g, M.da[1], c + 9, 40, 6, 7); R(g, M.da[3], c - 15, 47, 32, 2); R(g, M.vang[2], c - 5, 42, 12, 3);
       for (const x of [c - 40, c + 38]) { R(g, M.k, x - 1, 40, 4, 13); R(g, M.vang[2], x, 41, 2, 11); R(g, M.vang[1], x - 2, 52, 6, 2); khoi(g, x + 1, 39, 2, 2, [M.vang[2], M.vang[3]], 1); } for (const [a, b] of [[c - 38, c - 17], [c + 19, c + 38]]) for (let i = a; i < b; i++) R(g, M.doo[1], i, 43 + Math.sin((i - a) / (b - a) * Math.PI) * 5, 1, 2); },
     dong(g, w, s) { const c = w >> 1, diem = []; for (let u = 0; u < 200; u++) { const a = u / 200 * Math.PI * 2; for (let v = -5; v <= 5; v++) { const q = v / 5 * .3, r = 1 + q * Math.cos(a / 2); let x = r * Math.cos(a), y = r * Math.sin(a), z = q * Math.sin(a / 2); const t = s * .7, X1 = x * Math.cos(t) - y * Math.sin(t), Y1 = x * Math.sin(t) + y * Math.cos(t); diem.push([Y1, c + 1 + X1 * 13, 23 - z * 12 + Y1 * 6.5, Math.abs(v) === 5 ? 0 : 1, z]); } } diem.sort((a, b) => a[0] - b[0]); for (const [y, x, v, m, z] of diem) R(g, m ? M.vang[y > .3 ? 3 : y > -.5 ? 2 : 1] : M.vang[0], Math.round(x), Math.round(v), 1, 2); 
-      ngay(g, "hoi", c - 56, 53, "r"); ngay(g, "toi", c + 56, 53, "l"); if (s % 4 < 2) { R(g, M.k, c - 52, 19, 9, 10); R(g, M.trang, c - 51, 20, 7, 8); net(g, [".kk.", "...k", "..k.", "....", "..k."], c - 50, 21, { k: M.doo[1] }); } },
+      ngay(g, "hoi", c - 56, 53, "r"); ngay(g, "toi", c + 56, 53, "l"); if (s % 4 < 2) { R(g, M.k, c - 46, 13, 9, 10); R(g, M.trang, c - 45, 14, 7, 8); net(g, [".kk.", "...k", "..k.", "....", "..k."], c - 44, 15, { k: M.doo[1] }); } },
     den: w => { const c = w >> 1; return [[c + 1, 22, 26]]; }
   }
 };
@@ -79,7 +79,7 @@ function mo(el, id) {
   het?.(); const it = matchMedia("(prefers-reduced-motion:reduce)").matches, c = document.createElement("canvas"), g = c.getContext("2d"), C = CANH[id]; el.className = "canh"; el.setAttribute("aria-hidden", "true"); el.replaceChildren(c);
   let nenC = null, w = 0, dem = null, truoc = 0; const ngung = () => { cancelAnimationFrame(raf); raf = 0; het = null; }; het = ngung;
   const ve = t => { if (!c.isConnected) return ngung(); raf = it ? 0 : requestAnimationFrame(ve); if (t - truoc < 90 && nenC) return; truoc = t;
-    const S = el.clientWidth < 600 ? 2 : 3, W = Math.ceil(el.clientWidth / S), D = toiMau(); if (W !== w || D !== dem) { w = W; dem = D; c.width = w; c.height = CAO; c.style.width = w * S + "px"; c.style.height = CAO * S + "px"; const [n, h] = tao(w, CAO); C.nen(h, w, dem); nenC = n; }
+    const S = el.clientWidth < 600 ? 2 : 3, W = Math.ceil(el.clientWidth / S), D = toiMau(); if (W !== w || D !== dem) { w = W; dem = D; X.min(c, w, CAO, S); const [n, h] = tao(w, CAO); C.nen(h, w, dem); nenC = n; }
     g.drawImage(nenC, 0, 0); C.dong(g, w, it ? 1 : t / 1000, dem);
     if (dem) { g.globalCompositeOperation = "multiply"; R(g, id === "phong-duong" ? "#6a74b4" : "#a497b8", 0, 0, w, CAO); g.globalCompositeOperation = "source-over"; for (const [x, y, r] of C.den(w)) quang(g, x, y, r, "rgba(110,72,26,.2)"); } };
   raf = requestAnimationFrame(ve);

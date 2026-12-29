@@ -20,7 +20,8 @@ Mục có `duyet: false` hiện nhãn "Bản thảo, chưa duyệt". Hàm `Dg` v
 - `data/baotang.js`, `baotang-1.js`: phản ví dụ và bảng tính chất
 - `data/thuvien.js`: danh sách mục giáo trình và câu đề thi liên quan
 - `data/lithuyet.js`: phát biểu từng mục, bảng kí hiệu, thuật ngữ, bảng tính chất, 116 bài tập
-- `data/loinhan.js`: lời của các nhân vật (hướng dẫn, phân tích, NVKN)
+- `data/loinhan.js`: lời của các nhân vật, vài dòng tiểu sử, câu tự nhủ của NVKN
+- `data/nguoi.js`: hình năm nhân vật dạng lưới ô (Euler, Listing, Hausdorff, Kuratowski, NVKN)
 - `thegioi.js`: bản đồ đi dạo (vị trí phòng, nhân vật, cây, hồ ở đầu tệp)
 - `pixel.js`: bộ vẽ pixel: bảng màu, nhân vật, cây, đồ vật, bốn ngôi nhà. Mọi hình vẽ bằng mã, không có tệp ảnh
 - `canh.js`: cảnh đầu mỗi phòng và con đường trong Phòng Đường đi
