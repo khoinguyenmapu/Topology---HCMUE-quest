@@ -24,15 +24,11 @@ const nhan = id => { const s = store.duong[id]; if (!s) return "Chưa đi"; if (
 const goto = h => { if (location.hash === "#" + h) route(); else location.hash = h; };
 
 /* ---------- Bản đồ: đi dạo tự do (thegioi.js) ---------- */
-const cay = a => a.map(([x, y]) => `<g transform="translate(${x} ${y})"><path d="M0 -44 L20 0 H-20Z" fill="var(--deep)" opacity=".75"/><path d="M0 -44 L20 0 H4Z" fill="#0002"/><rect x="-3" y="0" width="6" height="10" fill="var(--roadedge)"/></g>`).join("");
-const nguoi = (x, y) => `<g transform="translate(${x} ${y})" pointer-events="none"><path d="M-9 0 Q-11 -22 0 -24 Q11 -22 9 0Z" fill="var(--go)"/><circle cy="-32" r="10" fill="var(--wall)"/><path d="M-13 -35 Q0 -52 13 -35Z" fill="var(--deep)"/></g>`;
-const dat = p => `<path d="${p}" fill="none" stroke="var(--roadedge)" stroke-width="32" stroke-linecap="round"/><path d="${p}" fill="none" stroke="var(--road)" stroke-width="26" stroke-linecap="round"/>`;
-const doi = `<path d="M0 170 Q180 60 380 150 T760 110 T1000 160 V500 H0Z" fill="var(--hill2)" opacity=".55"/><path d="M0 300 Q240 200 480 270 T1000 250 V500 H0Z" fill="var(--hill2)" opacity=".8"/>`;
 const keTiep = () => TQ.duong.find(d => tt(d.id) < 2) || TQ.duong[0];
 const nutTiep = () => { const d = keTiep(); return `<a class="btn main" href="#${tt(d.id) ? "suong" : "duong"}-${d.id}">Đi tiếp: ${d.ten}</a>`; };
 function banDo() {
   const nho = TQ.duong.filter(d => tt(d.id) === 2).length, daViet = TQ.viet.filter(v => store.viet[v.id]).length;
-  app.innerHTML = `<h1 class="nho">Đi dạo một vòng</h1><div id="cho"></div>`;
+  app.innerHTML = `<h1 class="an">Bản đồ</h1><div id="cho"></div>`;
   TQ.theGioi.mo({ cho: $("#cho"), viTri: store.daChao ? store.viTri : null,
     ghiChu: { "phong-duong": `Đang nhớ ${nho}/${TQ.duong.length} đường`, "phong-viet": `Đã viết ${daViet}/${TQ.viet.length} câu`, "thu-vien": `${TQ.thuvien.length} mục, ${TQ.baiTap.length} bài tập`, "bao-tang": `${TQ.baotang.length} phản ví dụ` },
     luuViTri: (x, y) => { store.viTri = [Math.round(x), Math.round(y)]; save(); }, vaoPhong: goto, noiChuyen, noiNho, coTin: id => id === "phantich" && store.tinPT, chaoBoi: store.daChao ? null : "huongdan" });
@@ -96,14 +92,14 @@ function hinhDuong(ds) {
   const P = ds.map((_, i) => { const h = Math.floor(i / 4), c = i % 4; return [130 + (h % 2 ? 3 - c : c) * 245, 105 + h * 165 + (c % 2 ? -30 : 26)]; }), H = 105 + Math.floor((ds.length - 1) / 4) * 165 + 95;
   let p = `M20 ${P[0][1] + 30} Q70 ${P[0][1] + 24} ${P[0]}`;
   P.slice(1).forEach(([x, y], i) => { const [u, v] = P[i]; if ((i + 1) % 4) p += ` C${(u + x) / 2} ${v} ${(u + x) / 2} ${y} ${x} ${y}`; else { const k = u > 500 ? 120 : -120; p += ` C${u + k} ${v} ${x + k} ${y} ${x} ${y}`; } });
-  const next = keTiep(), ni = ds.indexOf(next), C = [[505, 60], [945, 55], [50, 60], ...Array.from({ length: Math.ceil(ds.length / 4) }, (_, h) => h % 2 ? [[500, 180 + h * 165], [255, 185 + h * 165]] : [[255, 190 + h * 165], [745, 195 + h * 165]]).flat()].filter(([x, y]) => y < H && P.every(q => Math.hypot(q[0] - x, q[1] - y + 20) > 62));
-  return `<div class="map"><svg viewBox="0 0 1000 ${H}" role="group" aria-label="Các con đường trong cụm"><path d="M0 90 Q240 10 480 90 T1000 60 V${H} H0Z" fill="var(--hill2)" opacity=".55"/><path d="M0 ${H * .6} Q240 ${H * .42} 480 ${H * .58} T1000 ${H * .52} V${H} H0Z" fill="var(--hill2)" opacity=".8"/>${cay(C)}${dat(p)}
-    ${ds.map((d, i) => `<a href="#duong-${d.id}" aria-label="Trạm ${i + 1}: ${d.ten}. ${nhan(d.id)}"><circle class="stop s${tt(d.id)}" cx="${P[i][0]}" cy="${P[i][1]}" r="21"/><text class="num" x="${P[i][0]}" y="${P[i][1] + 6}">${i + 1}</text></a>`).join("")}${ni >= 0 ? nguoi(P[ni][0], P[ni][1] - 24) : ""}
-  </svg></div>`;
+  const ni = ds.indexOf(keTiep()), X = TQ.px.nguoi("toi").toDataURL();
+  return `<div class="map"><div class="duongve"><canvas aria-hidden="true"></canvas><svg viewBox="0 0 1002 ${Math.ceil(H / 3) * 3}" role="group" aria-label="Các con đường trong cụm"><path class="tuyen" d="${p}"/>
+    ${ds.map((d, i) => `<a href="#duong-${d.id}" aria-label="Trạm ${i + 1}: ${d.ten}. ${nhan(d.id)}" transform="translate(${P[i][0]} ${P[i][1]})"><path class="stop s${tt(d.id)}" d="M-15 -21h30v6h6v30h-6v6h-30v-6h-6v-30h6z"/><path class="bong2" d="M-15 15h30v6h-30z"/><text class="num" y="6">${i + 1}</text></a>`).join("")}${ni >= 0 ? `<image href="${X}" x="${P[ni][0] - 51}" y="${P[ni][1] - 100}" width="114" height="90"/>` : ""}
+  </svg></div></div>`;
 }
 function phongDuong(chon) {
   const co = TQ.cum.map(c => ({ ...c, ds: TQ.duong.filter(d => d.cum === c.id) })).filter(c => c.ds.length), c = co.find(x => x.id === chon) || co.find(x => x.id === keTiep().cum) || co[0], nho = ds => ds.filter(d => tt(d.id) === 2).length;
-  app.innerHTML = `<h1>Phòng Đường đi</h1>
+  app.innerHTML = `<div id="canh"></div><h1>Phòng Đường đi</h1>
   <p class="lead">Mỗi trạm là một định nghĩa, định lí, ví dụ hoặc bài tập trong giáo trình. Đi lần đầu có biển chỉ đường, lần sau tự nhớ trong sương mù.</p>
   <div class="row gap">${nutTiep()}</div>
   <nav class="loc" aria-label="Chọn cụm">${co.map(x => `<a href="#cum-${x.id}" ${x === c ? 'aria-current="true"' : ""}><b>${x.ten}</b><span>${nho(x.ds)}/${x.ds.length}</span></a>`).join("")}</nav>
@@ -126,7 +122,7 @@ function duong(id) {
   const opts = d.tram.map(t => shuffle([{ t: t.dung, ok: 1 }, ...t.sai])), daChon = d.tram.map(() => new Set());
   const ve = focus => {
     const xong = i >= d.tram.length;
-    app.innerHTML = dau(d) + `<ol class="road">${d.tram.map((t, k) => k < i ? `<li class="done" data-n="${k + 1}"><div class="step">${md(t.dung)}</div>${huong[k] ? `<div class="why alt"><b>Bạn đi hướng khác</b>${md(huong[k].t)}</div>` : ""}</li>`
+    app.innerHTML = dau(d) + TQ.hinh.the(TQ.hinh.DUONG[id], md) + `<ol class="road">${d.tram.map((t, k) => k < i ? `<li class="done" data-n="${k + 1}"><div class="step">${md(t.dung)}</div>${huong[k] ? `<div class="why alt"><b>Bạn đi hướng khác</b>${md(huong[k].t)}</div>` : ""}</li>`
       : k > i ? `<li class="fog" data-n="${k + 1}"><div class="step">Chưa tới</div></li>`
       : `<li class="now" data-n="${k + 1}"><div class="q">${md(t.hoi)}</div><div class="opts">${opts[k].map((o, j) => { const c = daChon[k].has(j), kieu = o.kieu || "sai", lop = { sai: "bad", khac: "alt" }[kieu] || "far"; return `<div><button class="opt ${c ? lop : ""}" style="width:100%" data-j="${j}" ${c ? "disabled" : ""}>${md(o.t)}</button>${c ? `<div class="why ${lop}"><b>${TQ.kieu[kieu]}</b>${md(o.vi)}${o.pv ? ` <a href="#vat-${o.pv}">Xem trong Bảo tàng</a>` : ""}${kieu === "khac" ? `<div class="row"><button class="btn main qua" data-j="${j}">Đi tiếp theo hướng này</button></div>` : ""}</div>` : ""}</div>`; }).join("")}</div></li>`).join("")}</ol>`
       + (xong ? `<h2>${saiLan ? `Tới nơi, rẽ nhầm ${saiLan} lần.` : "Tới nơi, không rẽ nhầm lần nào."}</h2>${thieuLan ? `<p>Có ${thieuLan} lần bạn chọn ý chưa đủ để chứng minh (còn thiếu lí do, chưa phải bước này hoặc vòng tròn). Khi viết bài, nhớ thêm đúng phần đó.</p>` : ""}${the("nvkn", `<p>${dongVien("xongDuong", soLieu().di)}</p>`)}<div class="row gap"><a class="btn main" href="#suong-${id}">Đi lại trong sương mù</a>${tiepSau(id)}</div>` + boGiaThiet(d) + sangViet(id) : "");
@@ -139,6 +135,7 @@ function duong(id) {
       ve(true);
     });
     app.querySelectorAll(".qua").forEach(b => b.onclick = () => { huong[i] = opts[i][+b.dataset.j]; qua(); });
+    TQ.hinh.gan(app);
     if (focus) (app.querySelector(".now") || app.querySelector("h2"))?.scrollIntoView({ block: "nearest" });
   };
   ve();
@@ -167,7 +164,7 @@ const deCua = v => [...new Set([...`${v.kho === "de" ? v.nguon : ""} ${v.ghichu 
 const locViet = { theo: "" }, KHO = { de: "Đề thi thật", gt: "Bài tập giáo trình", bienthe: "Biến thể" };
 function phongViet() {
   const de = [...new Set(TQ.viet.flatMap(deCua))].sort((a, b) => a.slice(5) < b.slice(5) ? 1 : a.slice(5) > b.slice(5) ? -1 : b[3] - a[3]), lan = v => store.viet[v.id]?.at(-1);
-  app.innerHTML = `<h1>Phòng viết</h1><p class="lead">Viết lời giải ra giấy như đi thi, rồi làm giám khảo của chính mình. Hết giờ không thua: gạch một vạch ngang rồi viết tiếp.</p><p class="tag gap">Kí hiệu viết thống nhất theo Munkres. Chỗ nào sửa so với đề gốc đều có ghi chú trong câu. <a href="#thu-vien-kihieu">Xem bảng kí hiệu</a></p>
+  app.innerHTML = `<div id="canh"></div><h1>Phòng viết</h1><p class="lead">Viết lời giải ra giấy như đi thi, rồi làm giám khảo của chính mình. Hết giờ không thua: gạch một vạch ngang rồi viết tiếp.</p><p class="tag gap">Kí hiệu viết thống nhất theo Munkres. Chỗ nào sửa so với đề gốc đều có ghi chú trong câu. <a href="#thu-vien-kihieu">Xem bảng kí hiệu</a></p>
   <div class="find mot"><select id="lv" aria-label="Lọc câu viết"><option value="">Tất cả ${TQ.viet.length} câu</option><option value="chua">Chưa viết</option><option value="sua">Đã viết, chưa đủ điểm</option><optgroup label="Theo nguồn">${Object.entries(KHO).map(([k, t]) => `<option value="k:${k}">${t} (${TQ.viet.filter(v => v.kho === k).length})</option>`).join("")}</optgroup><optgroup label="Theo cụm">${TQ.cum.map(c => [c, TQ.viet.filter(v => v.cum === c.id).length]).filter(x => x[1]).map(([c, n]) => `<option value="c:${c.id}">${c.ten} (${n})</option>`).join("")}</optgroup><optgroup label="Theo đề">${de.map(d => `<option value="d:${d}">Đề ${d.toLowerCase()}${d === "Kỳ 3 18–19" ? ", hè" : ""} (${TQ.viet.filter(v => deCua(v).includes(d)).length})</option>`).join("")}</optgroup><optgroup label="Theo độ khó">${Object.keys(TQ.phutMoiDiem).map(m => `<option value="m:${m}">${m} (${TQ.viet.filter(v => v.muc === m).length})</option>`).join("")}</optgroup></select></div><div id="dsv"></div>`;
   const ve = () => {
     const [k, g] = locViet.theo.split(":"), a = TQ.viet.filter(v => !k || (k === "chua" ? !lan(v) : k === "sua" ? lan(v) && lan(v).diem < tong(v) : k === "c" ? v.cum === g : k === "k" ? v.kho === g : k === "d" ? deCua(v).includes(g) : v.muc === g));
@@ -227,7 +224,7 @@ const bang = (dau, hang) => `<div class="cuon"><table class="bang"><thead><tr>${
 const the1 = (href, ten) => `<a class="btn" href="${href}">${ten}</a>`;
 function thuVien(ngan = "") {
   if (!NGAN[ngan]) ngan = "";
-  app.innerHTML = `<h1>Thư viện</h1><p class="lead">Phát biểu đầy đủ ${TQ.thuvien.length} mục lí thuyết, ${TQ.baiTap.length} bài tập của giáo trình, và các bảng tra cứu.</p><nav class="loc ngan" aria-label="Ngăn sách">${Object.entries(NGAN).map(([k, t]) => `<a href="#thu-vien${k ? "-" + k : ""}" ${k === ngan ? 'aria-current="true"' : ""}><b>${t}</b></a>`).join("")}</nav><div id="ngan"></div>`;
+  app.innerHTML = `<div id="canh"></div><h1>Thư viện</h1><p class="lead">Phát biểu đầy đủ ${TQ.thuvien.length} mục lí thuyết, ${TQ.baiTap.length} bài tập của giáo trình, và các bảng tra cứu.</p><nav class="loc ngan" aria-label="Ngăn sách">${Object.entries(NGAN).map(([k, t]) => `<a href="#thu-vien${k ? "-" + k : ""}" ${k === ngan ? 'aria-current="true"' : ""}><b>${t}</b></a>`).join("")}</nav><div id="ngan"></div>`;
   ({ "": nganLiThuyet, baitap: nganBaiTap, kihieu: nganKiHieu, thuatngu: nganThuatNgu, tinhchat: nganTinhChat })[ngan]($("#ngan"));
 }
 function nganLiThuyet(o) {
@@ -255,12 +252,13 @@ function nganTinhChat(o) {
 }
 function baoTang(id) {
   const chonTC = (i, t) => `<select id="${i}" aria-label="${t}"><option value="">${t}</option>${Object.entries(TQ.tcTen).map(([k, x]) => `<option value="${k}">${x}</option>`).join("")}</select>`;
-  app.innerHTML = `<h1>Bảo tàng phản ví dụ</h1><p class="lead">${TQ.baotang.length} hiện vật. Mỗi hiện vật cho biết không gian có gì, thiếu gì và bác bỏ mệnh đề nào.</p><div class="find ba"><input id="tim" type="search" placeholder="Tìm: compact, đầy đủ, trù mật…" aria-label="Tìm trong bảo tàng">${chonTC("co", "Có tính chất…")}${chonTC("ko", "Mà không…")}</div><details class="bo gap" id="tong"><summary>Bảng so sánh ${Object.keys(TQ.tc).length} không gian</summary><p class="tag gap">“Cần metric”: đầy đủ, bị chặn, hoàn toàn bị chặn phụ thuộc metric, mà ở đây chỉ cho topo. Hàng “Đồ thị không đóng” xét không gian Y.</p><div id="tongbang"></div></details><p class="tag gap" id="khong" role="status"></p><div class="hall">${TQ.baotang.map(b => `<article id="hv-${b.id}" class="${b.id === id ? "hit" : ""}"><h2>${b.ten}</h2><p>${md(b.topo)}</p><p><span class="co">Có:</span> ${b.co.join(", ")}</p><p><span class="ko">Không:</span> ${b.khong.join(", ")}</p><p>${md(b.vi)}</p><h3>Bác bỏ</h3><ul>${b.bac.map(x => `<li>${md(x)}</li>`).join("")}</ul><div class="row">${b.duong.map(d => `<a class="tag" href="#duong-${d}">${D(d).ten}</a>`).join("")}</div></article>`).join("")}</div>`;
+  app.innerHTML = `<div id="canh"></div><h1>Bảo tàng phản ví dụ</h1><p class="lead">${TQ.baotang.length} hiện vật. Mỗi hiện vật cho biết không gian có gì, thiếu gì và bác bỏ mệnh đề nào.</p><div class="find ba"><input id="tim" type="search" placeholder="Tìm: compact, đầy đủ, trù mật…" aria-label="Tìm trong bảo tàng">${chonTC("co", "Có tính chất…")}${chonTC("ko", "Mà không…")}</div><details class="bo gap" id="tong"><summary>Bảng so sánh ${Object.keys(TQ.tc).length} không gian</summary><p class="tag gap">“Cần metric”: đầy đủ, bị chặn, hoàn toàn bị chặn phụ thuộc metric, mà ở đây chỉ cho topo. Hàng “Đồ thị không đóng” xét không gian Y.</p><div id="tongbang"></div></details><p class="tag gap" id="khong" role="status"></p><div class="hall">${TQ.baotang.map(b => `<article id="hv-${b.id}" class="${b.id === id ? "hit" : ""}"><h2>${b.ten}</h2>${TQ.hinh.the(b.id, md)}<p>${md(b.topo)}</p><p><span class="co">Có:</span> ${b.co.join(", ")}</p><p><span class="ko">Không:</span> ${b.khong.join(", ")}</p><p>${md(b.vi)}</p><h3>Bác bỏ</h3><ul>${b.bac.map(x => `<li>${md(x)}</li>`).join("")}</ul><div class="row">${b.duong.map(d => `<a class="tag" href="#duong-${d}">${D(d).ten}</a>`).join("")}</div></article>`).join("")}</div>`;
   $("#tong").ontoggle = e => { if (e.target.open && !$("#tongbang").innerHTML) $("#tongbang").innerHTML = bang(["Không gian", ...Object.values(TQ.tcTen)], Object.entries(TQ.tc).map(([k, t]) => [`<a href="#vat-${k}">${TQ.baotang.find(b => b.id === k).ten}</a>`, ...Object.keys(TQ.tcTen).map(p => t[p] === undefined ? '<span class="tag">cần metric</span>' : t[p] ? '<span class="co">Có</span>' : '<span class="ko">Không</span>')])); };
   const loc = () => { const q = khongDau($("#tim").value.trim()), c = $("#co").value, k = $("#ko").value; let n = 0;
     TQ.baotang.forEach(b => { const t = TQ.tc[b.id], ok = khongDau([b.ten, ...b.co, ...b.khong, ...b.bac, b.vi].join(" ")).includes(q) && (!c || t?.[c] === 1) && (!k || t?.[k] === 0); document.getElementById("hv-" + b.id).hidden = !ok; n += ok; });
     $("#khong").textContent = !q && !c && !k ? "" : n ? `${n} hiện vật khớp` : c && k ? `Bảo tàng chưa có không gian nào ${TQ.tcTen[c]} mà không ${TQ.tcTen[k]}. Có thể tính chất đầu kéo theo tính chất sau, thử chứng minh xem.` : "Không có hiện vật nào khớp. Thử từ khóa ngắn hơn."; };
   $("#tim").oninput = $("#co").onchange = $("#ko").onchange = loc;
+  TQ.hinh.gan(app);
   if (id) document.getElementById("hv-" + id)?.scrollIntoView({ block: "start" });
 }
 
@@ -275,7 +273,13 @@ function route() {
   else ({ "phong-duong": () => phongDuong(), "phong-viet": phongViet, "bao-tang": () => baoTang() }[h] || banDo)();
   const cur = m ? { viet: "phong-viet", vat: "bao-tang" }[m[1]] || "phong-duong" : h.startsWith("thu-vien") ? "thu-vien" : h;
   document.querySelectorAll("#nav a").forEach(a => a.getAttribute("href") === "#" + cur ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  if ($("#canh")) TQ.canh.mo($("#canh"), cur);
+  veDuong();
 }
+// Vẽ nền con đường sau khi khung đã có trên trang
+function veDuong() { const t = $(".duongve .tuyen"); if (!t) return; const n = t.getTotalLength(), P = []; for (let i = 0; i <= n; i += 7) { const q = t.getPointAtLength(i); P.push([q.x, q.y]); } TQ.canh.nenDuong($(".duongve canvas"), P, t.ownerSVGElement.viewBox.baseVal.height); }
+matchMedia("(prefers-color-scheme:dark)").addEventListener("change", veDuong);
+{ const [c, g] = TQ.px.tao(16, 16); g.drawImage(TQ.px.VAT.tuong()[0], 3, 11, 20, 16, -2, 0, 20, 16); const u = c.toDataURL(), l = document.createElement("link"); l.rel = "icon"; l.href = u; document.head.append(l); $(".logo").insertAdjacentHTML("afterbegin", `<img src="${u}" width="32" height="32" alt="">`); }
 if (TQ.repo) $("#baoloi").innerHTML = ` <a href="${TQ.repo}/issues">Báo lỗi toán hoặc lỗi trang</a>.`;
 addEventListener("hashchange", route); route();
 }

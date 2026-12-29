@@ -1,0 +1,1 @@
+TopoPixel là bản sửa của phông Handjet (Rosetta Type): số 0 bỏ gạch chéo để không nhầm với số 8. Giữ giấy phép SIL OFL 1.1 trong GIAY-PHEP-OFL.txt.

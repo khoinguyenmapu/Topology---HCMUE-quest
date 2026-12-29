@@ -22,6 +22,10 @@ Mục có `duyet: false` hiện nhãn "Bản thảo, chưa duyệt". Hàm `Dg` v
 - `data/lithuyet.js`: phát biểu từng mục, bảng kí hiệu, thuật ngữ, bảng tính chất, 116 bài tập
 - `data/loinhan.js`: lời của các nhân vật (hướng dẫn, phân tích, NVKN)
 - `thegioi.js`: bản đồ đi dạo (vị trí phòng, nhân vật, cây, hồ ở đầu tệp)
+- `pixel.js`: bộ vẽ pixel: bảng màu, nhân vật, cây, đồ vật, bốn ngôi nhà. Mọi hình vẽ bằng mã, không có tệp ảnh
+- `canh.js`: cảnh đầu mỗi phòng và con đường trong Phòng Đường đi
+- `hinh.js`: 80 hình toán, tính từ công thức. Thêm hình: thêm mục `H["ten"]`; gắn vào đường: sửa bảng `DUONG` cuối tệp
+- `phong/`: phông TopoPixel (sửa từ Handjet, giấy phép SIL OFL 1.1)
 - `app.js`: luật chơi, không chứa nội dung toán
 - `style.css`: giao diện
 
