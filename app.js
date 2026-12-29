@@ -95,7 +95,7 @@ function hinhDuong(ds) {
   P.slice(1).forEach(([x, y], i) => { const [u, v] = P[i]; if ((i + 1) % 4) p += ` C${(u + x) / 2} ${v} ${(u + x) / 2} ${y} ${x} ${y}`; else { const k = u > 500 ? 120 : -120; p += ` C${u + k} ${v} ${x + k} ${y} ${x} ${y}`; } });
   const ni = ds.indexOf(keTiep()), X = TQ.px.nguoi("toi").c.toDataURL();
   return `<div class="map"><div class="duongve"><canvas aria-hidden="true"></canvas><svg viewBox="0 0 1002 ${Math.ceil(H / 3) * 3}" role="group" aria-label="Các con đường trong cụm"><path class="tuyen" d="${p}"/>
-    ${ds.map((d, i) => `<a href="#duong-${d.id}" aria-label="Trạm ${i + 1}: ${d.ten}. ${nhan(d.id)}" transform="translate(${P[i][0]} ${P[i][1]})"><path class="stop s${tt(d.id)}" d="M-15 -21h30v6h6v30h-6v6h-30v-6h-6v-30h6z"/><path class="bong2" d="M-15 15h30v6h-30z"/><text class="num" y="6">${i + 1}</text></a>`).join("")}${ni >= 0 ? `<image href="${X}" x="${P[ni][0] - 21}" y="${P[ni][1] - 95}" width="44" height="82"/>` : ""}
+    ${ds.map((d, i) => `<a href="#duong-${d.id}" aria-label="Trạm ${i + 1}: ${d.ten}. ${nhan(d.id)}" transform="translate(${P[i][0]} ${P[i][1]})"><path class="stop s${tt(d.id)}" d="M-15 -21h30v6h6v30h-6v6h-30v-6h-6v-30h6z"/><path class="bong2" d="M-15 15h30v6h-30z"/><text class="num" y="6">${i + 1}</text></a>`).join("")}${ni >= 0 ? `<image href="${X}" x="${P[ni][0] - 25}" y="${P[ni][1] - 95}" width="52" height="82"/>` : ""}
   </svg></div></div>`;
 }
 function phongDuong(chon) {
