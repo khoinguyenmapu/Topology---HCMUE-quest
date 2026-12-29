@@ -87,7 +87,7 @@ function noiChuyen(id, hop, dong, buoc = 0) {
 /* ---------- Phòng Đường đi: chứa mọi con đường ---------- */
 // Con đường được sinh theo số trạm: mỗi hàng 4 trạm, uốn qua lại
 function hinhDuong(ds) {
-  const P = ds.map((_, i) => { const h = Math.floor(i / 4), c = i % 4; return [130 + (h % 2 ? 3 - c : c) * 245, 105 + h * 165 + (c % 2 ? -30 : 26)]; }), H = 105 + Math.floor((ds.length - 1) / 4) * 165 + 95;
+  const P = ds.map((_, i) => { const h = Math.floor(i / 4), c = i % 4; return [130 + (h % 2 ? 3 - c : c) * 245, 135 + h * 165 + (c % 2 ? -30 : 26)]; }), H = 135 + Math.floor((ds.length - 1) / 4) * 165 + 95;
   let p = `M20 ${P[0][1] + 30} Q70 ${P[0][1] + 24} ${P[0]}`;
   P.slice(1).forEach(([x, y], i) => { const [u, v] = P[i]; if ((i + 1) % 4) p += ` C${(u + x) / 2} ${v} ${(u + x) / 2} ${y} ${x} ${y}`; else { const k = u > 500 ? 120 : -120; p += ` C${u + k} ${v} ${x + k} ${y} ${x} ${y}`; } });
   const ni = ds.indexOf(keTiep()), X = TQ.px.nguoi("toi").c.toDataURL();
