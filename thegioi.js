@@ -9,7 +9,8 @@ const PHONG = [
   { h: "thu-vien", t: "Thư viện", x: 330, y: 790 }, { h: "bao-tang", t: "Bảo tàng", x: 1170, y: 790 }];
 const NGUOI = [
   { id: "dan", ten: "Johann Benedict Listing", goi: "Listing", vai: "Người dẫn đường", x: 880, y: 455, lang: 0 }, { id: "hoi", ten: "Felix Hausdorff", goi: "Hausdorff", vai: "Người hay hỏi", x: 545, y: 655, lang: 95 },
-  { id: "huongdan", ten: "Leonhard Euler", goi: "Euler", vai: "Người hướng dẫn", x: 610, y: 470, lang: 0 }, { id: "phantich", ten: "Kazimierz Kuratowski", goi: "Kuratowski", vai: "Người phân tích", x: 1040, y: 505, lang: 0 }];
+  { id: "huongdan", ten: "Leonhard Euler", goi: "Euler", vai: "Người hướng dẫn", x: 610, y: 470, lang: 0 }, { id: "phantich", ten: "Kazimierz Kuratowski", goi: "Kuratowski", vai: "Người phân tích", x: 1040, y: 505, lang: 0 },
+  { id: "nvkn", ten: "NVKN", goi: "NVKN", vai: "Sinh viên HCMUE", x: 930, y: 700, lang: 90 }];
 const CAY = [["phuong", 1000, 235], ["phuong", 485, 800], ["soi", 90, 250], ["thong", 170, 470], ["thong", 560, 150], ["soi", 650, 215], ["thong", 750, 130], ["soi", 850, 180], ["thong", 1390, 260], ["soi", 1330, 480], ["thong", 1420, 560], ["soi", 80, 610], ["thong", 150, 880], ["soi", 620, 920], ["thong", 930, 905], ["soi", 985, 860], ["thong", 1400, 880], ["thong", 160, 180], ["thong", 1330, 150], ["thong", 60, 420], ["soi", 1440, 400], ["thong", 1455, 730], ["thong", 700, 75], ["thong", 440, 100], ["soi", 1080, 110], ["thong", 60, 760], ["thong", 760, 945]];
 const DO = [["den", 640, 545], ["den", 870, 545], ["den", 440, 430], ["den", 1060, 425], ["den", 455, 700], ["den", 1045, 760], ["hom", 1075, 395], ["bienChi", 470, 395], ["ghe", 840, 640], ["ghe", 640, 655], ["da", 700, 720, 1], ["da", 905, 800, 2], ["da", 250, 560, 3], ["da", 1250, 600, 1],
   ["bui", 215, 372, 1], ["bui", 445, 372, 3], ["bui", 1290, 372, 5], ["bui", 215, 815, 2], ["bui", 450, 845, 5], ["bui", 1050, 818, 1], ["bui", 1295, 818, 3], ["bui", 380, 560, 2], ["bui", 1130, 610, 4], ["bui", 720, 300, 3], ["bui", 780, 320, 4], ["bui", 1240, 180, 2], ["bui", 260, 170, 2]];
@@ -22,7 +23,7 @@ const chan = (x, y) => x < 24 || x > RONG - 24 || y < 60 || y > CAO - 14
   || CAY.some(([, a, b]) => Math.hypot(x - a, (y - b) * 1.6) < 20)
   || (Math.abs(x - TUONG[0]) < 58 && y > TUONG[1] - 34 && y < TUONG[1] + 12)
   || ((x - HO.x) / (HO.a + 12)) ** 2 + ((y - HO.y) / (HO.b + 10)) ** 2 < 1;
-const NGUOI_CHOI = "NVKN";
+const NGUOI_CHOI = "Bạn";
 const tenCua = id => { const n = NGUOI.find(n => n.id === id); return n ? `<b>${n.ten}</b><small>${n.vai}</small>` : `<b>${NGUOI_CHOI}</b>`; };
 const chanDung = id => `<img class="mat-npc" src="${X.anh(id)}" width="78" height="72" alt="">`;
 
